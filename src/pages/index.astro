@@ -1,0 +1,7 @@
+---
+import { env } from 'cloudflare:workers';
+
+const db = env.DB;
+const row = await db.prepare('SELECT 1 AS ok').first<{ ok: number }>();
+---
+<html lang="en-NZ"><body><p>DB ok: {row?.ok === 1}</p></body></html>
