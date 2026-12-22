@@ -10,5 +10,11 @@
       "database_id": "57d24a4f-fcf6-42f6-89f9-545fab34903c",
       "migrations_dir": "migrations"
     }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "SESSION",
+      "id": "7d7e3519339f434a88ae874428239277"
+    }
   ]
 }
