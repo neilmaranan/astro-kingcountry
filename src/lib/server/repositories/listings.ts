@@ -87,7 +87,7 @@ export async function listListings(db: D1Database, filters: ListingFilters): Pro
           WHERE sa2.business_id = b.id AND t2.status = 'published'
         ) AS served_towns
       FROM businesses b
-      LEFT JOIN towns bt ON bt.id = b.base_town_id
+      LEFT JOIN towns bt ON bt.id = b.base_town_id AND bt.status = 'published'
       ${PREDICATES}
       ORDER BY b.name COLLATE NOCASE, b.id
       LIMIT ?4 OFFSET ?5`,
@@ -114,7 +114,7 @@ export async function getListingBySlug(db: D1Database, slug: string): Promise<Bu
         bt.name AS base_town_name,
         b.public_email, b.phone, b.website, b.last_checked_at
       FROM businesses b
-      LEFT JOIN towns bt ON bt.id = b.base_town_id
+      LEFT JOIN towns bt ON bt.id = b.base_town_id AND bt.status = 'published'
       WHERE b.slug = ?1 AND b.status = 'published'`,
     )
     .bind(slug)

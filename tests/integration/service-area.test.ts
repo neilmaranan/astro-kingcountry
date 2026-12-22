@@ -55,4 +55,30 @@ describe('service-area coverage', () => {
     const byMacron = await listListings(db, { town: null, category: null, q: 'Kūiti', page: 1 });
     expect(slugs(byMacron.items)).toContain('kuiti-electrical');
   });
+
+  it('hides draft base town names in public listing queries', async () => {
+    await db.batch([
+      db.prepare("INSERT INTO towns (id, slug, name, status) VALUES (1000, 'hidden-town', 'Hidden Town', 'draft')"),
+      db.prepare(
+        "INSERT INTO businesses (id, slug, name, short_description, base_town_id, status) VALUES (1000, 'hidden-base-business', 'Hidden Base Business', NULL, 1000, 'published')",
+      ),
+      db.prepare('INSERT INTO business_categories (business_id, category_id) VALUES (1000, 1)'),
+      db.prepare('INSERT INTO business_service_areas (business_id, town_id) VALUES (1000, 3)'),
+    ]);
+    try {
+      const result = await listListings(db, { town: 'piopio', category: null, q: null, page: 1 });
+      const listed = result.items.find((item) => item.slug === 'hidden-base-business');
+      expect(listed?.base_town_name).toBeNull();
+
+      const profile = await getListingBySlug(db, 'hidden-base-business');
+      expect(profile?.base_town_name).toBeNull();
+    } finally {
+      await db.batch([
+        db.prepare('DELETE FROM business_service_areas WHERE business_id = 1000'),
+        db.prepare('DELETE FROM business_categories WHERE business_id = 1000'),
+        db.prepare('DELETE FROM businesses WHERE id = 1000'),
+        db.prepare('DELETE FROM towns WHERE id = 1000'),
+      ]);
+    }
+  });
 });
