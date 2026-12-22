@@ -1,0 +1,21 @@
+---
+import type { ListingCard } from '../../lib/server/repositories/listings';
+
+interface Props {
+  listing: ListingCard;
+}
+
+const { listing } = Astro.props;
+---
+
+<article class="business-card">
+  <h2><a href={`/business/${listing.slug}/`}>{listing.name}</a></h2>
+  {listing.short_description && <p>{listing.short_description}</p>}
+  <p class="location">
+    {listing.base_town_name ? `Based in ${listing.base_town_name}` : null}
+    {listing.base_town_name && listing.served_town_names.length > 0 ? ' · ' : null}
+    {listing.served_town_names.length > 0
+      ? `Serves ${listing.served_town_names.join(' and ')}`
+      : null}
+  </p>
+</article>

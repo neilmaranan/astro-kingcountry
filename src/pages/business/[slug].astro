@@ -1,0 +1,85 @@
+---
+export const prerender = false;
+
+import PublicLayout from '../../layouts/PublicLayout.astro';
+import Seo from '../../components/shared/Seo.astro';
+import NotFound from '../../components/shared/NotFound.astro';
+import { getDb } from '../../lib/server/db/get-db';
+import { getListingBySlug } from '../../lib/server/repositories/listings';
+
+const listing = await getListingBySlug(getDb(), Astro.params.slug ?? '');
+
+if (!listing) {
+  Astro.response.status = 404;
+}
+---
+
+{listing ? (
+  <PublicLayout>
+    <Seo
+      slot="head"
+      title={`${listing.name} | King Country Directory`}
+      description={listing.short_description ?? ''}
+    />
+    <p><a href="/businesses/">Back to browse businesses</a></p>
+    <h1>{listing.name}</h1>
+    {listing.short_description && <p>{listing.short_description}</p>}
+    <dl class="profile-details">
+      {listing.base_town_name && (
+        <>
+          <dt>Based in</dt>
+          <dd>{listing.base_town_name}</dd>
+        </>
+      )}
+      {listing.served_town_names.length > 0 && (
+        <>
+          <dt>Serves</dt>
+          <dd>{listing.served_town_names.join(' and ')}</dd>
+        </>
+      )}
+      {listing.category_names.length > 0 && (
+        <>
+          <dt>Categories</dt>
+          <dd>
+            <ul>
+              {listing.category_names.map((name) => (
+                <li>{name}</li>
+              ))}
+            </ul>
+          </dd>
+        </>
+      )}
+      {listing.public_email && (
+        <>
+          <dt>Email</dt>
+          <dd><a href={`mailto:${listing.public_email}`}>{listing.public_email}</a></dd>
+        </>
+      )}
+      {listing.phone && (
+        <>
+          <dt>Phone</dt>
+          <dd><a href={`tel:${listing.phone.replace(/\s+/g, '')}`}>{listing.phone}</a></dd>
+        </>
+      )}
+      {listing.website && (
+        <>
+          <dt>Website</dt>
+          <dd>
+            <a href={listing.website} rel="external nofollow noopener" target="_blank">{listing.website}</a>
+          </dd>
+        </>
+      )}
+      {listing.last_checked_at && (
+        <>
+          <dt>Last checked</dt>
+          <dd><time datetime={listing.last_checked_at}>{listing.last_checked_at}</time></dd>
+        </>
+      )}
+    </dl>
+  </PublicLayout>
+) : (
+  <PublicLayout>
+    <Seo slot="head" title="Page not found | King Country Directory" noindex />
+    <NotFound />
+  </PublicLayout>
+)}

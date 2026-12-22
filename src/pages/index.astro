@@ -1,7 +1,8 @@
 ---
-import { env } from 'cloudflare:workers';
-
-const db = env.DB;
-const row = await db.prepare('SELECT 1 AS ok').first<{ ok: number }>();
+import PublicLayout from '../layouts/PublicLayout.astro';
 ---
-<html lang="en-NZ"><body><p>DB ok: {row?.ok === 1}</p></body></html>
+
+<PublicLayout>
+  <h1>King Country Directory</h1>
+  <p><a href="/businesses/">Browse businesses</a></p>
+</PublicLayout>

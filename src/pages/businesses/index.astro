@@ -1,0 +1,65 @@
+---
+import PublicLayout from '../../layouts/PublicLayout.astro';
+import Seo from '../../components/shared/Seo.astro';
+import Filters from '../../components/directory/Filters.astro';
+import BusinessCard from '../../components/directory/BusinessCard.astro';
+import { getDb } from '../../lib/server/db/get-db';
+import { parseListingFilters } from '../../lib/validation/filters';
+import { listListings } from '../../lib/server/repositories/listings';
+import { listTowns, listCategories } from '../../lib/server/repositories/taxonomy';
+
+const url = new URL(Astro.request.url);
+const filters = parseListingFilters(url);
+const db = getDb();
+const [towns, categories, results] = await Promise.all([
+  listTowns(db),
+  listCategories(db),
+  listListings(db, filters),
+]);
+
+function pageHref(page: number): string {
+  const params = new URLSearchParams();
+  if (filters.town) params.set('town', filters.town);
+  if (filters.category) params.set('category', filters.category);
+  if (filters.q) params.set('q', filters.q);
+  if (page > 1) params.set('page', String(page));
+  const query = params.toString();
+  return query ? `/businesses/?${query}` : '/businesses/';
+}
+---
+
+<PublicLayout>
+  <Seo
+    slot="head"
+    title="Browse businesses | King Country Directory"
+    noindex
+  />
+  <h1>Browse businesses</h1>
+  <Filters towns={towns} categories={categories} filters={filters} />
+  <p class="results-count">
+    {results.total} {results.total === 1 ? 'business' : 'businesses'} found
+  </p>
+  {results.items.length > 0 ? (
+    <ul class="card-grid">
+      {results.items.map((listing) => (
+        <li><BusinessCard listing={listing} /></li>
+      ))}
+    </ul>
+  ) : (
+    <div class="empty-state">
+      <p>No businesses match those filters. Try clearing filters.</p>
+      <a href="/businesses/">Clear filters</a>
+    </div>
+  )}
+  {results.pageCount > 1 && (
+    <nav class="pagination" aria-label="Pagination">
+      {results.page > 1 && (
+        <a href={pageHref(results.page - 1)} rel="prev">Previous</a>
+      )}
+      <span>Page {results.page} of {results.pageCount}</span>
+      {results.page < results.pageCount && (
+        <a href={pageHref(results.page + 1)} rel="next">Next</a>
+      )}
+    </nav>
+  )}
+</PublicLayout>
