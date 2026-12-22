@@ -1,0 +1,44 @@
+# Pages CMS configuration
+# Docs: https://pagescms.org/docs/configuration/
+#
+# Editorial pages are Markdown files under content/pages/, one file per page.
+# The file name (without .md) is the public slug. Slugs must stay lowercase
+# kebab-case and must not use reserved root paths (admin, api, business,
+# businesses, towns, categories, templates, images).
+
+content:
+  - name: pages
+    label: Site pages
+    type: collection
+    path: content/pages
+    exclude: []
+    format: yaml-frontmatter
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: body
+        label: Body
+        type: rich-text
+        required: true
+      - name: seo_title
+        label: SEO title
+        type: string
+        description: Optional override for the browser title.
+      - name: seo_description
+        label: SEO description
+        type: text
+        description: Optional meta description shown in search results.
+      - name: footer
+        label: Show in footer
+        type: boolean
+        default: false
+      - name: footer_label
+        label: Footer label
+        type: string
+        description: Text used in the footer link. Defaults to the title when empty.
+      - name: footer_order
+        label: Footer order
+        type: number
+        description: Lower numbers appear first in the footer.
