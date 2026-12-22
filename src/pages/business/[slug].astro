@@ -4,14 +4,28 @@ export const prerender = false;
 import PublicLayout from '../../layouts/PublicLayout.astro';
 import Seo from '../../components/shared/Seo.astro';
 import NotFound from '../../components/shared/NotFound.astro';
+import BusinessCard from '../../components/directory/BusinessCard.astro';
 import { getDb } from '../../lib/server/db/get-db';
-import { getListingBySlug } from '../../lib/server/repositories/listings';
+import { getListingBySlug, listRelatedListings } from '../../lib/server/repositories/listings';
+import { emailHref, phoneHref, websiteHref } from '../../lib/format/contact';
 
-const listing = await getListingBySlug(getDb(), Astro.params.slug ?? '');
+const db = getDb();
+const listing = await getListingBySlug(db, Astro.params.slug ?? '');
+const related = listing ? await listRelatedListings(db, listing.id, 3) : [];
 
 if (!listing) {
   Astro.response.status = 404;
 }
+
+const emailLink = listing?.public_email ? emailHref(listing.public_email) : null;
+const phoneLink = listing?.phone ? phoneHref(listing.phone) : null;
+const websiteLink = listing?.website ? websiteHref(listing.website) : null;
+const paragraphs = (listing?.description ?? '')
+  .split(/\n\s*\n/)
+  .map((paragraph) => paragraph.trim())
+  .filter(Boolean);
+const primaryCategory = listing?.categories[0];
+const primaryTown = listing?.served_towns[0];
 ---
 
 {listing ? (
@@ -21,61 +35,155 @@ if (!listing) {
       title={`${listing.name} | King Country Directory`}
       description={listing.short_description ?? ''}
     />
-    <p><a href="/businesses/">Back to browse businesses</a></p>
-    <h1>{listing.name}</h1>
-    {listing.short_description && <p>{listing.short_description}</p>}
-    <dl class="profile-details">
-      {listing.base_town_name && (
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/businesses/">Browse businesses</a>
+      {primaryCategory && (
         <>
-          <dt>Based in</dt>
-          <dd>{listing.base_town_name}</dd>
+          <span aria-hidden="true">›</span>
+          <a href={`/businesses/?category=${encodeURIComponent(primaryCategory.slug)}`}>{primaryCategory.name}</a>
         </>
       )}
-      {listing.served_town_names.length > 0 && (
+      {primaryTown && (
         <>
-          <dt>Serves</dt>
-          <dd>{listing.served_town_names.join(' and ')}</dd>
+          <span aria-hidden="true">›</span>
+          <a href={`/businesses/?town=${encodeURIComponent(primaryTown.slug)}`}>{primaryTown.name}</a>
         </>
       )}
-      {listing.category_names.length > 0 && (
-        <>
-          <dt>Categories</dt>
-          <dd>
-            <ul>
-              {listing.category_names.map((name) => (
-                <li>{name}</li>
-              ))}
+    </nav>
+
+    <header class="profile-header">
+      <h1>{listing.name}</h1>
+      {listing.short_description && <p class="profile-lede">{listing.short_description}</p>}
+
+      {(phoneLink || emailLink || websiteLink) && (
+        <div class="profile-actions">
+          {phoneLink && <a class="button" href={phoneLink}>Call</a>}
+          {emailLink && <a class="button-secondary" href={emailLink}>Email</a>}
+          {websiteLink && (
+            <a class="button-secondary" href={websiteLink} rel="external nofollow noopener" target="_blank">Visit website</a>
+          )}
+        </div>
+      )}
+
+      {(listing.categories.length > 0 || listing.served_towns.length > 0) && (
+        <div class="profile-tags">
+          {listing.categories.length > 0 && (
+            <div>
+              <span class="label">Categories</span>
+              <ul class="pill-list">
+                {listing.categories.map((category) => (
+                  <li>
+                    <a class="pill" href={`/businesses/?category=${encodeURIComponent(category.slug)}`}>{category.name}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {listing.served_towns.length > 0 && (
+            <div>
+              <span class="label">Serves</span>
+              <ul class="pill-list">
+                {listing.served_towns.map((town) => (
+                  <li>
+                    <a class="pill" href={`/businesses/?town=${encodeURIComponent(town.slug)}`}>{town.name}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      )}
+    </header>
+
+    <div class="profile-layout">
+      <div>
+        {paragraphs.length > 0 && (
+          <section class="profile-section prose">
+            <h2>About</h2>
+            {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          </section>
+        )}
+        {listing.services.length > 0 && (
+          <section class="profile-section">
+            <h2>Services</h2>
+            <ul class="services-list">
+              {listing.services.map((service) => <li>{service}</li>)}
             </ul>
-          </dd>
-        </>
-      )}
-      {listing.public_email && (
-        <>
-          <dt>Email</dt>
-          <dd><a href={`mailto:${listing.public_email}`}>{listing.public_email}</a></dd>
-        </>
-      )}
-      {listing.phone && (
-        <>
-          <dt>Phone</dt>
-          <dd><a href={`tel:${listing.phone.replace(/\s+/g, '')}`}>{listing.phone}</a></dd>
-        </>
-      )}
-      {listing.website && (
-        <>
-          <dt>Website</dt>
-          <dd>
-            <a href={listing.website} rel="external nofollow noopener" target="_blank">{listing.website}</a>
-          </dd>
-        </>
-      )}
-      {listing.last_checked_at && (
-        <>
-          <dt>Last checked</dt>
-          <dd><time datetime={listing.last_checked_at}>{listing.last_checked_at}</time></dd>
-        </>
-      )}
-    </dl>
+          </section>
+        )}
+      </div>
+
+      <aside aria-label="Business details">
+        <dl class="profile-details">
+          {listing.base_town_name && (
+            <>
+              <dt>Based in</dt>
+              <dd>{listing.base_town_name}</dd>
+            </>
+          )}
+          {listing.served_towns.length > 0 && (
+            <>
+              <dt>Serves</dt>
+              <dd>{listing.served_towns.map((town) => town.name).join(' and ')}</dd>
+            </>
+          )}
+          {listing.categories.length > 0 && (
+            <>
+              <dt>Categories</dt>
+              <dd>
+                <ul>
+                  {listing.categories.map((category) => <li>{category.name}</li>)}
+                </ul>
+              </dd>
+            </>
+          )}
+          {listing.public_email && (
+            <>
+              <dt>Email</dt>
+              <dd>
+                {emailLink ? <a href={emailLink}>{listing.public_email}</a> : listing.public_email}
+              </dd>
+            </>
+          )}
+          {listing.phone && (
+            <>
+              <dt>Phone</dt>
+              <dd>{phoneLink ? <a href={phoneLink}>{listing.phone}</a> : listing.phone}</dd>
+            </>
+          )}
+          {listing.website && (
+            <>
+              <dt>Website</dt>
+              <dd>
+                {websiteLink ? (
+                  <a href={websiteLink} rel="external nofollow noopener" target="_blank">{listing.website}</a>
+                ) : (
+                  listing.website
+                )}
+              </dd>
+            </>
+          )}
+          {listing.last_checked_at && (
+            <>
+              <dt>Last checked</dt>
+              <dd><time datetime={listing.last_checked_at}>{listing.last_checked_at}</time></dd>
+            </>
+          )}
+        </dl>
+      </aside>
+    </div>
+
+    {related.length > 0 && (
+      <section class="related">
+        <p class="eyebrow">Similar businesses</p>
+        <h2>More like this</h2>
+        <ul class="card-grid">
+          {related.map((item) => (
+            <li><BusinessCard listing={item} /></li>
+          ))}
+        </ul>
+      </section>
+    )}
   </PublicLayout>
 ) : (
   <PublicLayout>

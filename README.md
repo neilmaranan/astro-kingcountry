@@ -38,14 +38,14 @@ Adapter 14 is used instead of 15 to keep the `wrangler.jsonc` layout from `PROJE
 
 ## Migrations and seeds
 
-- Migrations: `migrations/` (`migrations/0001-core.sql`)
-- Seeds: `seeds/taxonomy.sql`, `seeds/demo-listings.sql`
+- Migrations: `migrations/` (`migrations/0001-core.sql`, `migrations/0002-listing-detail.sql`)
+- Seeds: `seeds/taxonomy.sql` (4 towns, 15 categories), `seeds/demo-listings.sql` (local fixtures), `seeds/demo-remote.sql` (10 fictional preview listings)
 
-Seed data is fictional.
+Seed data is fictional. `seeds/taxonomy.sql` also removes the legacy `builders`, `electricians`, and `plumbers` categories and their links, so re-running it upgrades an existing database. Re-run `seeds/demo-listings.sql` and `seeds/demo-remote.sql` afterwards to reassign demo businesses to the new category slugs.
 
 ## `database_id` placeholder
 
-`wrangler.jsonc` contains a placeholder `database_id` (`00000000-0000-0000-0000-000000000000`). Replace it with the real D1 database ID before deploying to Cloudflare. Local development and tests work with the placeholder.
+`wrangler.jsonc` currently holds the production D1 `database_id` (`57d24a4f-fcf6-42f6-89f9-545fab34903c`). Use your own D1 database ID for another environment. Local development and tests work with any placeholder.
 
 ## Deploying to Cloudflare Workers
 
@@ -61,6 +61,19 @@ npx wrangler deploy
 
 The Cloudflare adapter adds the static assets binding and the session KV/Images bindings at build time — do not add them to `wrangler.jsonc` by hand.
 
+## Updating the remote database
+
+After pulling schema or taxonomy changes:
+
+```bash
+npx wrangler d1 migrations apply DB --remote
+npx wrangler d1 execute DB --remote --file=seeds/taxonomy.sql
+npx wrangler d1 execute DB --remote --file=seeds/demo-listings.sql
+npx wrangler d1 execute DB --remote --file=seeds/demo-remote.sql
+```
+
+Skip the seed files if you do not want fictional rows in that environment.
+
 ## Editorial pages with Pages CMS
 
 `.pages.yml` configures [Pages CMS](https://pagescms.org) to edit Markdown pages in `content/pages/`. One file per page: the file name is the public slug, frontmatter holds `title`, `seo_title`, `seo_description`, `footer`, `footer_label`, `footer_order`, and the body is the Markdown content.
@@ -73,13 +86,15 @@ See [`docs/superpowers/specs/2026-12-23-slice-1-design.md`](docs/superpowers/spe
 
 Canonical link tags are emitted only when Astro `site` is configured. They activate once the production origin is decided and `site` is set in `astro.config.mjs`.
 
-Built in slice 1:
+Built so far:
 
 - Homepage with search form, town/category links, and a small listings grid
 - `/businesses/` browse page with town, category, and name filters and pagination
-- Canonical `/business/[slug]/` business profile
+- Canonical `/business/[slug]/` business profile with breadcrumbs, contact actions, description, services, facts, and related businesses
+- 15-category King Country taxonomy (trades, food, accommodation, tourism, retail, health, professional services, and more)
 - Custom 404 page
-- Service-area integration tests on local D1
+- Grayscale directory template (no LocalFinds colour scheme)
+- Service-area, related-listing, filter, and contact-link tests on local D1
 
 Not built yet:
 

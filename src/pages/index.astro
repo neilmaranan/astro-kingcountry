@@ -19,34 +19,41 @@ const listings = results.items.slice(0, 6);
 
 <PublicLayout>
   <Seo slot="head" title="King Country Business Directory" />
-  <h1>Find businesses that serve your town.</h1>
-  <Filters towns={towns} categories={categories} filters={filters} />
+  <section class="hero">
+    <p class="eyebrow">King Country · Aotearoa</p>
+    <h1>Find businesses that serve your town.</h1>
+    <p class="lede">Search the local directory by town, category or name.</p>
+    <Filters towns={towns} categories={categories} filters={filters} />
+  </section>
 
-  <section>
+  <section class="directory-section">
+    <p class="eyebrow">Towns</p>
     <h2>Towns</h2>
-    <ul>
+    <ul class="pill-list">
       {towns.map((town) => (
-        <li><a href={`/businesses/?town=${town.slug}`}>{town.name}</a></li>
+        <li><a class="pill" href={`/businesses/?town=${town.slug}`}>{town.name}</a></li>
       ))}
     </ul>
   </section>
 
-  <section>
+  <section class="directory-section">
+    <p class="eyebrow">Categories</p>
     <h2>Categories</h2>
-    <ul>
+    <ul class="pill-list">
       {categories.map((category) => (
-        <li><a href={`/businesses/?category=${category.slug}`}>{category.name}</a></li>
+        <li><a class="pill" href={`/businesses/?category=${category.slug}`}>{category.name}</a></li>
       ))}
     </ul>
   </section>
 
-  <section>
+  <section class="directory-section">
+    <p class="eyebrow">Listings</p>
     <h2>Businesses</h2>
     <ul class="card-grid">
       {listings.map((listing) => (
         <li><BusinessCard listing={listing} /></li>
       ))}
     </ul>
-    <p><a href="/businesses/">Browse all businesses</a></p>
+    <p class="section-action"><a class="button" href="/businesses/">Browse all businesses</a></p>
   </section>
 </PublicLayout>

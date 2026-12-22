@@ -157,3 +157,14 @@ tests/
   the project wants it; not planned for slice 1.
 - When imports land (step 2), `listing_sources(source, source_id)` becomes the
   identity table and this design's seeds get a `source`/`source_id` pair.
+
+## Addendum: grayscale LocalFinds-style template and detail page
+
+Date: 2026-12-23. User-approved additions after slice 1 shipped.
+
+- **Visual reference**: localfinds-directory.stackrater.io for layout and type rhythm only. Palette is strictly grayscale (black, white, greys); no LocalFinds purple/blue. Serif display (Georgia stack) and system sans body, no webfonts.
+- **Taxonomy**: 15 categories replacing the three fictional trade categories. Legacy slugs uilders, electricians, plumbers are removed by seeds/taxonomy.sql; demo rows are reassigned to uilders-construction, electrical-solar, plumbing-gas-drainage. Towns remain Te Kūiti, Ōtorohanga, Piopio, Taumarunui (no Waitomo town; it is a district).
+- **Schema** (migrations/0002-listing-detail.sql): usinesses.description TEXT and usinesses.services TEXT (newline-separated list, split for display). No media, ratings, reviews, price bands, or editorial badges.
+- **Detail page** /business/[slug]/: breadcrumbs (Browse businesses › primary category › primary served town), name + short description, contact action buttons (Call / Email / Visit website, scheme-hardened), category and served-town pills, facts panel, About paragraphs, Services list, and "More like this" (up to 3: shared category first, then shared served town; published only, current business excluded, alphabetical by name then id).
+- **Repositories**: getListingBySlug returns categories and served_towns as { slug, name } refs plus description and services; new listRelatedListings(db, businessId, limit = 3). Contact href helpers live in src/lib/format/contact.ts.
+- **Scope unchanged**: admin editor (step 2), site pages, enquiries, hub pages/sitemap remain later steps.

@@ -11,12 +11,20 @@ export type ListingCard = {
   served_town_names: string[];
 };
 
-export type BusinessProfile = ListingCard & {
+export type TermRef = {
+  slug: string;
+  name: string;
+};
+
+export type BusinessProfile = Omit<ListingCard, 'served_town_names'> & {
   public_email: string | null;
   phone: string | null;
   website: string | null;
   last_checked_at: string | null;
-  category_names: string[];
+  description: string | null;
+  services: string[];
+  served_towns: TermRef[];
+  categories: TermRef[];
 };
 
 export type ListingPage = {
@@ -47,6 +55,19 @@ const PREDICATES = `
     AND (?3 IS NULL OR b.name LIKE '%' || ?3 || '%' ESCAPE '\\')
 `;
 
+const CARD_SELECT = `
+  SELECT b.id, b.slug, b.name, b.short_description,
+    bt.name AS base_town_name,
+    (
+      SELECT group_concat(t2.name, char(31))
+      FROM business_service_areas sa2
+      JOIN towns t2 ON t2.id = sa2.town_id
+      WHERE sa2.business_id = b.id AND t2.status = 'published'
+    ) AS served_towns
+  FROM businesses b
+  LEFT JOIN towns bt ON bt.id = b.base_town_id AND bt.status = 'published'
+`;
+
 type ItemRow = {
   id: number;
   slug: string;
@@ -64,6 +85,24 @@ function sortNames(names: string[]): string[] {
 
 function splitServed(served: string | null): string[] {
   return sortNames((served ?? '').split(SEPARATOR).filter(Boolean));
+}
+
+function splitServices(services: string | null): string[] {
+  return (services ?? '')
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+}
+
+function toCard(row: ItemRow): ListingCard {
+  return {
+    id: row.id,
+    slug: row.slug,
+    name: row.name,
+    short_description: row.short_description,
+    base_town_name: row.base_town_name,
+    served_town_names: splitServed(row.served_towns),
+  };
 }
 
 export async function listListings(db: D1Database, filters: ListingFilters): Promise<ListingPage> {
@@ -84,40 +123,17 @@ export async function listListings(db: D1Database, filters: ListingFilters): Pro
   const offset = (page - 1) * PAGE_SIZE;
 
   const { results } = await db
-    .prepare(
-      `SELECT b.id, b.slug, b.name, b.short_description,
-        bt.name AS base_town_name,
-        (
-          SELECT group_concat(t2.name, char(31))
-          FROM business_service_areas sa2
-          JOIN towns t2 ON t2.id = sa2.town_id
-          WHERE sa2.business_id = b.id AND t2.status = 'published'
-        ) AS served_towns
-      FROM businesses b
-      LEFT JOIN towns bt ON bt.id = b.base_town_id AND bt.status = 'published'
-      ${PREDICATES}
-      ORDER BY b.name COLLATE NOCASE, b.id
-      LIMIT ?4 OFFSET ?5`,
-    )
+    .prepare(`${CARD_SELECT} ${PREDICATES} ORDER BY b.name COLLATE NOCASE, b.id LIMIT ?4 OFFSET ?5`)
     .bind(filters.town, filters.category, escapedQ, PAGE_SIZE, offset)
     .all<ItemRow>();
 
-  const items: ListingCard[] = results.map((row) => ({
-    id: row.id,
-    slug: row.slug,
-    name: row.name,
-    short_description: row.short_description,
-    base_town_name: row.base_town_name,
-    served_town_names: splitServed(row.served_towns),
-  }));
-
-  return { items, total, page, pageCount };
+  return { items: results.map(toCard), total, page, pageCount };
 }
 
 export async function getListingBySlug(db: D1Database, slug: string): Promise<BusinessProfile | null> {
   const row = await db
     .prepare(
-      `SELECT b.id, b.slug, b.name, b.short_description,
+      `SELECT b.id, b.slug, b.name, b.short_description, b.description, b.services,
         bt.name AS base_town_name,
         b.public_email, b.phone, b.website, b.last_checked_at
       FROM businesses b
@@ -125,31 +141,43 @@ export async function getListingBySlug(db: D1Database, slug: string): Promise<Bu
       WHERE b.slug = ?1 AND b.status = 'published'`,
     )
     .bind(slug)
-    .first<Omit<BusinessProfile, 'served_town_names' | 'category_names'> & { id: number }>();
+    .first<{
+      id: number;
+      slug: string;
+      name: string;
+      short_description: string | null;
+      description: string | null;
+      services: string | null;
+      base_town_name: string | null;
+      public_email: string | null;
+      phone: string | null;
+      website: string | null;
+      last_checked_at: string | null;
+    }>();
 
   if (!row) return null;
 
   const [servedResult, categoryResult] = await Promise.all([
     db
       .prepare(
-        `SELECT t.name
+        `SELECT t.slug, t.name
         FROM business_service_areas sa
         JOIN towns t ON t.id = sa.town_id
         WHERE sa.business_id = ?1 AND t.status = 'published'
         ORDER BY t.name COLLATE NOCASE, t.id`,
       )
       .bind(row.id)
-      .all<{ name: string }>(),
+      .all<TermRef>(),
     db
       .prepare(
-        `SELECT c.name
+        `SELECT c.slug, c.name
         FROM business_categories bc
         JOIN categories c ON c.id = bc.category_id
         WHERE bc.business_id = ?1 AND c.status = 'published'
         ORDER BY c.name COLLATE NOCASE, c.id`,
       )
       .bind(row.id)
-      .all<{ name: string }>(),
+      .all<TermRef>(),
   ]);
 
   return {
@@ -157,12 +185,51 @@ export async function getListingBySlug(db: D1Database, slug: string): Promise<Bu
     slug: row.slug,
     name: row.name,
     short_description: row.short_description,
+    description: row.description,
+    services: splitServices(row.services),
     base_town_name: row.base_town_name,
-    served_town_names: sortNames(servedResult.results.map((r) => r.name)),
+    served_towns: servedResult.results,
+    categories: categoryResult.results,
     public_email: row.public_email,
     phone: row.phone,
     website: row.website,
     last_checked_at: row.last_checked_at,
-    category_names: categoryResult.results.map((r) => r.name),
   };
+}
+
+export async function listRelatedListings(
+  db: D1Database,
+  businessId: number,
+  limit = 3,
+): Promise<ListingCard[]> {
+  const { results } = await db
+    .prepare(
+      `${CARD_SELECT}
+      WHERE b.status = 'published' AND b.id != ?1
+        AND (
+          EXISTS (
+            SELECT 1 FROM business_categories bc
+            JOIN categories c ON c.id = bc.category_id AND c.status = 'published'
+            WHERE bc.business_id = b.id
+              AND bc.category_id IN (SELECT category_id FROM business_categories WHERE business_id = ?1)
+          )
+          OR EXISTS (
+            SELECT 1 FROM business_service_areas sa
+            JOIN towns t ON t.id = sa.town_id AND t.status = 'published'
+            WHERE sa.business_id = b.id
+              AND sa.town_id IN (SELECT town_id FROM business_service_areas WHERE business_id = ?1)
+          )
+        )
+      ORDER BY EXISTS (
+        SELECT 1 FROM business_categories bc2
+        JOIN categories c2 ON c2.id = bc2.category_id AND c2.status = 'published'
+        WHERE bc2.business_id = b.id
+          AND bc2.category_id IN (SELECT category_id FROM business_categories WHERE business_id = ?1)
+      ) DESC, b.name COLLATE NOCASE, b.id
+      LIMIT ?2`,
+    )
+    .bind(businessId, Math.max(1, Math.trunc(limit)))
+    .all<ItemRow>();
+
+  return results.map(toCard);
 }

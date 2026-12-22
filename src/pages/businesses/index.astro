@@ -34,7 +34,10 @@ function pageHref(page: number): string {
     title="Browse businesses | King Country Directory"
     noindex
   />
-  <h1>Browse businesses</h1>
+  <header class="profile-header">
+    <p class="eyebrow">Directory</p>
+    <h1>Browse businesses</h1>
+  </header>
   <Filters towns={towns} categories={categories} filters={filters} />
   <p class="results-count">
     {results.total} {results.total === 1 ? 'business' : 'businesses'} found

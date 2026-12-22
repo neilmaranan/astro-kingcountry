@@ -1,6 +1,6 @@
 import { env } from 'cloudflare:workers';
 import { describe, expect, it } from 'vitest';
-import { getListingBySlug, listListings } from '../../src/lib/server/repositories/listings';
+import { getListingBySlug, listListings, listRelatedListings } from '../../src/lib/server/repositories/listings';
 import { parseListingFilters } from '../../src/lib/validation/filters';
 
 const db = env.DB;
@@ -29,7 +29,7 @@ describe('service-area coverage', () => {
   });
 
   it('excludes draft businesses from category listings', async () => {
-    const result = await listListings(db, { town: null, category: 'builders', q: null, page: 1, invalid: false });
+    const result = await listListings(db, { town: null, category: 'builders-construction', q: null, page: 1, invalid: false });
 
     expect(slugs(result.items)).not.toContain('draft-builders');
   });
@@ -37,7 +37,15 @@ describe('service-area coverage', () => {
   it('returns a published profile by slug and null otherwise', async () => {
     const profile = await getListingBySlug(db, 'example-builders');
     expect(profile?.slug).toBe('example-builders');
-    expect(profile?.category_names).toEqual(['Builders']);
+    expect(profile?.categories).toEqual([
+      { slug: 'builders-construction', name: 'Builders & Construction' },
+    ]);
+    expect(profile?.description).toContain('fictional building crew');
+    expect(profile?.services).toEqual(['House building', 'Renovations', 'Roofing']);
+    expect(profile?.served_towns).toEqual([
+      { slug: 'piopio', name: 'Piopio' },
+      { slug: 'te-kuiti', name: 'Te Kūiti' },
+    ]);
 
     expect(await getListingBySlug(db, 'draft-builders')).toBeNull();
     expect(await getListingBySlug(db, 'missing')).toBeNull();
@@ -87,8 +95,8 @@ describe('service-area coverage', () => {
     expect(parseListingFilters(new URL('https://x/businesses/?page=0')).page).toBe(1);
     expect(parseListingFilters(new URL('https://x/businesses/?page=abc')).page).toBe(1);
 
-    const first = await listListings(db, { town: 'piopio', category: 'builders', q: null, page: 1, invalid: false });
-    const beyond = await listListings(db, { town: 'piopio', category: 'builders', q: null, page: 99, invalid: false });
+    const first = await listListings(db, { town: 'piopio', category: 'builders-construction', q: null, page: 1, invalid: false });
+    const beyond = await listListings(db, { town: 'piopio', category: 'builders-construction', q: null, page: 99, invalid: false });
     expect(first.items.length).toBe(1);
     expect(beyond.page).toBe(1);
     expect(slugs(beyond.items)).toEqual(slugs(first.items));
@@ -134,6 +142,46 @@ describe('service-area coverage', () => {
         db.prepare('DELETE FROM business_service_areas WHERE business_id = 1001'),
         db.prepare('DELETE FROM business_categories WHERE business_id = 1001'),
         db.prepare('DELETE FROM businesses WHERE id = 1001'),
+      ]);
+    }
+  });
+
+  it('lists related businesses by shared category first, then shared town, excluding current and drafts', async () => {
+    await db.batch([
+      db.prepare("INSERT INTO categories (id, slug, name, status) VALUES (900, 'test-related-a', 'Related A', 'published')"),
+      db.prepare("INSERT INTO categories (id, slug, name, status) VALUES (901, 'test-related-b', 'Related B', 'published')"),
+      db.prepare("INSERT INTO towns (id, slug, name, status) VALUES (800, 'test-related-town', 'Related Town', 'published')"),
+      db.prepare(
+        `INSERT INTO businesses (id, slug, name, status) VALUES
+          (2001, 'related-current', 'Related Current', 'published'),
+          (2002, 'related-same-cat', 'Related Same Cat', 'published'),
+          (2003, 'related-town-alpha', 'Related Town Alpha', 'published'),
+          (2004, 'related-town-beta', 'Related Town Beta', 'published'),
+          (2005, 'related-draft', 'Related Draft', 'draft')`,
+      ),
+      db.prepare('INSERT INTO business_categories (business_id, category_id) VALUES (2001, 900)'),
+      db.prepare('INSERT INTO business_categories (business_id, category_id) VALUES (2002, 900)'),
+      db.prepare('INSERT INTO business_categories (business_id, category_id) VALUES (2003, 901)'),
+      db.prepare('INSERT INTO business_categories (business_id, category_id) VALUES (2004, 901)'),
+      db.prepare('INSERT INTO business_categories (business_id, category_id) VALUES (2005, 900)'),
+      db.prepare('INSERT INTO business_service_areas (business_id, town_id) VALUES (2001, 800)'),
+      db.prepare('INSERT INTO business_service_areas (business_id, town_id) VALUES (2002, 4)'),
+      db.prepare('INSERT INTO business_service_areas (business_id, town_id) VALUES (2003, 800)'),
+      db.prepare('INSERT INTO business_service_areas (business_id, town_id) VALUES (2004, 800)'),
+      db.prepare('INSERT INTO business_service_areas (business_id, town_id) VALUES (2005, 800)'),
+    ]);
+    try {
+      const related = await listRelatedListings(db, 2001, 3);
+      expect(slugs(related)).toEqual(['related-same-cat', 'related-town-alpha', 'related-town-beta']);
+      expect(slugs(await listRelatedListings(db, 2001, 2))).toEqual(['related-same-cat', 'related-town-alpha']);
+      expect(await listRelatedListings(db, 999999, 3)).toEqual([]);
+    } finally {
+      await db.batch([
+        db.prepare('DELETE FROM business_service_areas WHERE business_id BETWEEN 2001 AND 2005'),
+        db.prepare('DELETE FROM business_categories WHERE business_id BETWEEN 2001 AND 2005'),
+        db.prepare('DELETE FROM businesses WHERE id BETWEEN 2001 AND 2005'),
+        db.prepare('DELETE FROM categories WHERE id IN (900, 901)'),
+        db.prepare('DELETE FROM towns WHERE id = 800'),
       ]);
     }
   });

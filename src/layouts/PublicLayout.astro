@@ -10,15 +10,29 @@ import '../styles/global.css';
     <slot name="head" />
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
-      <a href="/">King Country Directory</a>
-      <a href="/businesses/">Browse businesses</a>
+      <div class="header-inner">
+        <a class="brand" href="/">King Country Directory</a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="/businesses/">Browse businesses</a>
+        </nav>
+      </div>
     </header>
-    <main>
+    <main id="main">
       <slot />
     </main>
     <footer class="site-footer">
-      <a href="/businesses/">Browse all businesses</a>
+      <div class="footer-inner">
+        <div>
+          <p class="footer-brand">King Country Directory</p>
+          <p>Find businesses that serve your town.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="/">Home</a>
+          <a href="/businesses/">Browse all businesses</a>
+        </nav>
+      </div>
     </footer>
   </body>
 </html>
