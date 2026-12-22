@@ -1,5 +1,5 @@
 {
-  "name": "king-country-directory",
+  "name": "astro-kingcountry",
   "main": "@astrojs/cloudflare/entrypoints/server",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
