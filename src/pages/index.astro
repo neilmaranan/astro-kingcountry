@@ -11,9 +11,9 @@ const db = getDb();
 const [towns, categories, results] = await Promise.all([
   listTowns(db),
   listCategories(db),
-  listListings(db, { town: null, category: null, q: null, page: 1 }),
+  listListings(db, { town: null, category: null, q: null, page: 1, invalid: false }),
 ]);
-const filters = { town: null, category: null, q: null, page: 1 };
+const filters = { town: null, category: null, q: null, page: 1, invalid: false };
 const listings = results.items.slice(0, 6);
 ---
 

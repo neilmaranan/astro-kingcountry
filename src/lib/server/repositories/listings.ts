@@ -44,7 +44,7 @@ const PREDICATES = `
         WHERE bc.business_id = b.id AND c.slug = ?2 AND c.status = 'published'
       )
     )
-    AND (?3 IS NULL OR b.name LIKE '%' || ?3 || '%')
+    AND (?3 IS NULL OR b.name LIKE '%' || ?3 || '%' ESCAPE '\\')
 `;
 
 type ItemRow = {
@@ -67,9 +67,16 @@ function splitServed(served: string | null): string[] {
 }
 
 export async function listListings(db: D1Database, filters: ListingFilters): Promise<ListingPage> {
+  if (filters.invalid) {
+    return { items: [], total: 0, page: 1, pageCount: 0 };
+  }
+
+  // shortcut: SQLite LIKE is ASCII case-insensitive only; upgrade to macron-aware search when needed.
+  const escapedQ = filters.q?.replace(/[\\%_]/g, '\\$&') ?? null;
+
   const countRow = await db
     .prepare(`SELECT COUNT(*) AS total FROM businesses b ${PREDICATES}`)
-    .bind(filters.town, filters.category, filters.q)
+    .bind(filters.town, filters.category, escapedQ)
     .first<{ total: number }>();
   const total = countRow?.total ?? 0;
   const pageCount = Math.ceil(total / PAGE_SIZE);
@@ -92,7 +99,7 @@ export async function listListings(db: D1Database, filters: ListingFilters): Pro
       ORDER BY b.name COLLATE NOCASE, b.id
       LIMIT ?4 OFFSET ?5`,
     )
-    .bind(filters.town, filters.category, filters.q, PAGE_SIZE, offset)
+    .bind(filters.town, filters.category, escapedQ, PAGE_SIZE, offset)
     .all<ItemRow>();
 
   const items: ListingCard[] = results.map((row) => ({

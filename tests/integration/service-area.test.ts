@@ -8,7 +8,7 @@ const slugs = (items: { slug: string }[]) => items.map((item) => item.slug);
 
 describe('service-area coverage', () => {
   it('returns an example builder serving Piopio with base town metadata', async () => {
-    const result = await listListings(db, { town: 'piopio', category: null, q: null, page: 1 });
+    const result = await listListings(db, { town: 'piopio', category: null, q: null, page: 1, invalid: false });
 
     expect(slugs(result.items)).toEqual(['example-builders']);
     expect(result.items[0].base_town_name).toBe('Te Kūiti');
@@ -16,20 +16,20 @@ describe('service-area coverage', () => {
   });
 
   it('excludes example-builders from a town it does not serve', async () => {
-    const result = await listListings(db, { town: 'taumarunui', category: null, q: null, page: 1 });
+    const result = await listListings(db, { town: 'taumarunui', category: null, q: null, page: 1, invalid: false });
 
     expect(slugs(result.items)).not.toContain('example-builders');
   });
 
   it('does not treat base town as coverage', async () => {
-    const result = await listListings(db, { town: 'te-kuiti', category: null, q: null, page: 1 });
+    const result = await listListings(db, { town: 'te-kuiti', category: null, q: null, page: 1, invalid: false });
 
     expect(slugs(result.items)).toEqual(['example-builders']);
     expect(slugs(result.items)).not.toContain('base-town-only-builders');
   });
 
   it('excludes draft businesses from category listings', async () => {
-    const result = await listListings(db, { town: null, category: 'builders', q: null, page: 1 });
+    const result = await listListings(db, { town: null, category: 'builders', q: null, page: 1, invalid: false });
 
     expect(slugs(result.items)).not.toContain('draft-builders');
   });
@@ -44,16 +44,16 @@ describe('service-area coverage', () => {
   });
 
   it('returns an empty page for an unknown town slug', async () => {
-    const result = await listListings(db, { town: 'unknown-slug', category: null, q: null, page: 1 });
+    const result = await listListings(db, { town: 'unknown-slug', category: null, q: null, page: 1, invalid: false });
 
     expect(result).toEqual({ items: [], total: 0, page: 1, pageCount: 0 });
   });
 
   it('matches names with q, including macrons', async () => {
-    const byName = await listListings(db, { town: null, category: null, q: 'example', page: 1 });
+    const byName = await listListings(db, { town: null, category: null, q: 'example', page: 1, invalid: false });
     expect(slugs(byName.items)).toContain('example-builders');
 
-    const byMacron = await listListings(db, { town: null, category: null, q: 'Kūiti', page: 1 });
+    const byMacron = await listListings(db, { town: null, category: null, q: 'Kūiti', page: 1, invalid: false });
     expect(slugs(byMacron.items)).toContain('kuiti-electrical');
   });
 
@@ -67,7 +67,7 @@ describe('service-area coverage', () => {
       db.prepare('INSERT INTO business_service_areas (business_id, town_id) VALUES (1000, 3)'),
     ]);
     try {
-      const result = await listListings(db, { town: 'piopio', category: null, q: null, page: 1 });
+      const result = await listListings(db, { town: 'piopio', category: null, q: null, page: 1, invalid: false });
       const listed = result.items.find((item) => item.slug === 'hidden-base-business');
       expect(listed?.base_town_name).toBeNull();
 
@@ -87,16 +87,33 @@ describe('service-area coverage', () => {
     expect(parseListingFilters(new URL('https://x/businesses/?page=0')).page).toBe(1);
     expect(parseListingFilters(new URL('https://x/businesses/?page=abc')).page).toBe(1);
 
-    const first = await listListings(db, { town: 'piopio', category: 'builders', q: null, page: 1 });
-    const beyond = await listListings(db, { town: 'piopio', category: 'builders', q: null, page: 99 });
+    const first = await listListings(db, { town: 'piopio', category: 'builders', q: null, page: 1, invalid: false });
+    const beyond = await listListings(db, { town: 'piopio', category: 'builders', q: null, page: 99, invalid: false });
     expect(first.items.length).toBe(1);
     expect(beyond.page).toBe(1);
     expect(slugs(beyond.items)).toEqual(slugs(first.items));
   });
 
   it('rejects malformed town slugs and truncates long queries', () => {
-    expect(parseListingFilters(new URL('https://x/businesses/?town=Bad Slug!')).town).toBeNull();
+    const malformed = parseListingFilters(new URL('https://x/businesses/?town=Bad Slug!'));
+    expect(malformed.town).toBeNull();
+    expect(malformed.invalid).toBe(true);
     expect(parseListingFilters(new URL('https://x/businesses/?q=' + 'a'.repeat(200))).q?.length).toBe(100);
+  });
+
+  it('returns an empty page for a malformed town filter', async () => {
+    const filters = parseListingFilters(new URL('https://x/businesses/?town=Bad Slug!'));
+    const result = await listListings(db, filters);
+
+    expect(result.items).toEqual([]);
+    expect(result.total).toBe(0);
+  });
+
+  it('treats LIKE wildcard characters in q literally', async () => {
+    const result = await listListings(db, { town: null, category: null, q: '%', page: 1, invalid: false });
+
+    expect(result.items).toEqual([]);
+    expect(result.total).toBe(0);
   });
 
   it('excludes draft and archived listings from empty-filter results', async () => {
@@ -108,7 +125,7 @@ describe('service-area coverage', () => {
       db.prepare('INSERT INTO business_service_areas (business_id, town_id) VALUES (1001, 3)'),
     ]);
     try {
-      const result = await listListings(db, { town: null, category: null, q: null, page: 1 });
+      const result = await listListings(db, { town: null, category: null, q: null, page: 1, invalid: false });
       const found = slugs(result.items);
       expect(found).not.toContain('draft-builders');
       expect(found).not.toContain('archived-builders');

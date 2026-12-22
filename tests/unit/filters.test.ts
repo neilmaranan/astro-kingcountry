@@ -8,14 +8,28 @@ describe('parseListingFilters', () => {
       category: null,
       q: null,
       page: 1,
+      invalid: false,
     });
   });
 
-  it('trims values and drops invalid slugs', () => {
+  it('trims values and flags invalid slugs', () => {
     const filters = parseListingFilters(
       new URL('https://example.test/?town=te-kuiti&category=Bad%20Slug&q=%20builders%20'),
     );
-    expect(filters).toEqual({ town: 'te-kuiti', category: null, q: 'builders', page: 1 });
+    expect(filters).toEqual({
+      town: 'te-kuiti',
+      category: null,
+      q: 'builders',
+      page: 1,
+      invalid: true,
+    });
+  });
+
+  it('leaves empty slug params valid', () => {
+    const filters = parseListingFilters(new URL('https://example.test/?town=&category='));
+    expect(filters.town).toBeNull();
+    expect(filters.category).toBeNull();
+    expect(filters.invalid).toBe(false);
   });
 
   it('parses page and truncates q to 100 characters', () => {
