@@ -1,0 +1,159 @@
+# Slice 1 Design — Public Discovery Proof
+
+Date: 2026-12-23
+Status: Approved in conversation 2026-12-23
+Scope: PROJECT-SCOPE.md build order step 1. Everything later is out of scope here.
+
+## Intent
+
+Prove the product's point of difference end to end with the smallest vertical slice:
+a published builder based in Te Kūiti, explicitly assigned Piopio, appears in
+Piopio results with one canonical profile — without a client framework and
+without auth, imports, or email.
+
+## Goals
+
+- Working Astro 7 + Cloudflare Workers + D1 scaffold: `astro dev`, `astro build`,
+  `astro preview`, local D1 migrations and seeds.
+- `/businesses/` with town-served and category filters, optional name search,
+  bounded pagination, deterministic ordering.
+- Canonical `/business/[slug]/` profile showing base town and towns served as
+  distinct facts.
+- Homepage with the search form (GET, shareable URLs) and a small grid of
+  published listings. Town/category links point at `/businesses/?town=...`
+  and `/businesses/?category=...` until hubs exist in step 5.
+- Custom 404 with navigation, HTTP 404 status.
+- Integration test that runs the real local D1 and asserts the service-area
+  query: builder serves Piopio and Te Kūiti; does not appear for an
+  unassigned town; exactly one profile.
+
+## Non-goals (deferred, from PROJECT-SCOPE.md build order 2–5)
+
+- Admin auth, listing editor, CSV/JSON imports (step 2).
+- Site pages, D1-backed `/[slug].astro`, footer (step 3).
+- Enquiry/correction forms, email (step 4).
+- Town/category hub pages, sitemap, final homepage shape, SEO beyond
+  correct titles/canonicals (step 5).
+- `enquiry_email`, `listing_sources`, `site_pages`, `correction_reports`,
+  `enquiry_events`, `admin_audit_log` — each arrives with the migration that
+  needs it.
+
+## Approaches considered
+
+### Toolchain: version pair
+
+- **A (picked): astro 7.5.3 + @astrojs/cloudflare 14.4.11 + wrangler 4.176.2.**
+  Supported pair (adapter 14 peers: astro ^7.0.0, wrangler ^4.83.0). Keeps the
+  `wrangler.jsonc` layout from PROJECT-SCOPE.md §12. D1 local workflow
+  (`wrangler d1 migrations apply --local`, `wrangler d1 execute --local
+  --file=...`) is long-documented. `astro dev` runs in real workerd since
+  Astro 6, so dev fidelity equals v15. Cloudflare ships `cf migrate` to convert
+  to v15 later.
+- **B (rejected): astro 7.5.3 + @astrojs/cloudflare 15.0.0 + cf 1.3.0.**
+  Drops wrangler for `cf` CLI and `cloudflare.config.ts`; `Astro.locals.runtime`
+  removed, env via `import { env } from 'cloudflare:workers'`. `cf` is at
+  1.3.0; local D1 migrations need a database ID even locally. Chose A because
+  slice 1's goal is proving the query, not tooling archaeology, and B's
+  advantages are not needed here.
+
+### Rendering mode
+
+- **`output: 'server'` with per-route `export const prerender = true` (picked).**
+  On-demand is the default, so a D1-backed route can never be frozen into the
+  build by a forgotten flag. Cost: 404 and static pages render on demand —
+  negligible on a Worker.
+- **`output: 'static'` with `prerender = false` opt-outs (rejected).** Same
+  result, but the failure mode (D1 page baked at build time) is silent.
+
+### Data access
+
+- **Raw D1 prepared statements in typed repository modules (picked).** D1's API
+  is thin; migrations stay plain SQL in Git (scope §3). Row types are
+  hand-written next to the SQL. No ORM.
+- **Drizzle/kysely (rejected).** Extra dependency and toolchain for zero
+  behaviour change; schema-derived types are not worth owning migrations twice.
+
+## Constraints carried from PROJECT-SCOPE.md
+
+- Strict TypeScript; queries, validation, authorisation in typed server
+  modules, not page templates (§3, §17).
+- Native forms and links; no client UI framework (§3).
+- D1 is the only source of truth; no Content Collections for D1 records (§3).
+- Service coverage comes only from `business_service_areas`; never inferred
+  from base town, address, or NZBN (§8).
+- Slugs stable lowercase kebab-case; `businesses.slug` unique (§8).
+- Draft and archived listings are never public (§8).
+- Reserve root paths for future routes (§7): `admin`, `api`, `business`,
+  `businesses`, `towns`, `categories`, `templates`, `images` — validated when
+  the slug arrives.
+
+## Decisions
+
+1. `output: 'server'`; `export const prerender = true` only on routes that do
+   not read D1.
+2. Binding access: `Astro.locals.runtime.env.DB` (adapter 14 API). A
+   `src/lib/server/db/get-db.ts` helper narrows the type once.
+3. Raw prepared SQL in `src/lib/server/repositories/`:
+   `listings.ts`, `taxonomy.ts`.
+4. Pagination: page size 20, page clamped to valid range, ordering
+   `name COLLATE NOCASE, id`. Filter counts returned with results.
+5. Vitest + `@cloudflare/vitest-pool-workers` as the only new dev
+   dependencies; the pool runs migrations + seeds against local D1.
+   Version compatibility resolved at install (unverified at design time).
+6. Schema for slice 1: `towns`, `categories`, `businesses`,
+   `business_categories`, `business_service_areas`. Foreign keys on,
+   unique slugs, index on service areas and categories for the filter paths.
+7. Seeds: `seeds/taxonomy.sql` (Te Kūiti, Ōtorohanga, Piopio, Taumarunui;
+   builders, electricians, plumbers) and `seeds/demo-listings.sql`
+   (fictional builder in Te Kūiti serving Te Kūiti + Piopio, plus one more
+   fictional business for pagination/filter variety). Site-page seeds come
+   later.
+8. Strictness: `astro check` clean; test asserts also cover the
+   "not listed for unassigned town" case, which is the invariant worth
+   protecting.
+
+## Repository shape (slice 1)
+
+```
+PROJECT-SCOPE.md
+README.md                    # setup, migrate, seed, dev, test commands
+astro.config.mjs
+wrangler.jsonc
+package.json
+tsconfig.json
+migrations/0001-core.sql
+seeds/taxonomy.sql
+seeds/demo-listings.sql
+src/
+  layouts/PublicLayout.astro
+  components/shared/Seo.astro
+  components/directory/BusinessCard.astro
+  components/directory/Filters.astro
+  lib/server/db/get-db.ts
+  lib/server/repositories/listings.ts
+  lib/server/repositories/taxonomy.ts
+  lib/validation/filters.ts
+  pages/index.astro
+  pages/businesses/index.astro
+  pages/business/[slug].astro
+  pages/404.astro
+  styles/global.css
+tests/
+  integration/service-area.test.ts
+```
+
+## Verification
+
+- `npm run build` passes with the workerd dev/preview loop.
+- `npx vitest run` passes the service-area integration test.
+- Manual check: `/businesses/?town=piopio` shows the Te Kūiti builder with
+  "Based in Te Kūiti · Serves Piopio and Te Kūiti".
+- Unknown slug returns 404 with navigation.
+
+## Later-phase notes recorded now
+
+- Migration to adapter 15 (`cf migrate`, config in `cloudflare.config.ts`,
+  `import { env } from 'cloudflare:workers'`) is a known, documented step when
+  the project wants it; not planned for slice 1.
+- When imports land (step 2), `listing_sources(source, source_id)` becomes the
+  identity table and this design's seeds get a `source`/`source_id` pair.
