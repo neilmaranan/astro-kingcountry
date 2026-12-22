@@ -1,8 +1,52 @@
 ---
 import PublicLayout from '../layouts/PublicLayout.astro';
+import Seo from '../components/shared/Seo.astro';
+import Filters from '../components/directory/Filters.astro';
+import BusinessCard from '../components/directory/BusinessCard.astro';
+import { getDb } from '../lib/server/db/get-db';
+import { listListings } from '../lib/server/repositories/listings';
+import { listTowns, listCategories } from '../lib/server/repositories/taxonomy';
+
+const db = getDb();
+const [towns, categories, results] = await Promise.all([
+  listTowns(db),
+  listCategories(db),
+  listListings(db, { town: null, category: null, q: null, page: 1 }),
+]);
+const filters = { town: null, category: null, q: null, page: 1 };
+const listings = results.items.slice(0, 6);
 ---
 
 <PublicLayout>
-  <h1>King Country Directory</h1>
-  <p><a href="/businesses/">Browse businesses</a></p>
+  <Seo slot="head" title="King Country Business Directory" />
+  <h1>Find businesses that serve your town.</h1>
+  <Filters towns={towns} categories={categories} filters={filters} />
+
+  <section>
+    <h2>Towns</h2>
+    <ul>
+      {towns.map((town) => (
+        <li><a href={`/businesses/?town=${town.slug}`}>{town.name}</a></li>
+      ))}
+    </ul>
+  </section>
+
+  <section>
+    <h2>Categories</h2>
+    <ul>
+      {categories.map((category) => (
+        <li><a href={`/businesses/?category=${category.slug}`}>{category.name}</a></li>
+      ))}
+    </ul>
+  </section>
+
+  <section>
+    <h2>Businesses</h2>
+    <ul class="card-grid">
+      {listings.map((listing) => (
+        <li><BusinessCard listing={listing} /></li>
+      ))}
+    </ul>
+    <p><a href="/businesses/">Browse all businesses</a></p>
+  </section>
 </PublicLayout>

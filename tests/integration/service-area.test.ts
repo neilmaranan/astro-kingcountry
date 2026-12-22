@@ -1,6 +1,7 @@
 import { env } from 'cloudflare:workers';
 import { describe, expect, it } from 'vitest';
 import { getListingBySlug, listListings } from '../../src/lib/server/repositories/listings';
+import { parseListingFilters } from '../../src/lib/validation/filters';
 
 const db = env.DB;
 const slugs = (items: { slug: string }[]) => items.map((item) => item.slug);
@@ -78,6 +79,44 @@ describe('service-area coverage', () => {
         db.prepare('DELETE FROM business_categories WHERE business_id = 1000'),
         db.prepare('DELETE FROM businesses WHERE id = 1000'),
         db.prepare('DELETE FROM towns WHERE id = 1000'),
+      ]);
+    }
+  });
+
+  it('clamps invalid and out-of-range page numbers', async () => {
+    expect(parseListingFilters(new URL('https://x/businesses/?page=0')).page).toBe(1);
+    expect(parseListingFilters(new URL('https://x/businesses/?page=abc')).page).toBe(1);
+
+    const first = await listListings(db, { town: 'piopio', category: 'builders', q: null, page: 1 });
+    const beyond = await listListings(db, { town: 'piopio', category: 'builders', q: null, page: 99 });
+    expect(first.items.length).toBe(1);
+    expect(beyond.page).toBe(1);
+    expect(slugs(beyond.items)).toEqual(slugs(first.items));
+  });
+
+  it('rejects malformed town slugs and truncates long queries', () => {
+    expect(parseListingFilters(new URL('https://x/businesses/?town=Bad Slug!')).town).toBeNull();
+    expect(parseListingFilters(new URL('https://x/businesses/?q=' + 'a'.repeat(200))).q?.length).toBe(100);
+  });
+
+  it('excludes draft and archived listings from empty-filter results', async () => {
+    await db.batch([
+      db.prepare(
+        "INSERT INTO businesses (id, slug, name, short_description, base_town_id, status) VALUES (1001, 'archived-builders', 'Archived Builders', NULL, 1, 'archived')",
+      ),
+      db.prepare('INSERT INTO business_categories (business_id, category_id) VALUES (1001, 1)'),
+      db.prepare('INSERT INTO business_service_areas (business_id, town_id) VALUES (1001, 3)'),
+    ]);
+    try {
+      const result = await listListings(db, { town: null, category: null, q: null, page: 1 });
+      const found = slugs(result.items);
+      expect(found).not.toContain('draft-builders');
+      expect(found).not.toContain('archived-builders');
+    } finally {
+      await db.batch([
+        db.prepare('DELETE FROM business_service_areas WHERE business_id = 1001'),
+        db.prepare('DELETE FROM business_categories WHERE business_id = 1001'),
+        db.prepare('DELETE FROM businesses WHERE id = 1001'),
       ]);
     }
   });
