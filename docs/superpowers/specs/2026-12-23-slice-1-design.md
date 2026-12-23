@@ -232,3 +232,10 @@ Date: 2026-12-23. User-approved.
 - Skipped 34 records: 4 blank, 23 nearby-town, 7 non-business (parks, bus stops, council facilities).
 - `seeds/te-kuiti-publish.sql` has no updates until review.
 - Applied to local and remote D1 on 2026-12-23. No Te Kūiti row is published.
+## Addendum: Te Kūiti publication
+
+Date: 2026-12-23. User-approved.
+
+- Published all 113 Te Kūiti listings on local and remote D1. None were marked permanently closed.
+- `seeds/te-kuiti-publish.sql` publishes approved slugs from `review.approved_all_except` in `data/te-kuiti-scrape.json` (empty list), scoped to `listing_sources.source = 'google-maps-te-kuiti'`.
+- Review CSV/Markdown show 113 approved rows.

@@ -3,6 +3,9 @@
   "snapshot_id": "sd_mxzigens2mx0ldp68u",
   "fetched_at": "2026-12-23",
   "town": "te-kuiti",
+  "review": {
+    "approved_all_except": []
+  },
   "skipped_records": [
     {
       "name": "(blank)",
