@@ -3,6 +3,9 @@
   "snapshot_id": "sd_mxzela9mku9m6jm0h",
   "fetched_at": "2026-12-23",
   "town": "piopio",
+  "review": {
+    "approved_all_except": ["farm-source-piopio"]
+  },
   "skipped_records": [
     { "name": "Piopio", "reason": "Generic Google Maps record (bus station); not a reviewable business." },
     { "name": "Piopio", "reason": "Duplicate motel record at 12 Ruru Street; matches Fat Owl Motel, Bar & Eatery." }

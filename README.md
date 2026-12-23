@@ -39,11 +39,11 @@ Adapter 14 is used instead of 15 to keep the `wrangler.jsonc` layout from `PROJE
 ## Migrations and seeds
 
 - Migrations: `migrations/` (`0001-core.sql`, `0002-listing-detail.sql`, `0003-subcategories.sql`, `0004-import-fields.sql`)
-- Seeds: `seeds/taxonomy.sql` (4 towns, 15 main categories, 112 subcategories), `seeds/demo-listings.sql` (local fixtures), `seeds/demo-remote.sql` (10 fictional preview listings), `seeds/piopio-drafts.sql` (38 real Piopio scrape drafts, hidden until reviewed)
+- Seeds: `seeds/taxonomy.sql` (4 towns, 15 main categories, 112 subcategories), `seeds/demo-listings.sql` (local fixtures), `seeds/demo-remote.sql` (10 fictional preview listings), `seeds/piopio-drafts.sql` (38 real Piopio scrape drafts, hidden until reviewed), `seeds/piopio-publish.sql` (publishes the 37 reviewed Piopio rows, keeps Farm Source Piopio draft)
 
 Demo seed data is fictional. `seeds/taxonomy.sql` also removes the legacy `builders`, `electricians`, and `plumbers` categories and their links, so re-running it upgrades an existing database. Re-run `seeds/demo-listings.sql` and `seeds/demo-remote.sql` afterwards to reassign demo businesses to the new category slugs.
 
-Piopio scraped rows import as `draft` with provenance in `listing_sources`. Review `data/piopio-review.md` or `data/piopio-review.csv` before publishing any slug. Regenerate the drafts, review pair, and SQL from `data/piopio-scrape.json` with `node scripts/build-piopio-review.mjs`.
+Piopio scraped rows import as `draft` with provenance in `listing_sources`. Review `data/piopio-review.md` or `data/piopio-review.csv` before publishing any slug. `seeds/piopio-publish.sql` publishes approved slugs listed in `data/piopio-scrape.json` (`review.approved_all_except`), currently all except Farm Source Piopio. Regenerate the drafts, publish SQL, review pair, and import SQL from `data/piopio-scrape.json` with `node scripts/build-piopio-review.mjs`.
 
 ## `database_id` placeholder
 
@@ -73,6 +73,7 @@ npx wrangler d1 execute DB --remote --file=seeds/taxonomy.sql
 npx wrangler d1 execute DB --remote --file=seeds/demo-listings.sql
 npx wrangler d1 execute DB --remote --file=seeds/demo-remote.sql
 npx wrangler d1 execute DB --remote --file=seeds/piopio-drafts.sql
+npx wrangler d1 execute DB --remote --file=seeds/piopio-publish.sql
 ```
 
 Skip the fictional seed files if you do not want fictional rows in that environment.
@@ -96,7 +97,7 @@ Built so far:
 - Canonical `/business/[slug]/` business profile with breadcrumbs, contact actions, description, services, facts, and related businesses
 - 15-category King Country taxonomy with 112 subcategories (trades, food, accommodation, tourism, retail, health, professional services, and more); main category filters include their subcategories, subcategory filters match exactly
 - `listing_placements` table ready for featured cards and category/subcategory/town sponsors (no UI yet)
-- Piopio scrape pilot: address, opening hours, coordinates, and social columns; `listing_sources` and `import_runs` provenance; 38 draft Piopio listings plus review Markdown/CSV pair
+- Piopio scrape pilot: address, opening hours, coordinates, and social columns; `listing_sources` and `import_runs` provenance; 38 draft Piopio listings plus review Markdown/CSV pair; 37 published and Farm Source Piopio kept draft
 - Custom 404 page
 - Grayscale directory template (no LocalFinds colour scheme)
 - Service-area, related-listing, filter, and contact-link tests on local D1

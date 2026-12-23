@@ -4,6 +4,7 @@ import { getListingBySlug, listListings, listRelatedListings } from '../../src/l
 import { getCategoryPath, listCategories } from '../../src/lib/server/repositories/taxonomy';
 import { parseListingFilters } from '../../src/lib/validation/filters';
 import piopioSql from '../../seeds/piopio-drafts.sql?raw';
+import piopioPublishSql from '../../seeds/piopio-publish.sql?raw';
 
 const db = env.DB;
 const slugs = (items: { slug: string }[]) => items.map((item) => item.slug);
@@ -311,6 +312,29 @@ describe('service-area coverage', () => {
     const listed = await listListings(db, { town: 'piopio', category: null, q: null, page: 1, invalid: false });
     expect(slugs(listed.items)).not.toContain('fat-pigeon-cafe');
     expect(await getListingBySlug(db, 'fat-pigeon-cafe')).toBeNull();
+
+    const publishSql = piopioPublishSql
+      .split('\n')
+      .filter((line) => line.trim() && !line.trim().startsWith('--'))
+      .join('\n');
+    await db.prepare(publishSql).run();
+    const published = await db
+      .prepare(
+        `SELECT
+          (SELECT COUNT(*) FROM businesses b JOIN listing_sources s ON s.business_id = b.id WHERE s.source = 'google-maps-piopio' AND b.status = 'published') AS live,
+          (SELECT COUNT(*) FROM businesses b JOIN listing_sources s ON s.business_id = b.id WHERE s.source = 'google-maps-piopio' AND b.status = 'draft') AS drafts`,
+      )
+      .first<{ live: number; drafts: number }>();
+    expect(published).toEqual({ live: 37, drafts: 1 });
+
+    const publicPiopio = await listListings(db, { town: 'piopio', category: null, q: 'fat pigeon', page: 1, invalid: false });
+    expect(slugs(publicPiopio.items)).toEqual(['fat-pigeon-cafe']);
+    expect((await getListingBySlug(db, 'fat-pigeon-cafe'))?.street_address).toContain('41 Moa Street');
+    expect(await getListingBySlug(db, 'farm-source-piopio')).toBeNull();
+
+    await db
+      .prepare("UPDATE businesses SET status = 'draft' WHERE id IN (SELECT business_id FROM listing_sources WHERE source = 'google-maps-piopio')")
+      .run();
   });
 
   it('stores import provenance and enforces one source record per source id', async () => {
