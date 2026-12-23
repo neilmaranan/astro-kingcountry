@@ -9,7 +9,8 @@
     "check": "astro check",
     "test": "vitest run",
     "db:migrate:local": "wrangler d1 migrations apply DB --local",
-    "db:seed:local": "wrangler d1 execute DB --local --file=seeds/taxonomy.sql && wrangler d1 execute DB --local --file=seeds/demo-listings.sql"
+    "db:seed:local": "wrangler d1 execute DB --local --file=seeds/taxonomy.sql && wrangler d1 execute DB --local --file=seeds/demo-listings.sql",
+    "data:piopio": "node scripts/build-piopio-review.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "14.4.11",

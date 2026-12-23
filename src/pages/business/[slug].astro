@@ -20,6 +20,14 @@ if (!listing) {
 const emailLink = listing?.public_email ? emailHref(listing.public_email) : null;
 const phoneLink = listing?.phone ? phoneHref(listing.phone) : null;
 const websiteLink = listing?.website ? websiteHref(listing.website) : null;
+const facebookLink = listing?.facebook_url ? websiteHref(listing.facebook_url) : null;
+const instagramLink = listing?.instagram_url ? websiteHref(listing.instagram_url) : null;
+const directionsLink =
+  listing?.latitude != null && listing?.longitude != null
+    ? `https://www.google.com/maps/dir/?api=1&destination=${listing.latitude},${listing.longitude}`
+    : listing?.street_address
+      ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(listing.street_address)}`
+      : null;
 const paragraphs = (listing?.description ?? '')
   .split(/\n\s*\n/)
   .map((paragraph) => paragraph.trim())
@@ -62,12 +70,15 @@ const primaryTown = listing?.served_towns[0];
       <h1>{listing.name}</h1>
       {listing.short_description && <p class="profile-lede">{listing.short_description}</p>}
 
-      {(phoneLink || emailLink || websiteLink) && (
+      {(phoneLink || emailLink || websiteLink || directionsLink) && (
         <div class="profile-actions">
           {phoneLink && <a class="button" href={phoneLink}>Call</a>}
           {emailLink && <a class="button-secondary" href={emailLink}>Email</a>}
           {websiteLink && (
             <a class="button-secondary" href={websiteLink} rel="external nofollow noopener" target="_blank">Visit website</a>
+          )}
+          {directionsLink && (
+            <a class="button-secondary" href={directionsLink} rel="external nofollow noopener" target="_blank">Directions</a>
           )}
         </div>
       )}
@@ -128,6 +139,18 @@ const primaryTown = listing?.served_towns[0];
               <dd>{listing.base_town_name}</dd>
             </>
           )}
+          {listing.street_address && (
+            <>
+              <dt>Address</dt>
+              <dd>{listing.street_address}</dd>
+            </>
+          )}
+          {listing.opening_hours && (
+            <>
+              <dt>Opening hours</dt>
+              <dd class="opening-hours">{listing.opening_hours}</dd>
+            </>
+          )}
           {listing.served_towns.length > 0 && (
             <>
               <dt>Serves</dt>
@@ -168,6 +191,30 @@ const primaryTown = listing?.served_towns[0];
                   <a href={websiteLink} rel="external nofollow noopener" target="_blank">{listing.website}</a>
                 ) : (
                   listing.website
+                )}
+              </dd>
+            </>
+          )}
+          {listing.facebook_url && (
+            <>
+              <dt>Facebook</dt>
+              <dd>
+                {facebookLink ? (
+                  <a href={facebookLink} rel="external nofollow noopener" target="_blank">{listing.facebook_url}</a>
+                ) : (
+                  listing.facebook_url
+                )}
+              </dd>
+            </>
+          )}
+          {listing.instagram_url && (
+            <>
+              <dt>Instagram</dt>
+              <dd>
+                {instagramLink ? (
+                  <a href={instagramLink} rel="external nofollow noopener" target="_blank">{listing.instagram_url}</a>
+                ) : (
+                  listing.instagram_url
                 )}
               </dd>
             </>

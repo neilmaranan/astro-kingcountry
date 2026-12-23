@@ -24,6 +24,12 @@ export type BusinessProfile = Omit<ListingCard, 'served_town_names'> & {
   public_email: string | null;
   phone: string | null;
   website: string | null;
+  street_address: string | null;
+  opening_hours: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  facebook_url: string | null;
+  instagram_url: string | null;
   last_checked_at: string | null;
   description: string | null;
   services: string[];
@@ -186,7 +192,8 @@ export async function getListingBySlug(db: D1Database, slug: string): Promise<Bu
     .prepare(
       `SELECT b.id, b.slug, b.name, b.short_description, b.description, b.services,
         bt.name AS base_town_name,
-        b.public_email, b.phone, b.website, b.last_checked_at
+        b.public_email, b.phone, b.website, b.street_address, b.opening_hours,
+        b.latitude, b.longitude, b.facebook_url, b.instagram_url, b.last_checked_at
       FROM businesses b
       LEFT JOIN towns bt ON bt.id = b.base_town_id AND bt.status = 'published'
       WHERE b.slug = ?1 AND b.status = 'published'`,
@@ -203,6 +210,12 @@ export async function getListingBySlug(db: D1Database, slug: string): Promise<Bu
       public_email: string | null;
       phone: string | null;
       website: string | null;
+      street_address: string | null;
+      opening_hours: string | null;
+      latitude: number | null;
+      longitude: number | null;
+      facebook_url: string | null;
+      instagram_url: string | null;
       last_checked_at: string | null;
     }>();
 
@@ -264,6 +277,12 @@ export async function getListingBySlug(db: D1Database, slug: string): Promise<Bu
     public_email: row.public_email,
     phone: row.phone,
     website: row.website,
+    street_address: row.street_address,
+    opening_hours: row.opening_hours,
+    latitude: row.latitude,
+    longitude: row.longitude,
+    facebook_url: row.facebook_url,
+    instagram_url: row.instagram_url,
     last_checked_at: row.last_checked_at,
   };
 }

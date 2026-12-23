@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { getListingBySlug, listListings, listRelatedListings } from '../../src/lib/server/repositories/listings';
 import { getCategoryPath, listCategories } from '../../src/lib/server/repositories/taxonomy';
 import { parseListingFilters } from '../../src/lib/validation/filters';
+import piopioSql from '../../seeds/piopio-drafts.sql?raw';
 
 const db = env.DB;
 const slugs = (items: { slug: string }[]) => items.map((item) => item.slug);
@@ -48,6 +49,10 @@ describe('service-area coverage', () => {
     ]);
     expect(profile?.description).toContain('fictional building crew');
     expect(profile?.services).toEqual(['House building', 'Renovations', 'Roofing']);
+    expect(profile?.street_address).toBeNull();
+    expect(profile?.opening_hours).toBeNull();
+    expect(profile?.latitude).toBeNull();
+    expect(profile?.facebook_url).toBeNull();
     expect(profile?.served_towns).toEqual([
       { slug: 'piopio', name: 'Piopio' },
       { slug: 'te-kuiti', name: 'Te Kūiti' },
@@ -271,6 +276,64 @@ describe('service-area coverage', () => {
     ).rejects.toThrow();
 
     await db.prepare('DELETE FROM listing_placements WHERE business_id = 1').run();
+  });
+
+  it('imports Piopio scrape rows as idempotent drafts with provenance and hides them publicly', async () => {
+    const statements = piopioSql
+      .split('\n')
+      .filter((line) => line.trim() && !line.trim().startsWith('--'))
+      .map((line) => line.trim());
+    const runImport = () => db.batch(statements.map((statement) => db.prepare(statement)));
+
+    await runImport();
+    await runImport();
+
+    const counts = await db
+      .prepare(
+        `SELECT
+          (SELECT COUNT(*) FROM businesses WHERE slug IN ('fat-pigeon-cafe', 'tlc-charging-station', 'tlc-charging-station-2')) AS named,
+          (SELECT COUNT(*) FROM businesses b JOIN listing_sources s ON s.business_id = b.id WHERE s.source = 'google-maps-piopio' AND b.status = 'draft') AS drafts,
+          (SELECT COUNT(*) FROM listing_sources WHERE source = 'google-maps-piopio') AS sources,
+          (SELECT COUNT(*) FROM business_service_areas sa JOIN businesses b ON b.id = sa.business_id JOIN towns t ON t.id = sa.town_id WHERE t.slug = 'piopio' AND b.status = 'draft' AND b.id IN (SELECT business_id FROM listing_sources WHERE source = 'google-maps-piopio')) AS served`,
+      )
+      .first<{ named: number; drafts: number; sources: number; served: number }>();
+    expect(counts).toEqual({ named: 3, drafts: 38, sources: 38, served: 38 });
+
+    const detail = await db
+      .prepare("SELECT street_address, opening_hours, facebook_url, latitude, website FROM businesses WHERE slug = 'dc-auto-repairs'")
+      .first<{ street_address: string | null; opening_hours: string | null; facebook_url: string | null; latitude: number | null; website: string | null }>();
+    expect(detail?.street_address).toContain('11 Huia Street');
+    expect(detail?.opening_hours).toContain('Thursday: 8 AM–5 PM');
+    expect(detail?.facebook_url).toContain('facebook.com');
+    expect(detail?.website).toBeNull();
+    expect(detail?.latitude).toBeCloseTo(-38.4677638);
+
+    const listed = await listListings(db, { town: 'piopio', category: null, q: null, page: 1, invalid: false });
+    expect(slugs(listed.items)).not.toContain('fat-pigeon-cafe');
+    expect(await getListingBySlug(db, 'fat-pigeon-cafe')).toBeNull();
+  });
+
+  it('stores import provenance and enforces one source record per source id', async () => {
+    const run = await db
+      .prepare("INSERT INTO import_runs (source, status, records_seen, records_created) VALUES ('google-maps', 'completed', 10, 3)")
+      .run();
+    expect(Number(run.meta.last_row_id)).toBeGreaterThan(0);
+
+    await db
+      .prepare(
+        "INSERT INTO listing_sources (business_id, source, source_id, source_url) VALUES (1, 'google-maps', 'place-1', 'https://maps.example/place-1')",
+      )
+      .run();
+    await expect(
+      db
+        .prepare(
+          "INSERT INTO listing_sources (business_id, source, source_id) VALUES (1, 'google-maps', 'place-1')",
+        )
+        .run(),
+    ).rejects.toThrow();
+
+    await db.prepare("DELETE FROM listing_sources WHERE source = 'google-maps' AND source_id = 'place-1'").run();
+    await db.prepare("DELETE FROM import_runs WHERE source = 'google-maps'").run();
   });
 
   it('lists related businesses by shared category first, then shared town, excluding current and drafts', async () => {

@@ -610,6 +610,10 @@ main {
   font-size: 0.98rem;
 }
 
+.opening-hours {
+  white-space: pre-line;
+}
+
 .profile-details ul {
   margin: 0;
   padding-left: 1.1rem;

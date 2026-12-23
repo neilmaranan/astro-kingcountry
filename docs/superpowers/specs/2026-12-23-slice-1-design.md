@@ -178,3 +178,14 @@ Date: 2026-12-23. User-approved.
 - Browse: ?category=<main> includes subcategory listings; ?category=<sub> matches only that subcategory. Draft subcategories and subs under draft mains stay hidden. Active category shows main › sub breadcrumb and heading.
 - Profile: categories carry parent; breadcrumb is Browse businesses › main › sub › primary served town; pills and facts show both levels.
 - Related ranking: exact shared category, then shared main category, then shared served town.
+
+## Addendum: Piopio scrape pilot
+
+Date: 2026-12-23. User-approved.
+
+- `migrations/0004-import-fields.sql`: adds `street_address`, `opening_hours`, `latitude`, `longitude`, `facebook_url`, `instagram_url` to `businesses`; adds `listing_sources` (provenance, unique source + source id) and `import_runs` (import audit).
+- `data/piopio-scrape.json`: cleaned Bright Data Google Maps snapshot for Piopio; two generic/duplicate records skipped.
+- `scripts/build-piopio-review.mjs` (`npm run data:piopio`): maps Google categories to our main + subcategory taxonomy, generates `data/piopio-review.md`, `data/piopio-review.csv`, and `seeds/piopio-drafts.sql`.
+- All 38 scraped Piopio rows import as `draft` with `listing_sources` provenance and Piopio as served town. Public queries keep them hidden until a reviewer approves and publishes slugs.
+- Detail page shows address, opening hours, Directions link (coordinates, fallback address), and Facebook/Instagram links when present.
+- Applied to local D1 and remote D1 on 2026-12-23 (migration 0004 + `seeds/piopio-drafts.sql`); no scraped row is published.
