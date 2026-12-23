@@ -248,3 +248,10 @@ Date: 2026-12-23. User-approved.
 - Skipped 27 records: 5 blank, 20 nearby-town (Waitomo, Kihikihi, Te Kūiti, Te Awamutu, Hauturu), 2 non-business (public pool, playground).
 - Slug collisions with other towns get a `-otorohanga` suffix; `scripts/build-town-review.mjs` reads existing town draft seeds to avoid cross-town slug reuse.
 - `seeds/otorohanga-publish.sql` has no updates until review. Applied to local and remote D1. No Ōtorohanga row is published.
+## Addendum: Ōtorohanga publication
+
+Date: 2026-12-23. User-approved.
+
+- Published all 119 Ōtorohanga listings on local and remote D1. None were marked permanently closed.
+- `seeds/otorohanga-publish.sql` publishes approved slugs from `review.approved_all_except` in `data/otorohanga-scrape.json` (empty list), scoped to `listing_sources.source = 'google-maps-otorohanga'`.
+- Review CSV/Markdown show 119 approved rows.
