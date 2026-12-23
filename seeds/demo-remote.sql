@@ -48,15 +48,25 @@ INSERT OR IGNORE INTO businesses (id, slug, name, short_description, description
 
 INSERT OR IGNORE INTO business_categories (business_id, category_id) VALUES
   (101, (SELECT id FROM categories WHERE slug = 'property-maintenance')),
+  (101, (SELECT id FROM categories WHERE slug = 'painters')),
   (102, (SELECT id FROM categories WHERE slug = 'electrical-solar')),
+  (102, (SELECT id FROM categories WHERE slug = 'electricians')),
   (103, (SELECT id FROM categories WHERE slug = 'builders-construction')),
+  (103, (SELECT id FROM categories WHERE slug = 'house-builders')),
   (104, (SELECT id FROM categories WHERE slug = 'plumbing-gas-drainage')),
+  (104, (SELECT id FROM categories WHERE slug = 'plumbers')),
   (105, (SELECT id FROM categories WHERE slug = 'plumbing-gas-drainage')),
+  (105, (SELECT id FROM categories WHERE slug = 'plumbers')),
   (106, (SELECT id FROM categories WHERE slug = 'electrical-solar')),
+  (106, (SELECT id FROM categories WHERE slug = 'electricians')),
   (107, (SELECT id FROM categories WHERE slug = 'builders-construction')),
+  (107, (SELECT id FROM categories WHERE slug = 'renovations')),
   (108, (SELECT id FROM categories WHERE slug = 'electrical-solar')),
+  (108, (SELECT id FROM categories WHERE slug = 'solar-installation')),
   (109, (SELECT id FROM categories WHERE slug = 'plumbing-gas-drainage')),
-  (110, (SELECT id FROM categories WHERE slug = 'builders-construction'));
+  (109, (SELECT id FROM categories WHERE slug = 'drainlayers')),
+  (110, (SELECT id FROM categories WHERE slug = 'builders-construction')),
+  (110, (SELECT id FROM categories WHERE slug = 'house-builders'));
 
 INSERT OR IGNORE INTO business_service_areas (business_id, town_id) VALUES
   (101, (SELECT id FROM towns WHERE slug = 'piopio')),

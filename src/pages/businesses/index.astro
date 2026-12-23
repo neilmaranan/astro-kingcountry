@@ -6,15 +6,16 @@ import BusinessCard from '../../components/directory/BusinessCard.astro';
 import { getDb } from '../../lib/server/db/get-db';
 import { parseListingFilters } from '../../lib/validation/filters';
 import { listListings } from '../../lib/server/repositories/listings';
-import { listTowns, listCategories } from '../../lib/server/repositories/taxonomy';
+import { listTowns, listCategories, getCategoryPath } from '../../lib/server/repositories/taxonomy';
 
 const url = new URL(Astro.request.url);
 const filters = parseListingFilters(url);
 const db = getDb();
-const [towns, categories, results] = await Promise.all([
+const [towns, categories, results, categoryPath] = await Promise.all([
   listTowns(db),
   listCategories(db),
   listListings(db, filters),
+  filters.category ? getCategoryPath(db, filters.category) : Promise.resolve(null),
 ]);
 
 function pageHref(page: number): string {
@@ -36,7 +37,31 @@ function pageHref(page: number): string {
   />
   <header class="profile-header">
     <p class="eyebrow">Directory</p>
-    <h1>Browse businesses</h1>
+    {categoryPath ? (
+      <>
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/businesses/">Browse businesses</a>
+          <span aria-hidden="true">›</span>
+          {categoryPath.sub ? (
+            <a href={`/businesses/?category=${encodeURIComponent(categoryPath.main.slug)}`}>
+              {categoryPath.main.name}
+            </a>
+          ) : (
+            <span>{categoryPath.main.name}</span>
+          )}
+          {categoryPath.sub && (
+            <>
+              <span aria-hidden="true">›</span>
+              <span>{categoryPath.sub.name}</span>
+            </>
+          )}
+        </nav>
+        <h1>{categoryPath.sub ? categoryPath.sub.name : categoryPath.main.name}</h1>
+        {categoryPath.sub && <p class="lede">in {categoryPath.main.name}</p>}
+      </>
+    ) : (
+      <h1>Browse businesses</h1>
+    )}
   </header>
   <Filters towns={towns} categories={categories} filters={filters} />
   <p class="results-count">

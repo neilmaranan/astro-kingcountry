@@ -1,10 +1,10 @@
 ---
 import type { ListingFilters } from '../../lib/validation/filters';
-import type { Term } from '../../lib/server/repositories/taxonomy';
+import type { CategoryNode, Term } from '../../lib/server/repositories/taxonomy';
 
 interface Props {
   towns: Term[];
-  categories: Term[];
+  categories: CategoryNode[];
   filters: ListingFilters;
 }
 
@@ -26,7 +26,14 @@ const { towns, categories, filters } = Astro.props;
     <select id="filter-category" name="category">
       <option value="">All categories</option>
       {categories.map((category) => (
-        <option value={category.slug} selected={filters.category === category.slug}>{category.name}</option>
+        <optgroup label={category.name}>
+          <option value={category.slug} selected={filters.category === category.slug}>
+            All {category.name}
+          </option>
+          {category.subcategories.map((sub) => (
+            <option value={sub.slug} selected={filters.category === sub.slug}>{sub.name}</option>
+          ))}
+        </optgroup>
       ))}
     </select>
   </label>

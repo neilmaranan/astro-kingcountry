@@ -38,8 +38,8 @@ Adapter 14 is used instead of 15 to keep the `wrangler.jsonc` layout from `PROJE
 
 ## Migrations and seeds
 
-- Migrations: `migrations/` (`migrations/0001-core.sql`, `migrations/0002-listing-detail.sql`)
-- Seeds: `seeds/taxonomy.sql` (4 towns, 15 categories), `seeds/demo-listings.sql` (local fixtures), `seeds/demo-remote.sql` (10 fictional preview listings)
+- Migrations: `migrations/` (`0001-core.sql`, `0002-listing-detail.sql`, `0003-subcategories.sql`)
+- Seeds: `seeds/taxonomy.sql` (4 towns, 15 main categories, 112 subcategories), `seeds/demo-listings.sql` (local fixtures), `seeds/demo-remote.sql` (10 fictional preview listings)
 
 Seed data is fictional. `seeds/taxonomy.sql` also removes the legacy `builders`, `electricians`, and `plumbers` categories and their links, so re-running it upgrades an existing database. Re-run `seeds/demo-listings.sql` and `seeds/demo-remote.sql` afterwards to reassign demo businesses to the new category slugs.
 
@@ -91,7 +91,8 @@ Built so far:
 - Homepage with search form, town/category links, and a small listings grid
 - `/businesses/` browse page with town, category, and name filters and pagination
 - Canonical `/business/[slug]/` business profile with breadcrumbs, contact actions, description, services, facts, and related businesses
-- 15-category King Country taxonomy (trades, food, accommodation, tourism, retail, health, professional services, and more)
+- 15-category King Country taxonomy with 112 subcategories (trades, food, accommodation, tourism, retail, health, professional services, and more); main category filters include their subcategories, subcategory filters match exactly
+- `listing_placements` table ready for featured cards and category/subcategory/town sponsors (no UI yet)
 - Custom 404 page
 - Grayscale directory template (no LocalFinds colour scheme)
 - Service-area, related-listing, filter, and contact-link tests on local D1

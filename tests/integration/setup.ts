@@ -1,6 +1,7 @@
 import { env } from 'cloudflare:workers';
 import coreSql from '../../migrations/0001-core.sql?raw';
 import detailSql from '../../migrations/0002-listing-detail.sql?raw';
+import subcategoriesSql from '../../migrations/0003-subcategories.sql?raw';
 import taxonomySql from '../../seeds/taxonomy.sql?raw';
 import demoListingsSql from '../../seeds/demo-listings.sql?raw';
 
@@ -19,6 +20,7 @@ function statements(sql: string): string[] {
 await env.DB.batch([
   ...statements(coreSql),
   ...statements(detailSql),
+  ...statements(subcategoriesSql),
   ...statements(taxonomySql),
   ...statements(demoListingsSql),
 ].map((statement) => env.DB.prepare(statement)));

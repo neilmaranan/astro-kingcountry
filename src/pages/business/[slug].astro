@@ -24,7 +24,8 @@ const paragraphs = (listing?.description ?? '')
   .split(/\n\s*\n/)
   .map((paragraph) => paragraph.trim())
   .filter(Boolean);
-const primaryCategory = listing?.categories[0];
+const primaryMain = listing?.categories.find((category) => category.parent === null);
+const primarySub = listing?.categories.find((category) => category.parent !== null);
 const primaryTown = listing?.served_towns[0];
 ---
 
@@ -37,10 +38,16 @@ const primaryTown = listing?.served_towns[0];
     />
     <nav class="breadcrumbs" aria-label="Breadcrumb">
       <a href="/businesses/">Browse businesses</a>
-      {primaryCategory && (
+      {primaryMain && (
         <>
           <span aria-hidden="true">›</span>
-          <a href={`/businesses/?category=${encodeURIComponent(primaryCategory.slug)}`}>{primaryCategory.name}</a>
+          <a href={`/businesses/?category=${encodeURIComponent(primaryMain.slug)}`}>{primaryMain.name}</a>
+        </>
+      )}
+      {primarySub && (
+        <>
+          <span aria-hidden="true">›</span>
+          <a href={`/businesses/?category=${encodeURIComponent(primarySub.slug)}`}>{primarySub.name}</a>
         </>
       )}
       {primaryTown && (
@@ -132,7 +139,9 @@ const primaryTown = listing?.served_towns[0];
               <dt>Categories</dt>
               <dd>
                 <ul>
-                  {listing.categories.map((category) => <li>{category.name}</li>)}
+                  {listing.categories.map((category) => (
+                    <li>{category.parent ? `${category.parent.name} › ${category.name}` : category.name}</li>
+                  ))}
                 </ul>
               </dd>
             </>

@@ -16,6 +16,10 @@ export type TermRef = {
   name: string;
 };
 
+export type BusinessCategoryRef = TermRef & {
+  parent: TermRef | null;
+};
+
 export type BusinessProfile = Omit<ListingCard, 'served_town_names'> & {
   public_email: string | null;
   phone: string | null;
@@ -24,7 +28,7 @@ export type BusinessProfile = Omit<ListingCard, 'served_town_names'> & {
   description: string | null;
   services: string[];
   served_towns: TermRef[];
-  categories: TermRef[];
+  categories: BusinessCategoryRef[];
 };
 
 export type ListingPage = {
@@ -49,7 +53,13 @@ const PREDICATES = `
       OR EXISTS (
         SELECT 1 FROM business_categories bc
         JOIN categories c ON c.id = bc.category_id
-        WHERE bc.business_id = b.id AND c.slug = ?2 AND c.status = 'published'
+        LEFT JOIN categories p ON p.id = c.parent_id
+        WHERE bc.business_id = b.id
+          AND c.status = 'published'
+          AND (
+            c.slug = ?2
+            OR (p.slug = ?2 AND p.status = 'published')
+          )
       )
     )
     AND (?3 IS NULL OR b.name LIKE '%' || ?3 || '%' ESCAPE '\\')
@@ -66,6 +76,47 @@ const CARD_SELECT = `
     ) AS served_towns
   FROM businesses b
   LEFT JOIN towns bt ON bt.id = b.base_town_id AND bt.status = 'published'
+`;
+
+const SHARED_EXACT_CATEGORY = `
+  EXISTS (
+    SELECT 1 FROM business_categories bc
+    JOIN categories c ON c.id = bc.category_id AND c.status = 'published'
+    WHERE bc.business_id = b.id
+      AND bc.category_id IN (
+        SELECT bc1.category_id FROM business_categories bc1
+        JOIN categories c1 ON c1.id = bc1.category_id AND c1.status = 'published'
+        WHERE bc1.business_id = ?1
+      )
+  )
+`;
+
+const SHARED_MAIN_CATEGORY = `
+  EXISTS (
+    SELECT 1 FROM business_categories bc
+    JOIN categories c ON c.id = bc.category_id AND c.status = 'published'
+    JOIN categories p ON p.id = COALESCE(c.parent_id, c.id) AND p.status = 'published'
+    WHERE bc.business_id = b.id
+      AND p.id IN (
+        SELECT COALESCE(c1.parent_id, c1.id)
+        FROM business_categories bc1
+        JOIN categories c1 ON c1.id = bc1.category_id AND c1.status = 'published'
+        WHERE bc1.business_id = ?1
+      )
+  )
+`;
+
+const SHARED_TOWN = `
+  EXISTS (
+    SELECT 1 FROM business_service_areas sa
+    JOIN towns t ON t.id = sa.town_id AND t.status = 'published'
+    WHERE sa.business_id = b.id
+      AND sa.town_id IN (
+        SELECT sa1.town_id FROM business_service_areas sa1
+        JOIN towns t1 ON t1.id = sa1.town_id AND t1.status = 'published'
+        WHERE sa1.business_id = ?1
+      )
+  )
 `;
 
 type ItemRow = {
@@ -170,15 +221,35 @@ export async function getListingBySlug(db: D1Database, slug: string): Promise<Bu
       .all<TermRef>(),
     db
       .prepare(
-        `SELECT c.slug, c.name
+        `SELECT c.slug, c.name,
+          p.slug AS parent_slug, p.name AS parent_name
         FROM business_categories bc
         JOIN categories c ON c.id = bc.category_id
-        WHERE bc.business_id = ?1 AND c.status = 'published'
-        ORDER BY c.name COLLATE NOCASE, c.id`,
+        LEFT JOIN categories p ON p.id = c.parent_id AND p.status = 'published'
+        WHERE bc.business_id = ?1
+          AND c.status = 'published'
+          AND (c.parent_id IS NULL OR p.id IS NOT NULL)
+        ORDER BY COALESCE(p.name, c.name) COLLATE NOCASE,
+          CASE WHEN c.parent_id IS NULL THEN 0 ELSE 1 END,
+          c.name COLLATE NOCASE, c.id`,
       )
       .bind(row.id)
-      .all<TermRef>(),
+      .all<{
+        slug: string;
+        name: string;
+        parent_slug: string | null;
+        parent_name: string | null;
+      }>(),
   ]);
+
+  const categories: BusinessCategoryRef[] = categoryResult.results.map((cat) => ({
+    slug: cat.slug,
+    name: cat.name,
+    parent:
+      cat.parent_slug && cat.parent_name
+        ? { slug: cat.parent_slug, name: cat.parent_name }
+        : null,
+  }));
 
   return {
     id: row.id,
@@ -189,7 +260,7 @@ export async function getListingBySlug(db: D1Database, slug: string): Promise<Bu
     services: splitServices(row.services),
     base_town_name: row.base_town_name,
     served_towns: servedResult.results,
-    categories: categoryResult.results,
+    categories,
     public_email: row.public_email,
     phone: row.phone,
     website: row.website,
@@ -207,25 +278,14 @@ export async function listRelatedListings(
       `${CARD_SELECT}
       WHERE b.status = 'published' AND b.id != ?1
         AND (
-          EXISTS (
-            SELECT 1 FROM business_categories bc
-            JOIN categories c ON c.id = bc.category_id AND c.status = 'published'
-            WHERE bc.business_id = b.id
-              AND bc.category_id IN (SELECT category_id FROM business_categories WHERE business_id = ?1)
-          )
-          OR EXISTS (
-            SELECT 1 FROM business_service_areas sa
-            JOIN towns t ON t.id = sa.town_id AND t.status = 'published'
-            WHERE sa.business_id = b.id
-              AND sa.town_id IN (SELECT town_id FROM business_service_areas WHERE business_id = ?1)
-          )
+          ${SHARED_EXACT_CATEGORY}
+          OR ${SHARED_MAIN_CATEGORY}
+          OR ${SHARED_TOWN}
         )
-      ORDER BY EXISTS (
-        SELECT 1 FROM business_categories bc2
-        JOIN categories c2 ON c2.id = bc2.category_id AND c2.status = 'published'
-        WHERE bc2.business_id = b.id
-          AND bc2.category_id IN (SELECT category_id FROM business_categories WHERE business_id = ?1)
-      ) DESC, b.name COLLATE NOCASE, b.id
+      ORDER BY
+        ${SHARED_EXACT_CATEGORY} DESC,
+        ${SHARED_MAIN_CATEGORY} DESC,
+        b.name COLLATE NOCASE, b.id
       LIMIT ?2`,
     )
     .bind(businessId, Math.max(1, Math.trunc(limit)))

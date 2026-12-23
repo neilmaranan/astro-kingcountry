@@ -1,6 +1,7 @@
 import { env } from 'cloudflare:workers';
 import { describe, expect, it } from 'vitest';
 import { getListingBySlug, listListings, listRelatedListings } from '../../src/lib/server/repositories/listings';
+import { getCategoryPath, listCategories } from '../../src/lib/server/repositories/taxonomy';
 import { parseListingFilters } from '../../src/lib/validation/filters';
 
 const db = env.DB;
@@ -38,7 +39,12 @@ describe('service-area coverage', () => {
     const profile = await getListingBySlug(db, 'example-builders');
     expect(profile?.slug).toBe('example-builders');
     expect(profile?.categories).toEqual([
-      { slug: 'builders-construction', name: 'Builders & Construction' },
+      { slug: 'builders-construction', name: 'Builders & Construction', parent: null },
+      {
+        slug: 'house-builders',
+        name: 'House Builders',
+        parent: { slug: 'builders-construction', name: 'Builders & Construction' },
+      },
     ]);
     expect(profile?.description).toContain('fictional building crew');
     expect(profile?.services).toEqual(['House building', 'Renovations', 'Roofing']);
@@ -144,6 +150,127 @@ describe('service-area coverage', () => {
         db.prepare('DELETE FROM businesses WHERE id = 1001'),
       ]);
     }
+  });
+
+  it('returns nested published categories and resolves category paths', async () => {
+    const categories = await listCategories(db);
+    expect(categories).toHaveLength(15);
+    expect(categories.map((category) => category.slug)).not.toContain('house-builders');
+
+    const builders = categories.find((category) => category.slug === 'builders-construction');
+    expect(builders?.subcategories.map((sub) => sub.slug)).toContain('house-builders');
+    expect(builders?.subcategories).toHaveLength(9);
+
+    expect(await getCategoryPath(db, 'house-builders')).toEqual({
+      main: { slug: 'builders-construction', name: 'Builders & Construction' },
+      sub: { slug: 'house-builders', name: 'House Builders' },
+    });
+    expect(await getCategoryPath(db, 'builders-construction')).toEqual({
+      main: { slug: 'builders-construction', name: 'Builders & Construction' },
+      sub: null,
+    });
+    expect(await getCategoryPath(db, 'missing')).toBeNull();
+  });
+
+  it('matches main category filters across subcategories and subcategory filters exactly', async () => {
+    const main = await listListings(db, { town: null, category: 'builders-construction', q: null, page: 1, invalid: false });
+    expect(slugs(main.items)).toEqual(
+      expect.arrayContaining(['example-builders', 'base-town-only-builders']),
+    );
+
+    const sub = await listListings(db, { town: null, category: 'house-builders', q: null, page: 1, invalid: false });
+    expect(slugs(sub.items)).toEqual(['example-builders']);
+  });
+
+  it('hides draft subcategories from filters, listings, and paths', async () => {
+    await db.batch([
+      db.prepare(
+        "INSERT INTO categories (id, slug, name, parent_id, status) VALUES (950, 'draft-roofers', 'Draft Roofers', (SELECT id FROM categories WHERE slug = 'builders-construction'), 'draft')",
+      ),
+      db.prepare(
+        "INSERT INTO businesses (id, slug, name, status) VALUES (2100, 'draft-sub-business', 'Draft Sub Business', 'published')",
+      ),
+      db.prepare('INSERT INTO business_categories (business_id, category_id) VALUES (2100, 950)'),
+      db.prepare('INSERT INTO business_service_areas (business_id, town_id) VALUES (2100, 3)'),
+    ]);
+    try {
+      const byDraft = await listListings(db, { town: null, category: 'draft-roofers', q: null, page: 1, invalid: false });
+      expect(byDraft.items).toEqual([]);
+
+      const byMain = await listListings(db, { town: null, category: 'builders-construction', q: null, page: 1, invalid: false });
+      expect(slugs(byMain.items)).not.toContain('draft-sub-business');
+
+      expect(await getCategoryPath(db, 'draft-roofers')).toBeNull();
+      const categories = await listCategories(db);
+      const subSlugs = categories.flatMap((category) => category.subcategories.map((sub) => sub.slug));
+      expect(subSlugs).not.toContain('draft-roofers');
+    } finally {
+      await db.batch([
+        db.prepare('DELETE FROM business_service_areas WHERE business_id = 2100'),
+        db.prepare('DELETE FROM business_categories WHERE business_id = 2100'),
+        db.prepare('DELETE FROM businesses WHERE id = 2100'),
+        db.prepare('DELETE FROM categories WHERE id = 950'),
+      ]);
+    }
+  });
+
+  it('ranks exact category ahead of same main category, then shared town', async () => {
+    await db.batch([
+      db.prepare("INSERT INTO categories (id, slug, name, status) VALUES (902, 'test-main', 'Test Main', 'published')"),
+      db.prepare("INSERT INTO categories (id, slug, name, parent_id, status) VALUES (903, 'test-sub-a', 'Test Sub A', 902, 'published')"),
+      db.prepare("INSERT INTO categories (id, slug, name, parent_id, status) VALUES (904, 'test-sub-b', 'Test Sub B', 902, 'published')"),
+      db.prepare("INSERT INTO categories (id, slug, name, status) VALUES (905, 'test-other-main', 'Test Other Main', 'published')"),
+      db.prepare("INSERT INTO towns (id, slug, name, status) VALUES (801, 'test-town', 'Test Town', 'published')"),
+      db.prepare(
+        `INSERT INTO businesses (id, slug, name, status) VALUES
+          (2101, 'rank-current', 'Rank Current', 'published'),
+          (2102, 'aaa-sibling', 'Aaa Sibling', 'published'),
+          (2103, 'aab-town', 'Aab Town', 'published'),
+          (2104, 'zzz-exact', 'Zzz Exact', 'published')`,
+      ),
+      db.prepare('INSERT INTO business_categories (business_id, category_id) VALUES (2101, 903)'),
+      db.prepare('INSERT INTO business_categories (business_id, category_id) VALUES (2102, 904)'),
+      db.prepare('INSERT INTO business_categories (business_id, category_id) VALUES (2103, 905)'),
+      db.prepare('INSERT INTO business_categories (business_id, category_id) VALUES (2104, 903)'),
+      db.prepare('INSERT INTO business_service_areas (business_id, town_id) VALUES (2101, 801)'),
+      db.prepare('INSERT INTO business_service_areas (business_id, town_id) VALUES (2102, 4)'),
+      db.prepare('INSERT INTO business_service_areas (business_id, town_id) VALUES (2103, 801)'),
+      db.prepare('INSERT INTO business_service_areas (business_id, town_id) VALUES (2104, 4)'),
+    ]);
+    try {
+      const related = await listRelatedListings(db, 2101, 3);
+      expect(slugs(related)).toEqual(['zzz-exact', 'aaa-sibling', 'aab-town']);
+    } finally {
+      await db.batch([
+        db.prepare('DELETE FROM business_service_areas WHERE business_id BETWEEN 2101 AND 2104'),
+        db.prepare('DELETE FROM business_categories WHERE business_id BETWEEN 2101 AND 2104'),
+        db.prepare('DELETE FROM businesses WHERE id BETWEEN 2101 AND 2104'),
+        db.prepare('DELETE FROM categories WHERE id IN (902, 903, 904, 905)'),
+        db.prepare('DELETE FROM towns WHERE id = 801'),
+      ]);
+    }
+  });
+
+  it('enforces listing placement scopes', async () => {
+    await db
+      .prepare(
+        "INSERT INTO listing_placements (business_id, placement, status) VALUES (1, 'featured', 'active')",
+      )
+      .run();
+    await db
+      .prepare(
+        "INSERT INTO listing_placements (business_id, placement, category_id, status) VALUES (1, 'sponsored', (SELECT id FROM categories WHERE slug = 'house-builders'), 'active')",
+      )
+      .run();
+    await expect(
+      db
+        .prepare(
+          "INSERT INTO listing_placements (business_id, placement, status) VALUES (1, 'sponsored', 'active')",
+        )
+        .run(),
+    ).rejects.toThrow();
+
+    await db.prepare('DELETE FROM listing_placements WHERE business_id = 1').run();
   });
 
   it('lists related businesses by shared category first, then shared town, excluding current and drafts', async () => {

@@ -168,3 +168,13 @@ Date: 2026-12-23. User-approved additions after slice 1 shipped.
 - **Detail page** /business/[slug]/: breadcrumbs (Browse businesses › primary category › primary served town), name + short description, contact action buttons (Call / Email / Visit website, scheme-hardened), category and served-town pills, facts panel, About paragraphs, Services list, and "More like this" (up to 3: shared category first, then shared served town; published only, current business excluded, alphabetical by name then id).
 - **Repositories**: getListingBySlug returns categories and served_towns as { slug, name } refs plus description and services; new listRelatedListings(db, businessId, limit = 3). Contact href helpers live in src/lib/format/contact.ts.
 - **Scope unchanged**: admin editor (step 2), site pages, enquiries, hub pages/sitemap remain later steps.
+
+## Addendum: subcategories and placements
+
+Date: 2026-12-23. User-approved.
+
+- migrations/0003-subcategories.sql: adds categories.parent_id (one level, NULL = main) with index, and listing_placements for future monetisation (eatured with no scope; sponsored targeting exactly one category/subcategory or town; status, start/end dates). No UI reads placements yet.
+- seeds/taxonomy.sql: 15 mains + 112 subcategories derived from the user's category table, upserted by slug and re-runnable on existing databases.
+- Browse: ?category=<main> includes subcategory listings; ?category=<sub> matches only that subcategory. Draft subcategories and subs under draft mains stay hidden. Active category shows main › sub breadcrumb and heading.
+- Profile: categories carry parent; breadcrumb is Browse businesses › main › sub › primary served town; pills and facts show both levels.
+- Related ranking: exact shared category, then shared main category, then shared served town.

@@ -14,8 +14,11 @@ INSERT OR IGNORE INTO businesses (id, slug, name, short_description, description
 
 INSERT OR IGNORE INTO business_categories (business_id, category_id) VALUES
   (1, (SELECT id FROM categories WHERE slug = 'builders-construction')),
+  (1, (SELECT id FROM categories WHERE slug = 'house-builders')),
   (2, (SELECT id FROM categories WHERE slug = 'electrical-solar')),
+  (2, (SELECT id FROM categories WHERE slug = 'electricians')),
   (3, (SELECT id FROM categories WHERE slug = 'plumbing-gas-drainage')),
+  (3, (SELECT id FROM categories WHERE slug = 'plumbers')),
   (4, (SELECT id FROM categories WHERE slug = 'builders-construction')),
   (5, (SELECT id FROM categories WHERE slug = 'builders-construction'));
 
