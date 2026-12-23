@@ -4,7 +4,7 @@ import detailSql from '../../migrations/0002-listing-detail.sql?raw';
 import subcategoriesSql from '../../migrations/0003-subcategories.sql?raw';
 import importFieldsSql from '../../migrations/0004-import-fields.sql?raw';
 import taxonomySql from '../../seeds/taxonomy.sql?raw';
-import demoListingsSql from '../../seeds/demo-listings.sql?raw';
+import demoListingsSql from '../fixtures/demo-listings.sql?raw';
 
 // node:fs in workerd only sees a virtual /bundle root on Windows, so SQL is
 // imported as text through Vite instead. D1.exec expects one statement per line.

@@ -197,3 +197,11 @@ Date: 2026-12-23. User-approved.
 - First Piopio import published on local and remote D1: 37 of 38 businesses set to `published`; Farm Source Piopio stays `draft` because Google lists it as permanently closed.
 - `seeds/piopio-publish.sql` is generated from `review.approved_all_except` in `data/piopio-scrape.json` and only updates slugs with `listing_sources.source = 'google-maps-piopio'`.
 - Review CSV/Markdown show the approved rows. The second Bright Data Piopio sweep (snapshot `sd_mxzer0dlo3pmeqcpe`) finished with 0 records and one `wait_element_timeout` error.
+
+## Addendum: dummy data removed
+
+Date: 2026-12-23. User-approved.
+
+- Removed all 15 fictional demo businesses and their category, service-area, placement, and source links from local and remote D1.
+- Production seeds no longer include dummy businesses. The fictional fixture lives only at `tests/fixtures/demo-listings.sql` for integration tests, and `seeds/demo-remote.sql` was deleted.
+- Remaining D1 businesses: 37 published Piopio listings and 1 draft (Farm Source Piopio).
