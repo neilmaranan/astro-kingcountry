@@ -223,3 +223,12 @@ Date: 2026-12-23. User-approved.
 - Published 134 of 135 Taumarunui listings on local and remote D1. Bartlett welding and Fabrication stays `draft` because Google lists it as permanently closed.
 - `seeds/taumarunui-publish.sql` publishes only approved slugs from `review.approved_all_except` in `data/taumarunui-scrape.json`, scoped to `listing_sources.source = 'google-maps-taumarunui'`.
 - Review CSV/Markdown show 134 approved rows and Bartlett unapproved.
+## Addendum: Te Kūiti scrape sweep
+
+Date: 2026-12-23. User-approved.
+
+- Bright Data Google Maps sweep snapshot `sd_mxzigens2mx0ldp68u` (18 keywords, Te Kūiti coords, zoom 15, limit 20): 146 raw records.
+- Imported 113 Te Kūiti-addressed businesses as `draft` with `listing_sources.source = 'google-maps-te-kuiti'`.
+- Skipped 34 records: 4 blank, 23 nearby-town, 7 non-business (parks, bus stops, council facilities).
+- `seeds/te-kuiti-publish.sql` has no updates until review.
+- Applied to local and remote D1 on 2026-12-23. No Te Kūiti row is published.

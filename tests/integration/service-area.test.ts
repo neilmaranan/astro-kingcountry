@@ -7,6 +7,8 @@ import piopioSql from '../../seeds/piopio-drafts.sql?raw';
 import piopioPublishSql from '../../seeds/piopio-publish.sql?raw';
 import taumarunuiSql from '../../seeds/taumarunui-drafts.sql?raw';
 import taumarunuiPublishSql from '../../seeds/taumarunui-publish.sql?raw';
+import teKuitiSql from '../../seeds/te-kuiti-drafts.sql?raw';
+import teKuitiPublishSql from '../../seeds/te-kuiti-publish.sql?raw';
 
 const db = env.DB;
 const slugs = (items: { slug: string }[]) => items.map((item) => item.slug);
@@ -337,6 +339,39 @@ describe('service-area coverage', () => {
     await db
       .prepare("UPDATE businesses SET status = 'draft' WHERE id IN (SELECT business_id FROM listing_sources WHERE source = 'google-maps-piopio')")
       .run();
+  });
+
+  it('imports Te Kūiti scrape rows as idempotent drafts with no published rows', async () => {
+    const statements = teKuitiSql
+      .split('\n')
+      .filter((line) => line.trim() && !line.trim().startsWith('--'))
+      .map((line) => line.trim());
+    for (let index = 0; index < statements.length; index += 100) {
+      await db.batch(statements.slice(index, index + 100).map((statement) => db.prepare(statement)));
+    }
+    for (let index = 0; index < statements.length; index += 100) {
+      await db.batch(statements.slice(index, index + 100).map((statement) => db.prepare(statement)));
+    }
+
+    const counts = await db
+      .prepare(
+        `SELECT
+          (SELECT COUNT(*) FROM businesses b JOIN listing_sources s ON s.business_id = b.id WHERE s.source = 'google-maps-te-kuiti') AS total,
+          (SELECT COUNT(*) FROM businesses b JOIN listing_sources s ON s.business_id = b.id WHERE s.source = 'google-maps-te-kuiti' AND b.status = 'draft') AS drafts,
+          (SELECT COUNT(*) FROM listing_sources WHERE source = 'google-maps-te-kuiti') AS sources,
+          (SELECT COUNT(*) FROM business_service_areas sa JOIN businesses b ON b.id = sa.business_id JOIN towns t ON t.id = sa.town_id WHERE t.slug = 'te-kuiti' AND b.id IN (SELECT business_id FROM listing_sources WHERE source = 'google-maps-te-kuiti')) AS served`,
+      )
+      .first<{ total: number; drafts: number; sources: number; served: number }>();
+    expect(counts).toEqual({ total: 113, drafts: 113, sources: 113, served: 113 });
+
+    const publishStatements = teKuitiPublishSql
+      .split('\n')
+      .filter((line) => line.trim() && !line.trim().startsWith('--'));
+    expect(publishStatements).toEqual([]);
+
+    const hidden = await listListings(db, { town: 'te-kuiti', category: null, q: 'Muster', page: 1, invalid: false });
+    expect(hidden.items).toEqual([]);
+    expect(await getListingBySlug(db, 'the-muster-bar-te-kuiti')).toBeNull();
   });
 
   it('imports Taumarunui scrape rows as idempotent drafts and publishes only reviewed rows', async () => {

@@ -39,7 +39,7 @@ Adapter 14 is used instead of 15 to keep the `wrangler.jsonc` layout from `PROJE
 ## Migrations and seeds
 
 - Migrations: `migrations/` (`0001-core.sql`, `0002-listing-detail.sql`, `0003-subcategories.sql`, `0004-import-fields.sql`)
-- Seeds: `seeds/taxonomy.sql` (4 towns, 15 main categories, 112 subcategories), `seeds/piopio-drafts.sql` (38 real Piopio scrape drafts, hidden until reviewed), `seeds/piopio-publish.sql` (publishes the 37 reviewed Piopio rows, keeps Farm Source Piopio draft), `seeds/taumarunui-drafts.sql` (135 real Taumarunui scrape drafts, hidden until reviewed), `seeds/taumarunui-publish.sql` (publishes 134 reviewed Taumarunui rows, keeps permanently closed Bartlett welding draft)
+- Seeds: `seeds/taxonomy.sql` (4 towns, 15 main categories, 112 subcategories), `seeds/piopio-drafts.sql` (38 real Piopio scrape drafts, hidden until reviewed), `seeds/piopio-publish.sql` (publishes the 37 reviewed Piopio rows, keeps Farm Source Piopio draft), `seeds/taumarunui-drafts.sql` (135 real Taumarunui scrape drafts, hidden until reviewed), `seeds/taumarunui-publish.sql` (publishes 134 reviewed Taumarunui rows, keeps permanently closed Bartlett welding draft), `seeds/te-kuiti-drafts.sql` (113 real Te Kūiti scrape drafts, hidden until reviewed), `seeds/te-kuiti-publish.sql` (empty until reviewed)
 
 Test fixtures stay in `tests/fixtures/demo-listings.sql` and are not production seeds. `seeds/taxonomy.sql` also removes the legacy `builders`, `electricians`, and `plumbers` categories and their links, so re-running it upgrades an existing database. Demo businesses were removed from local and remote D1.
 
@@ -74,6 +74,7 @@ npx wrangler d1 execute DB --remote --file=seeds/piopio-drafts.sql
 npx wrangler d1 execute DB --remote --file=seeds/piopio-publish.sql
 npx wrangler d1 execute DB --remote --file=seeds/taumarunui-drafts.sql
 npx wrangler d1 execute DB --remote --file=seeds/taumarunui-publish.sql
+npx wrangler d1 execute DB --remote --file=seeds/te-kuiti-drafts.sql
 ```
 
 Skip the Piopio seed files if you do not want those listings in that environment.
@@ -99,6 +100,7 @@ Built so far:
 - `listing_placements` table ready for featured cards and category/subcategory/town sponsors (no UI yet)
 - Piopio scrape pilot: address, opening hours, coordinates, and social columns; `listing_sources` and `import_runs` provenance; 38 draft Piopio listings plus review Markdown/CSV pair; 37 published and Farm Source Piopio kept draft
 - Taumarunui scrape sweep: 135 draft listings, 134 published, permanently closed Bartlett welding kept draft; nearby-town, blank, and non-business records skipped
+- Te Kūiti scrape sweep: 113 draft listings with review Markdown/CSV pair, hidden until reviewed; nearby-town, blank, and non-business records skipped
 - Custom 404 page
 - Grayscale directory template (no LocalFinds colour scheme)
 - Service-area, related-listing, filter, and contact-link tests on local D1
