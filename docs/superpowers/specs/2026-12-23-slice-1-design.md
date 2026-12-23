@@ -205,3 +205,13 @@ Date: 2026-12-23. User-approved.
 - Removed all 15 fictional demo businesses and their category, service-area, placement, and source links from local and remote D1.
 - Production seeds no longer include dummy businesses. The fictional fixture lives only at `tests/fixtures/demo-listings.sql` for integration tests, and `seeds/demo-remote.sql` was deleted.
 - Remaining D1 businesses: 37 published Piopio listings and 1 draft (Farm Source Piopio).
+
+## Addendum: Taumarunui scrape sweep
+
+Date: 2026-12-23. User-approved.
+
+- Bright Data Google Maps sweep snapshot `sd_mxzgrloe1yyyef73d9` (18 keywords, Taumarunui coords, zoom 15, limit 20): 145 raw records.
+- Imported 135 Taumarunui-addressed businesses as `draft` with `listing_sources.source = 'google-maps-taumarunui'`. One is flagged permanently closed.
+- Skipped 11 records: 3 blank, 5 nearby-town (left for later), 1 bus stop, 2 public parks.
+- `scripts/build-town-review.mjs <town>` now generates town review Markdown/CSV, draft SQL, and publish SQL; `seeds/taumarunui-publish.sql` has no updates until review.
+- Applied to local and remote D1 on 2026-12-23. No Taumarunui row is published.

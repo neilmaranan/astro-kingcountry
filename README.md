@@ -39,11 +39,11 @@ Adapter 14 is used instead of 15 to keep the `wrangler.jsonc` layout from `PROJE
 ## Migrations and seeds
 
 - Migrations: `migrations/` (`0001-core.sql`, `0002-listing-detail.sql`, `0003-subcategories.sql`, `0004-import-fields.sql`)
-- Seeds: `seeds/taxonomy.sql` (4 towns, 15 main categories, 112 subcategories), `seeds/piopio-drafts.sql` (38 real Piopio scrape drafts, hidden until reviewed), `seeds/piopio-publish.sql` (publishes the 37 reviewed Piopio rows, keeps Farm Source Piopio draft)
+- Seeds: `seeds/taxonomy.sql` (4 towns, 15 main categories, 112 subcategories), `seeds/piopio-drafts.sql` (38 real Piopio scrape drafts, hidden until reviewed), `seeds/piopio-publish.sql` (publishes the 37 reviewed Piopio rows, keeps Farm Source Piopio draft), `seeds/taumarunui-drafts.sql` (135 real Taumarunui scrape drafts, hidden until reviewed), `seeds/taumarunui-publish.sql` (empty until reviewed)
 
 Test fixtures stay in `tests/fixtures/demo-listings.sql` and are not production seeds. `seeds/taxonomy.sql` also removes the legacy `builders`, `electricians`, and `plumbers` categories and their links, so re-running it upgrades an existing database. Demo businesses were removed from local and remote D1.
 
-Piopio scraped rows import as `draft` with provenance in `listing_sources`. Review `data/piopio-review.md` or `data/piopio-review.csv` before publishing any slug. `seeds/piopio-publish.sql` publishes approved slugs listed in `data/piopio-scrape.json` (`review.approved_all_except`), currently all except Farm Source Piopio. Regenerate the drafts, publish SQL, review pair, and import SQL from `data/piopio-scrape.json` with `node scripts/build-piopio-review.mjs`.
+Town scraped rows import as `draft` with provenance in `listing_sources`. Review `data/<town>-review.md` or `data/<town>-review.csv` before publishing any slug. `seeds/<town>-publish.sql` publishes approved slugs listed in `data/<town>-scrape.json` (`review.approved_all_except`). Regenerate each town's drafts, publish SQL, and review pair with `node scripts/build-town-review.mjs <town>` (or `npm run data:piopio` / `npm run data:taumarunui`).
 
 ## `database_id` placeholder
 
@@ -72,6 +72,7 @@ npx wrangler d1 migrations apply DB --remote
 npx wrangler d1 execute DB --remote --file=seeds/taxonomy.sql
 npx wrangler d1 execute DB --remote --file=seeds/piopio-drafts.sql
 npx wrangler d1 execute DB --remote --file=seeds/piopio-publish.sql
+npx wrangler d1 execute DB --remote --file=seeds/taumarunui-drafts.sql
 ```
 
 Skip the Piopio seed files if you do not want those listings in that environment.
@@ -96,6 +97,7 @@ Built so far:
 - 15-category King Country taxonomy with 112 subcategories (trades, food, accommodation, tourism, retail, health, professional services, and more); main category filters include their subcategories, subcategory filters match exactly
 - `listing_placements` table ready for featured cards and category/subcategory/town sponsors (no UI yet)
 - Piopio scrape pilot: address, opening hours, coordinates, and social columns; `listing_sources` and `import_runs` provenance; 38 draft Piopio listings plus review Markdown/CSV pair; 37 published and Farm Source Piopio kept draft
+- Taumarunui scrape sweep: 135 draft listings with review Markdown/CSV pair, hidden until reviewed; nearby-town, blank, and non-business records skipped
 - Custom 404 page
 - Grayscale directory template (no LocalFinds colour scheme)
 - Service-area, related-listing, filter, and contact-link tests on local D1

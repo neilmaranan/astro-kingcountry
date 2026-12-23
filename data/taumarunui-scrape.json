@@ -1,0 +1,2466 @@
+{
+  "source": "google-maps",
+  "snapshot_id": "sd_mxzgrloe1yyyef73d9",
+  "fetched_at": "2026-12-23",
+  "town": "taumarunui",
+  "skipped_records": [
+    {
+      "name": "(blank)",
+      "reason": "Blank or incomplete Google Maps record."
+    },
+    {
+      "name": "Hawkless Builders",
+      "reason": "Blank or incomplete Google Maps record."
+    },
+    {
+      "name": "(blank)",
+      "reason": "Blank or incomplete Google Maps record."
+    },
+    {
+      "name": "David Allen",
+      "reason": "Address outside Taumarunui: 254 Miro Street, Manunui 3924, New Zealand"
+    },
+    {
+      "name": "Blackfern Cottage",
+      "reason": "Address outside Taumarunui: 50 Ongarue Village Road, Ongarue 3997, New Zealand"
+    },
+    {
+      "name": "Taumarunui Holiday Park",
+      "reason": "Address outside Taumarunui: 487 Totara Street, Manunui 3946, New Zealand"
+    },
+    {
+      "name": "Ongarue Cottage, Ongarue",
+      "reason": "Address outside Taumarunui: 52 Ongarue Village Road, Ongarue 3997, New Zealand"
+    },
+    {
+      "name": "Slalom Lodge.",
+      "reason": "Address outside Taumarunui: 11 Kaitieke Road, Raurimu 3990, New Zealand"
+    },
+    {
+      "name": "Taumarunui",
+      "reason": "Not a reviewable business (Bus stop): Taumarunui 3920, New Zealand"
+    },
+    {
+      "name": "Taumarunui Domain",
+      "reason": "Not a reviewable business (Park): Turaki Street, Taumarunui 3920, New Zealand"
+    },
+    {
+      "name": "Cherry Grove Domain (Ngahuinga)",
+      "reason": "Not a reviewable business (Park): 43 Cherry Grove Road, Taumarunui 3920, New Zealand"
+    }
+  ],
+  "records": [
+    {
+      "place_id": "ChIJj-1_-6pBa20R7yfpdHKQVV4",
+      "name": "Sideshow bobs painting ltd",
+      "category": "Painter",
+      "address": "1 West Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 21 728 323",
+      "website": "http://sideshowbob.co.nz/",
+      "lat": -38.8793362,
+      "lon": 175.2569479,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "7 AM–6 PM",
+        "Friday": "7 AM–6 PM",
+        "Thursday": "7 AM–6 PM",
+        "Wednesday": "7 AM–6 PM",
+        "Tuesday": "7 AM–6 PM",
+        "Monday": "7 AM–6 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJffK7X59Ba20RoXIXKH9gr-Q",
+      "name": "Shawns Lawns",
+      "category": "Lawn care service",
+      "address": "17 Seath Avenue, Taumarunui 3920, New Zealand",
+      "phone": "+64 22 454 4582",
+      "website": "https://form.jotform.com/211027342204035",
+      "lat": -38.8687047,
+      "lon": 175.2605033,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "9 AM–5 PM",
+        "Friday": "8 AM–7 PM",
+        "Thursday": "8 AM–7 PM",
+        "Wednesday": "8 AM–7 PM",
+        "Tuesday": "8 AM–7 PM",
+        "Monday": "8 AM–7 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJCV5MVgJAa20RXizgyKVMrwY",
+      "name": "Mitre 10 Taumarunui",
+      "category": "Home improvement store",
+      "address": "Taitua Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 8107",
+      "website": "https://www.mitre10.co.nz/store-locator?storeCode=74&storeName=Mitre-10-Taumarunui&utm_source=google&utm_medium=organic&utm_campaign=gbp-Mitre-10-Taumarunui&utm_content=listing-74",
+      "lat": -38.884326,
+      "lon": 175.27029,
+      "hours": {
+        "Sunday": "9 AM–4 PM",
+        "Saturday": "9 AM–4 PM",
+        "Friday": "Closed",
+        "Thursday": "8 AM–5 PM",
+        "Wednesday": "8 AM–5 PM",
+        "Tuesday": "8 AM–5 PM",
+        "Monday": "9 AM–4 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ7SefhgVAa20RQUbj5iGqcWo",
+      "name": "PGG Wrightson Taumarunui",
+      "category": "Agricultural service",
+      "address": "31 Miriama Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 3220",
+      "website": "https://store.pggwrightson.co.nz/",
+      "lat": -38.8844102,
+      "lon": 175.2620173,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "Closed",
+        "Thursday": "8 AM–5 PM",
+        "Wednesday": "8 AM–5 PM",
+        "Tuesday": "8 AM–5 PM",
+        "Monday": "Closed"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJHXEa7wNAa20RB4OaMVzl3l0",
+      "name": "Turaki Mobile Dental Unit",
+      "category": "Dentist",
+      "address": "Tumoana Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 8526",
+      "website": "",
+      "lat": -38.886024,
+      "lon": 175.2692922,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ3S5t_PBBa20R58soA2ij8cg",
+      "name": "SPCA Op Shop Taumarunui",
+      "category": "Thrift store",
+      "address": "81 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 886 7722",
+      "website": "https://www.spca.nz/opshops/taumarunui-op-shop",
+      "lat": -38.8832867,
+      "lon": 175.2626419,
+      "hours": {
+        "Sunday": "10 AM–3 PM",
+        "Saturday": "Closed",
+        "Friday": "Closed",
+        "Thursday": "9 AM–4 PM",
+        "Wednesday": "9 AM–4 PM",
+        "Tuesday": "9 AM–4 PM",
+        "Monday": "Closed"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJM4-v0ApAa20RRk3-zR6t3Mo",
+      "name": "Taumarunui Hospital",
+      "category": "Hospital",
+      "address": "63 Kururau Road, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 896 0020",
+      "website": "",
+      "lat": -38.8894455,
+      "lon": 175.2521952,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ_ctJ2o1Ba20RxHCVB0Cs7yU",
+      "name": "SPCA - Taumarunui Vet Partnership",
+      "category": "Animal protection organization",
+      "address": "168/170 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 378 4396",
+      "website": "https://www.spca.nz/centre/taumarunui-vet-partnership",
+      "lat": -38.8826332,
+      "lon": 175.2700401,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "12–2 PM",
+        "Friday": "12–2 PM",
+        "Thursday": "12–2 PM",
+        "Wednesday": "12–2 PM",
+        "Tuesday": "12–2 PM",
+        "Monday": "Closed"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJJ-hH7wNAa20Rw_YkIf0Ev6g",
+      "name": "Petfirst Veterinary King Country",
+      "category": "Veterinarian",
+      "address": "Turaki Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 7585",
+      "website": "https://www.mypetfirst.co.nz/pages/clinic-king-country",
+      "lat": -38.8837965,
+      "lon": 175.2672194,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "Closed",
+        "Thursday": "8 AM–5 PM",
+        "Wednesday": "8 AM–5 PM",
+        "Tuesday": "8 AM–5 PM",
+        "Monday": "Closed"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJbXh1WQRAa20RkiHre0juYWQ",
+      "name": "The Family Clinic",
+      "category": "Community health center",
+      "address": "9 Golf Road, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 9283",
+      "website": "https://www.healthpoint.co.nz/gps-accident-urgent-medical-care/gp/the-family-clinic-taumarunui-kokiri/",
+      "lat": -38.879564,
+      "lon": 175.2555703,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "9 AM–4:30 PM",
+        "Thursday": "9 AM–4:30 PM",
+        "Wednesday": "9 AM–4:30 PM",
+        "Tuesday": "9 AM–4:30 PM",
+        "Monday": "9 AM–4:30 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ35_BBQRBa20Rzr9dPfi5EXc",
+      "name": "Taumarunui Dental Surgery",
+      "category": "Dental clinic",
+      "address": "Taumarunui Hospital, Kururau Road, Taumarunui 3991, New Zealand",
+      "phone": "+64 7 895 7850",
+      "website": "http://www.ruraldental.co.nz/",
+      "lat": -38.889138,
+      "lon": 175.252854,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "8:30 AM–5 PM",
+        "Thursday": "8:30 AM–5 PM",
+        "Wednesday": "8:30 AM–5 PM",
+        "Tuesday": "8:30 AM–5 PM",
+        "Monday": "8:30 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJH89haXZBa20RVAqCleK8xe8",
+      "name": "Taumarunui Health Hub",
+      "category": "Medical Center",
+      "address": "58 Miriama Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 3077",
+      "website": "",
+      "lat": -38.8840182,
+      "lon": 175.2645904,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "8:30 AM–4:30 PM",
+        "Thursday": "8:30 AM–4:30 PM",
+        "Wednesday": "8:30 AM–4:30 PM",
+        "Tuesday": "8:30 AM–4:30 PM",
+        "Monday": "8:30 AM–4:30 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJi_Ti66Vqa20R9IUzuiDkYdM",
+      "name": "Farmlands Taumarunui",
+      "category": "Farm equipment supplier",
+      "address": "89 Bell Road, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 896 0052",
+      "website": "https://www.farmlands.co.nz/",
+      "lat": -38.8810078,
+      "lon": 175.2783964,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "9 AM–12 PM",
+        "Friday": "8 AM–5 PM",
+        "Thursday": "8 AM–5 PM",
+        "Wednesday": "8 AM–5 PM",
+        "Tuesday": "8 AM–5 PM",
+        "Monday": "8 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJf7yaIjJta20RkOJdKL1Vn9c",
+      "name": "Farm Spec Machinery Ltd",
+      "category": "Tractor repair shop",
+      "address": "38 Meads Road R D 4 Manunui, Taumarunui 3994, New Zealand",
+      "phone": "+64 27 289 8000",
+      "website": "",
+      "lat": -38.8915887,
+      "lon": 175.3655001,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "8 AM–5 PM",
+        "Thursday": "8 AM–5 PM",
+        "Wednesday": "8 AM–5 PM",
+        "Tuesday": "8 AM–5 PM",
+        "Monday": "8 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJFY3AEQVAa20Rienw_SL2M-Y",
+      "name": "Unichem Taumarunui Pharmacy",
+      "category": "Pharmacy",
+      "address": "93 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 7326",
+      "website": "https://www.taumarunuipharmacy.co.nz/",
+      "lat": -38.8831835,
+      "lon": 175.2636358,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "Closed",
+        "Thursday": "8:30 AM–5 PM",
+        "Wednesday": "8:30 AM–5 PM",
+        "Tuesday": "8:30 AM–5 PM",
+        "Monday": "Closed"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJfcp32wJAa20R-OpPhB2uKmw",
+      "name": "Totally Vets",
+      "category": "Veterinarian",
+      "address": "168/170 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 8899",
+      "website": "http://www.totallyvets.co.nz/",
+      "lat": -38.8826574,
+      "lon": 175.2700194,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "Closed",
+        "Thursday": "8 AM–5 PM",
+        "Wednesday": "8 AM–5 PM",
+        "Tuesday": "8 AM–5 PM",
+        "Monday": "Closed"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJITvLER9Ba20R6xqAOYRcfBM",
+      "name": "Columbus Coffee Taumarunui",
+      "category": "Cafe",
+      "address": "18 Taitua Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 274 102 491",
+      "website": "https://www.columbuscoffee.co.nz/",
+      "lat": -38.8842262,
+      "lon": 175.2695588,
+      "hours": {
+        "Sunday": "9 AM–3:30 PM",
+        "Saturday": "9 AM–3:30 PM",
+        "Friday": "Closed",
+        "Thursday": "8 AM–4:30 PM",
+        "Wednesday": "8 AM–4:30 PM",
+        "Tuesday": "8 AM–4:30 PM",
+        "Monday": "8 AM–4:30 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJy9criQ9Aa20R0JGJIdtyym0",
+      "name": "Taumarunui Bakery",
+      "category": "Bakery",
+      "address": "53 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 896 7378",
+      "website": "https://www.facebook.com/profile.php?id=100054444686564",
+      "lat": -38.8832312,
+      "lon": 175.2615851,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "6 AM–4 PM",
+        "Friday": "6 AM–4 PM",
+        "Thursday": "6 AM–4 PM",
+        "Wednesday": "6 AM–4 PM",
+        "Tuesday": "6 AM–4 PM",
+        "Monday": "6 AM–4 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJZXx2J95Da20R2C5pkWT_QAw",
+      "name": "Mackintosh Shearing (Taumarunui Base)",
+      "category": "Sheep shearer",
+      "address": "6787 State Highway 4, Taumarunui 3996, New Zealand",
+      "phone": "+64 27 251 1111",
+      "website": "http://mackshearing.co.nz/",
+      "lat": -38.8715997,
+      "lon": 175.2468101,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJK5rXmQ9Aa20R6Oa6yVoDYrc",
+      "name": "Jasmines Cafe & Thai Restaurant",
+      "category": "Thai restaurant",
+      "address": "43 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 5822",
+      "website": "https://www.facebook.com/people/Jasmines-cafe-Thai-restaurant-taumarunui-NZ/100052786193558/",
+      "lat": -38.883298,
+      "lon": 175.2609148,
+      "hours": {
+        "Sunday": "8:30 AM–9 PM",
+        "Saturday": "8:30 AM–9 PM",
+        "Friday": "8:30 AM–9 PM",
+        "Thursday": "8:30 AM–9 PM",
+        "Wednesday": "8:30 AM–9 PM",
+        "Tuesday": "8:30 AM–9 PM",
+        "Monday": "8:30 AM–9 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ9X7UsgJAa20RJ2vmkGCJMtw",
+      "name": "Freight Masters Limited",
+      "category": "Freight forwarding service",
+      "address": "35 Bell Road, Taumarunui 3920, New Zealand",
+      "phone": "+64 21 103 7239",
+      "website": "",
+      "lat": -38.881766,
+      "lon": 175.271458,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "7 AM–4 PM",
+        "Thursday": "7 AM–4 PM",
+        "Wednesday": "7 AM–4 PM",
+        "Tuesday": "7 AM–4 PM",
+        "Monday": "7 AM–4 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJo_ci9qtBa20RjzMSIOYQuqo",
+      "name": "Thai Spoon Cafe and Thai Restaurant",
+      "category": "Thai restaurant",
+      "address": "75 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 7575",
+      "website": "https://www.facebook.com/people/Thai-Spoon-Taumarunui/61596248543509/",
+      "lat": -38.8833199,
+      "lon": 175.2623232,
+      "hours": {
+        "Sunday": "7 AM–9 PM",
+        "Saturday": "7 AM–9 PM",
+        "Friday": "7 AM–9 PM",
+        "Thursday": "7 AM–9 PM",
+        "Wednesday": "7 AM–9 PM",
+        "Tuesday": "7 AM–9 PM",
+        "Monday": "7 AM–9 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ8fAFCN9Ba20RfMY-o5PUcss",
+      "name": "SEA Containers NZ",
+      "category": "Transportation service",
+      "address": "9 Morero Terrace, Taumarunui 3920, New Zealand",
+      "phone": "",
+      "website": "",
+      "lat": -38.8839383,
+      "lon": 175.2663352,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJIabOn6Vqa20R0-2UMdy0tHo",
+      "name": "Taumarunui Hire Centre",
+      "category": "Plant and machinery hire",
+      "address": "103 Bell Road, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 8558",
+      "website": "https://yellow.co.nz/y/taumarunui-hire-taumarunui",
+      "lat": -38.8809764,
+      "lon": 175.2798476,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "8–10 AM\n4–5 PM",
+        "Friday": "7:30 AM–5 PM",
+        "Thursday": "7:30 AM–5 PM",
+        "Wednesday": "7:30 AM–5 PM",
+        "Tuesday": "7:30 AM–5 PM",
+        "Monday": "7:30 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ7Rw0INJBa20RgXeKcQUGYJM",
+      "name": "Trunk Coffeehouse",
+      "category": "Cafe",
+      "address": "89 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "",
+      "website": "",
+      "lat": -38.8831825,
+      "lon": 175.2634124,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "9 AM–3 PM",
+        "Thursday": "9 AM–3 PM",
+        "Wednesday": "9 AM–3 PM",
+        "Tuesday": "9 AM–3 PM",
+        "Monday": "9 AM–3 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJTXVOVslra20R2-osjplWxyk",
+      "name": "Tranzit Coachlines (Taumaranui)",
+      "category": "Transportation service",
+      "address": "79 Bell Road, Taumarunui 3920, New Zealand",
+      "phone": "+64 6 345 7100",
+      "website": "https://www.tranzit.co.nz/",
+      "lat": -38.8804402,
+      "lon": 175.2772645,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "8 AM–4 PM",
+        "Thursday": "8 AM–4 PM",
+        "Wednesday": "8 AM–4 PM",
+        "Tuesday": "8 AM–4 PM",
+        "Monday": "8 AM–4 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJUWMGX0VBa20RKeHqxZ1GyiQ",
+      "name": "Thai Spoon Cafe and Thai Restaurant",
+      "category": "Asian restaurant",
+      "address": "75 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 7575",
+      "website": "https://online.thaispoon.co.nz/order",
+      "lat": -38.8833332,
+      "lon": 175.2624573,
+      "hours": {
+        "Sunday": "7 AM–9 PM",
+        "Saturday": "7 AM–9 PM",
+        "Friday": "7 AM–9 PM",
+        "Thursday": "7 AM–9 PM",
+        "Wednesday": "7 AM–9 PM",
+        "Tuesday": "7 AM–9 PM",
+        "Monday": "7 AM–9 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ-XI27wJAa20RAbBK_o0piQU",
+      "name": "Zeebers Restaurant & Bar",
+      "category": "Restaurant",
+      "address": "5/7 Maata Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 7133",
+      "website": "https://www.central-park.co.nz/bar-restaurant-taumarunui.html",
+      "lat": -38.8833633,
+      "lon": 175.2703936,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "Closed",
+        "Thursday": "6–9 PM",
+        "Wednesday": "6–9 PM",
+        "Tuesday": "6–9 PM",
+        "Monday": "6–9 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ37RW5kBBa20RGH84WjggSmo",
+      "name": "Pizza K More",
+      "category": "Restaurant",
+      "address": "1 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 3300",
+      "website": "http://pizzakmore.co.nz/",
+      "lat": -38.8834636,
+      "lon": 175.2566224,
+      "hours": {
+        "Sunday": "11:30 AM–2:30 PM\n4–8:30 PM",
+        "Saturday": "11:30 AM–2:30 PM\n4–8:30 PM",
+        "Friday": "Closed",
+        "Thursday": "11:30 AM–2:30 PM\n4–8:30 PM",
+        "Wednesday": "11:30 AM–2:30 PM\n4–8:30 PM",
+        "Tuesday": "Closed",
+        "Monday": "11:30 AM–2:30 PM\n4–8:30 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJhcKMWg5Aa20Rf3VvItM-FI8",
+      "name": "Kainui Coffee & Catering",
+      "category": "Coffee shop",
+      "address": "23 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 27 688 7887",
+      "website": "",
+      "lat": -38.8832944,
+      "lon": 175.2589659,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "7:30 AM–2 PM",
+        "Thursday": "7:30 AM–2 PM",
+        "Wednesday": "7:30 AM–2 PM",
+        "Tuesday": "7:30 AM–2 PM",
+        "Monday": "7:30 AM–2 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJFaUKHQVAa20RepteFMS-YKs",
+      "name": "The Bakehouse Coffee",
+      "category": "Cafe",
+      "address": "105 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 7072",
+      "website": "",
+      "lat": -38.8832637,
+      "lon": 175.2644023,
+      "hours": {
+        "Sunday": "6 AM–3 PM",
+        "Saturday": "6 AM–3 PM",
+        "Friday": "5 AM–3:30 PM",
+        "Thursday": "5 AM–3:30 PM",
+        "Wednesday": "5 AM–3:30 PM",
+        "Tuesday": "5 AM–3:30 PM",
+        "Monday": "5 AM–3:30 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJhaIzbg9Aa20R9xrQLTnbiiY",
+      "name": "Golden Kiwi Takeaways Taumarunui",
+      "category": "Fish & chips restaurant",
+      "address": "2 Marae Street, Taumarunui 3946, New Zealand",
+      "phone": "+64 7 895 7230",
+      "website": "https://www.facebook.com/pages/category/Fish---Chips-Restaurant/Golden-Kiwi-Takeaways-143043652434/",
+      "lat": -38.883513,
+      "lon": 175.2609751,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "11 AM–8 PM",
+        "Friday": "10 AM–8 PM",
+        "Thursday": "10 AM–8 PM",
+        "Wednesday": "10 AM–8 PM",
+        "Tuesday": "11 AM–8 PM",
+        "Monday": "Closed"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJUVxbZw9Aa20RwwBNREjd7nQ",
+      "name": "Taumarunui RSA",
+      "category": "Professional services",
+      "address": "10 Marae Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 7517",
+      "website": "https://www.taumarunuirsa.co.nz/",
+      "lat": -38.885226,
+      "lon": 175.2615164,
+      "hours": {
+        "Sunday": "1–9 PM",
+        "Saturday": "11 AM–11 PM",
+        "Friday": "11 AM–11 PM",
+        "Thursday": "11 AM–9 PM",
+        "Wednesday": "11 AM–9 PM",
+        "Tuesday": "11 AM–9 PM",
+        "Monday": "1–9 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJG8dA4QRAa20RJbB7EcGe5n4",
+      "name": "JayZeez Dairy & Takeaways",
+      "category": "Fish and chips takeaway",
+      "address": "111 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 8666",
+      "website": "",
+      "lat": -38.8832203,
+      "lon": 175.2648131,
+      "hours": {
+        "Sunday": "3–9 PM",
+        "Saturday": "Closed",
+        "Friday": "3–9 PM",
+        "Thursday": "3–9 PM",
+        "Wednesday": "3–9 PM",
+        "Tuesday": "3–9 PM",
+        "Monday": "3–9 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJEbnV14hBa20RgroD1v6RO6w",
+      "name": "Te Peka Lookout",
+      "category": "Tourist attraction",
+      "address": "13 Byars Avenue, Taumarunui 3920, New Zealand",
+      "phone": "",
+      "website": "https://www.taumarunui.co.nz/walks/te-peka-lookout-reserve/",
+      "lat": -38.8845071,
+      "lon": 175.2530217,
+      "hours": {
+        "Sunday": "Open 24 hours",
+        "Saturday": "Open 24 hours",
+        "Friday": "Open 24 hours",
+        "Thursday": "Open 24 hours",
+        "Wednesday": "Open 24 hours",
+        "Tuesday": "Open 24 hours",
+        "Monday": "Open 24 hours"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ-d02EgVAa20RnjnmcgRb2_o",
+      "name": "Seriously Outdoors",
+      "category": "Outdoor clothing and equipment shop",
+      "address": "99 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 896 6497",
+      "website": "http://www.seriouslyoutdoors.co.nz/",
+      "lat": -38.8832401,
+      "lon": 175.2640458,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "9 AM–12 PM",
+        "Friday": "9 AM–5 PM",
+        "Thursday": "9 AM–5 PM",
+        "Wednesday": "9 AM–5 PM",
+        "Tuesday": "9 AM–5 PM",
+        "Monday": "9 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ0YEDeg5Aa20Rv5sHld89aMM",
+      "name": "McDonald's Taumarunui",
+      "category": "Fast food restaurant",
+      "address": "2 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 3520",
+      "website": "https://www.mcdonalds.com/nz/en-nz.html?utm_source=google-my-business&utm_medium=organic",
+      "lat": -38.8829502,
+      "lon": 175.2565811,
+      "hours": {
+        "Sunday": "6 AM–10 PM",
+        "Saturday": "Open 24 hours",
+        "Friday": "Open 24 hours",
+        "Thursday": "6 AM–10 PM",
+        "Wednesday": "6 AM–10 PM",
+        "Tuesday": "6 AM–10 PM",
+        "Monday": "6 AM–10 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJVbhEmQRAa20R5zmYZ_vToz0",
+      "name": "100% Appliances Taumarunui",
+      "category": "Store",
+      "address": "137 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 7348",
+      "website": "https://www.100percent.co.nz/stores/taumarunui",
+      "lat": -38.8831129,
+      "lon": 175.2666989,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "9 AM–12 PM",
+        "Friday": "8 AM–5 PM",
+        "Thursday": "8 AM–5 PM",
+        "Wednesday": "8 AM–5 PM",
+        "Tuesday": "8 AM–5 PM",
+        "Monday": "8 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJiZ24lbZBa20RwBh7dO0Trg4",
+      "name": "LK Barbershop",
+      "category": "Barber shop",
+      "address": "99 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 21 264 8495",
+      "website": "https://www.facebook.com/lkbarbers/",
+      "lat": -38.8832073,
+      "lon": 175.2640309,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "9 AM–12 PM",
+        "Friday": "9 AM–5 PM",
+        "Thursday": "9 AM–5 PM",
+        "Wednesday": "9 AM–5 PM",
+        "Tuesday": "9 AM–5 PM",
+        "Monday": "Closed"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ5dkIZA5Aa20RHyU2CQqOCoY",
+      "name": "Forgotten World Motel",
+      "category": "Motel",
+      "address": "9 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 7181",
+      "website": "http://www.forgottenworldmotel.co.nz/",
+      "lat": -38.8834151,
+      "lon": 175.2576676,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ0fB76QRAa20RinFlDoCz8eQ",
+      "name": "King Country Wheel Alignment",
+      "category": "Car repair and maintenance service",
+      "address": "165 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 8601",
+      "website": "http://www.kcwa.co.nz/",
+      "lat": -38.8831083,
+      "lon": 175.2694211,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "8 AM–5 PM",
+        "Thursday": "8 AM–5 PM",
+        "Wednesday": "8 AM–5 PM",
+        "Tuesday": "8 AM–5 PM",
+        "Monday": "8 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJnzc5OLVBa20R6GKrouwUIZY",
+      "name": "KiwiSian Aesthetic & Beauty Salon",
+      "category": "Beauty salon",
+      "address": "7 Taitua Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 274 354 967",
+      "website": "https://www.facebook.com/share/1F77a1FXTr/?mibextid=wwXIfr",
+      "lat": -38.8848596,
+      "lon": 175.2687803,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "9 AM–5 PM",
+        "Friday": "9 AM–9 PM",
+        "Thursday": "9 AM–9 PM",
+        "Wednesday": "9 AM–9 PM",
+        "Tuesday": "9 AM–9 PM",
+        "Monday": "9 AM–9 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJV2xx6X9Ba20RZKUOjFfcaJs",
+      "name": "Central North Island Sheds",
+      "category": "Shed builder",
+      "address": "131 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 274 869 664",
+      "website": "https://centralnorthislandsheds.nz/",
+      "lat": -38.8832261,
+      "lon": 175.2663655,
+      "hours": {
+        "Sunday": "Open 24 hours",
+        "Saturday": "Open 24 hours",
+        "Friday": "Open 24 hours",
+        "Thursday": "Open 24 hours",
+        "Wednesday": "Open 24 hours",
+        "Tuesday": "Open 24 hours",
+        "Monday": "Open 24 hours"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ00cq6Kdqa20R1mS1hqf0GFk",
+      "name": "The ToolShed Taumarunui",
+      "category": "Tool store",
+      "address": "52 Bell Road, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 8582",
+      "website": "https://www.thetoolshed.co.nz/",
+      "lat": -38.8810041,
+      "lon": 175.2735495,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "Closed",
+        "Thursday": "8 AM–5 PM",
+        "Wednesday": "8 AM–5 PM",
+        "Tuesday": "9 AM–4 PM",
+        "Monday": "Closed"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJzeociQ9Aa20RN-dc8Jt8Ras",
+      "name": "Partnerz n Hair",
+      "category": "Hair salon",
+      "address": "57 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 3050",
+      "website": "",
+      "lat": -38.8833442,
+      "lon": 175.2616947,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJUUFt0TpAa20Rj6VW08RRG0Q",
+      "name": "Earthsounds Country Cottage",
+      "category": "Bed & breakfast",
+      "address": "31 Simmons Road, Taumarunui 3994, New Zealand",
+      "phone": "+64 7 896 8901",
+      "website": "",
+      "lat": -38.8616593,
+      "lon": 175.2575448,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJMREqcA5Aa20RY3L8TBVkLk0",
+      "name": "New World Taumarunui",
+      "category": "Grocery store",
+      "address": "10 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 896 0070",
+      "website": "https://www.newworld.co.nz/upper-north-island/waikato/taumarunui?utm_source=GBP&utm_medium=organic&utm_campaign=New%20World%20Taumarunui&utm_id=New%20World%20Taumarunui",
+      "lat": -38.8829294,
+      "lon": 175.2579086,
+      "hours": {
+        "Sunday": "7 AM–8 PM",
+        "Saturday": "8 AM–6 PM",
+        "Friday": "Closed",
+        "Thursday": "6 AM–8 PM",
+        "Wednesday": "6 AM–8 PM",
+        "Tuesday": "7 AM–8 PM",
+        "Monday": "8 AM–6 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJbwNFcQ9Aa20Re4BEj_86Apc",
+      "name": "Menefy Jaichand",
+      "category": "Attorney",
+      "address": "5 Manuaute Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 8054",
+      "website": "",
+      "lat": -38.883709,
+      "lon": 175.2627858,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "8:30 AM–5 PM",
+        "Thursday": "8:30 AM–5 PM",
+        "Wednesday": "8:30 AM–5 PM",
+        "Tuesday": "8:30 AM–5 PM",
+        "Monday": "8:30 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJqRVhmQVAa20R4apFRNHJs-M",
+      "name": "Peak Chartered Accountants Limited",
+      "category": "Accountant",
+      "address": "37 Miriama Street, Taumarunui 3946, New Zealand",
+      "phone": "+64 800 858 803",
+      "website": "http://www.peakca.co.nz/",
+      "lat": -38.8844205,
+      "lon": 175.2628568,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "Closed",
+        "Thursday": "Closed",
+        "Wednesday": "8:30 AM–3 PM",
+        "Tuesday": "Closed",
+        "Monday": "Closed"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJG1EZNgxAa20R9nVTF52EnYY",
+      "name": "Ross Curtis Joinery",
+      "category": "Carpenter",
+      "address": "2 Kururau Road, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 7152",
+      "website": "",
+      "lat": -38.8838738,
+      "lon": 175.2554897,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "7:30 AM–4:30 PM",
+        "Thursday": "7:30 AM–5 PM",
+        "Wednesday": "7:30 AM–5 PM",
+        "Tuesday": "7:30 AM–5 PM",
+        "Monday": "7:30 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJY_A8VgRAa20RAtXwQaluFpc",
+      "name": "Wakelin Engineering 1996",
+      "category": "Engineering consultant",
+      "address": "62 Miriama Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 8177",
+      "website": "",
+      "lat": -38.8840655,
+      "lon": 175.2648303,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "8 AM–5 PM",
+        "Thursday": "8 AM–5 PM",
+        "Wednesday": "8 AM–5 PM",
+        "Tuesday": "8 AM–5 PM",
+        "Monday": "8 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ9ftv_U5Ba20RopFf-hXNcsQ",
+      "name": "Johnny Nation's Chocolate Eclair Shop Taumarunui",
+      "category": "Bakery",
+      "address": "91 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "",
+      "website": "",
+      "lat": -38.8832387,
+      "lon": 175.2635634,
+      "hours": {
+        "Sunday": "6:30 AM–5 PM",
+        "Saturday": "Closed",
+        "Friday": "Closed",
+        "Thursday": "6:30 AM–5 PM",
+        "Wednesday": "6:30 AM–5 PM",
+        "Tuesday": "6:30 AM–5 PM",
+        "Monday": "6:30 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ19QcXIo2r6QRQQgixaqzxpk",
+      "name": "Woods Building Solutions LTD",
+      "category": "Construction company",
+      "address": "8 Kenheath Place, Taumarunui 3920, New Zealand",
+      "phone": "+64 27 593 0090",
+      "website": "http://woodsbuildings.co.nz/",
+      "lat": -38.8884301,
+      "lon": 175.2502409,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "8 AM–3 PM",
+        "Thursday": "8 AM–4:30 PM",
+        "Wednesday": "8 AM–4:30 PM",
+        "Tuesday": "8 AM–4:30 PM",
+        "Monday": "8 AM–4:30 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJU9G8o_xBa20R5N8ZIFjN79I",
+      "name": "Mobile Paradise Taumarunui",
+      "category": "Mobile phone repair shop",
+      "address": "103 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 3118",
+      "website": "",
+      "lat": -38.8832395,
+      "lon": 175.2642522,
+      "hours": {
+        "Sunday": "10 AM–4 PM",
+        "Saturday": "10 AM–4 PM",
+        "Friday": "9 AM–5 PM",
+        "Thursday": "9 AM–5 PM",
+        "Wednesday": "9 AM–5 PM",
+        "Tuesday": "9 AM–5 PM",
+        "Monday": "9 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJZReR1g1Aa20RvhrespdC3-w",
+      "name": "Forgotten World Adventures",
+      "category": "Tour operator",
+      "address": "9 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 7181",
+      "website": "http://www.fwa.co.nz/",
+      "lat": -38.883459,
+      "lon": 175.257645,
+      "hours": {
+        "Sunday": "6:30 AM–7 PM",
+        "Saturday": "6:30 AM–7 PM",
+        "Friday": "Closed",
+        "Thursday": "Closed",
+        "Wednesday": "6:30 AM–7 PM",
+        "Tuesday": "6:30 AM–7 PM",
+        "Monday": "6:30 AM–7 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJJUk8UwRAa20R2L6ET7GcSDM",
+      "name": "LPS Cabinetry Ltd",
+      "category": "Kitchen remodeler",
+      "address": "15 Harvey Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 27 539 4702",
+      "website": "http://www.lpscabinetry.co.nz/",
+      "lat": -38.8850642,
+      "lon": 175.272186,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "7 AM–5 PM",
+        "Thursday": "7 AM–5 PM",
+        "Wednesday": "7 AM–5 PM",
+        "Tuesday": "7 AM–5 PM",
+        "Monday": "7 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJLw1dfA1Aa20RvCKXmCF2Pfc",
+      "name": "Taumarunui Mitre 10 Trade Yard",
+      "category": "Lumber store",
+      "address": "14 Ward Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 7203",
+      "website": "http://www.mitre10.co.nz/",
+      "lat": -38.8815063,
+      "lon": 175.2529981,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "9 AM–1 PM",
+        "Friday": "7:30 AM–5 PM",
+        "Thursday": "7:30 AM–5 PM",
+        "Wednesday": "7:30 AM–5 PM",
+        "Tuesday": "7:30 AM–5 PM",
+        "Monday": "7:30 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJMf2J8AZBa20R9DgsZ6MmG4E",
+      "name": "Homersham Mechanical LTD",
+      "category": "Mechanic",
+      "address": "52 Bell Road, Taumarunui 3920, New Zealand",
+      "phone": "+64 27 382 8978",
+      "website": "https://homershammechanica.wixsite.com/homersham-mechanical",
+      "lat": -38.8810041,
+      "lon": 175.2735468,
+      "hours": {
+        "Sunday": "Open 24 hours",
+        "Saturday": "Open 24 hours",
+        "Friday": "Open 24 hours",
+        "Thursday": "Open 24 hours",
+        "Wednesday": "Open 24 hours",
+        "Tuesday": "Open 24 hours",
+        "Monday": "Open 24 hours"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJP6ivaABBa20R7ItAOaCgLk4",
+      "name": "Taumarunui barber shop",
+      "category": "Barber shop",
+      "address": "61 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "",
+      "website": "",
+      "lat": -38.883341,
+      "lon": 175.261933,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "9 AM–3 PM",
+        "Friday": "8 AM–5 PM",
+        "Thursday": "8 AM–5 PM",
+        "Wednesday": "8 AM–5 PM",
+        "Tuesday": "8 AM–5 PM",
+        "Monday": "8 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJCepREwVAa20RDIQngNG1OkM",
+      "name": "T M P Fashions",
+      "category": "Clothing store",
+      "address": "85 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 7401",
+      "website": "https://www.ripcurl.com/nz/stores/tmp-fashions-ruapehu-manawatu-wanganui.html",
+      "lat": -38.8831869,
+      "lon": 175.2630848,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "9 AM–1 PM",
+        "Friday": "9 AM–5 PM",
+        "Thursday": "9 AM–5 PM",
+        "Wednesday": "9 AM–5 PM",
+        "Tuesday": "9 AM–5 PM",
+        "Monday": "9 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJndyRGwVAa20RMLuv2lEk2Hg",
+      "name": "Taumarunui Central Arcade",
+      "category": "Shopping mall",
+      "address": "101 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 22 137 3675",
+      "website": "",
+      "lat": -38.8833542,
+      "lon": 175.2642103,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "9 AM–1 PM",
+        "Friday": "9 AM–4 PM",
+        "Thursday": "9 AM–6 PM",
+        "Wednesday": "9 AM–6 PM",
+        "Tuesday": "9 AM–6 PM",
+        "Monday": "9 AM–4 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJw1YT8pUUa20RvqSA0PLJkrY",
+      "name": "Blazing Paddles",
+      "category": "Canoe & kayak rental service",
+      "address": "985 State Highway 4, Taumarunui 3992, New Zealand",
+      "phone": "+64 21 991 564",
+      "website": "https://www.blazingpaddles.co.nz/?utm_source=google&utm_medium=gmb&utm_campaign=gmb_throughput",
+      "lat": -38.9137692,
+      "lon": 175.343173,
+      "hours": {
+        "Sunday": "7 AM–7 PM",
+        "Saturday": "7 AM–7 PM",
+        "Friday": "7 AM–7 PM",
+        "Thursday": "7 AM–7 PM",
+        "Wednesday": "7 AM–7 PM",
+        "Tuesday": "7 AM–7 PM",
+        "Monday": "7 AM–7 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJBzRex3ZBa20RtpYIBeOB5lY",
+      "name": "Sharon's Hair Design Taumarunui",
+      "category": "Hair salon",
+      "address": "99 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 27 722 1377",
+      "website": "",
+      "lat": -38.883365,
+      "lon": 175.264093,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJySZTIgNAa20RuPzcclhuIJg",
+      "name": "Taumarunui isite Visitor Information Centre",
+      "category": "Tourist information center",
+      "address": "116 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 7494",
+      "website": "http://www.visitruapehu.com/",
+      "lat": -38.8828209,
+      "lon": 175.26493,
+      "hours": {
+        "Sunday": "10 AM–3 PM",
+        "Saturday": "10 AM–3 PM",
+        "Friday": "10 AM–3 PM",
+        "Thursday": "10 AM–3 PM",
+        "Wednesday": "10 AM–3 PM",
+        "Tuesday": "10 AM–3 PM",
+        "Monday": "10 AM–3 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ4eLY3yFBa20RFJRx_NQIn9w",
+      "name": "Salt&Pepper Indian Takeaway",
+      "category": "Indian takeaway",
+      "address": "101 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 22 027 5343",
+      "website": "",
+      "lat": -38.8831378,
+      "lon": 175.2641121,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "Closed",
+        "Thursday": "Closed",
+        "Wednesday": "4–9 PM",
+        "Tuesday": "Closed",
+        "Monday": "Closed"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJj0MQ_UNBa20RkGaxMS_XQ5w",
+      "name": "Magpie Cottage - homestay bed & breakfast, Taumarunui",
+      "category": "Serviced accommodation",
+      "address": "Magpie Cottage 37 Rangaroa Road, Taumarunui 3920, New Zealand",
+      "phone": "+64 210 771 571",
+      "website": "https://www.magpiecottage.nz/",
+      "lat": -38.8761595,
+      "lon": 175.2605039,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ5TWT-gdAa20R9985qSJfrOw",
+      "name": "Daydreams Retreat",
+      "category": "Indoor lodging",
+      "address": "27 Hikumutu Road, Taumarunui 3992, New Zealand",
+      "phone": "",
+      "website": "",
+      "lat": -38.891272,
+      "lon": 175.2624658,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJXT6mDQBBa20Rli_w4zXwG1E",
+      "name": "Taumarunui Moa",
+      "category": "Tourist attraction",
+      "address": "135 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "",
+      "website": "",
+      "lat": -38.8828181,
+      "lon": 175.2668184,
+      "hours": {
+        "Sunday": "Open 24 hours",
+        "Saturday": "Open 24 hours",
+        "Friday": "Open 24 hours",
+        "Thursday": "Open 24 hours",
+        "Wednesday": "Open 24 hours",
+        "Tuesday": "Open 24 hours",
+        "Monday": "Open 24 hours"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJvSXIaKRBa20Rva8v6f45Oyo",
+      "name": "Hong Kong Fast Food",
+      "category": "Restaurant",
+      "address": "51 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 896 6612",
+      "website": "",
+      "lat": -38.8833508,
+      "lon": 175.2614977,
+      "hours": {
+        "Sunday": "11 AM–9 PM",
+        "Saturday": "11 AM–9 PM",
+        "Friday": "11 AM–9 PM",
+        "Thursday": "11 AM–9 PM",
+        "Wednesday": "11 AM–9 PM",
+        "Tuesday": "11 AM–9 PM",
+        "Monday": "Closed"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJJ84IVR5Ba20Rg7ii6-pYUWQ",
+      "name": "Hinemaia Tours",
+      "category": "Tour operator",
+      "address": "153 Hakiaha Street, Taumarunui 3898, New Zealand",
+      "phone": "+64 27 357 7255",
+      "website": "https://hinemaia.maori.nz/",
+      "lat": -38.8831956,
+      "lon": 175.2681868,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "9 AM–5 PM",
+        "Friday": "10 AM–6 PM",
+        "Thursday": "10 AM–6 PM",
+        "Wednesday": "10 AM–6 PM",
+        "Tuesday": "10 AM–6 PM",
+        "Monday": "10 AM–6 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJr5eMZQVAa20RReO05gepVYA",
+      "name": "Paper Plus Taumarunui",
+      "category": "Book store",
+      "address": "77 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 7430",
+      "website": "http://www.paperplus.co.nz/",
+      "lat": -38.8832237,
+      "lon": 175.262455,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "9 AM–7 PM",
+        "Friday": "9 AM–5 PM",
+        "Thursday": "9 AM–5 PM",
+        "Wednesday": "9 AM–6:30 PM",
+        "Tuesday": "9 AM–5 PM",
+        "Monday": "9 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJW-DlLEdBa20RF72Sc4dgVPU",
+      "name": "Gracéd Artistry Beauty Studio",
+      "category": "Beauty salon",
+      "address": "5/101 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "",
+      "website": "",
+      "lat": -38.8832468,
+      "lon": 175.2641613,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJCQA1MAJAa20RvcwWd50wnuY",
+      "name": "Alex Ferrier Building Services",
+      "category": "General contractor",
+      "address": "17 Tumoana Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 5890",
+      "website": "",
+      "lat": -38.8861921,
+      "lon": 175.2701554,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJeYRjwqdqa20RnD4lFwS1nmU",
+      "name": "Central Panelbeaters",
+      "category": "Auto body shop",
+      "address": "54 Bell Road, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 8806",
+      "website": "https://www.panelbeaters.co.nz/from-central-panelbeaters-ltd.html",
+      "lat": -38.8810081,
+      "lon": 175.2735925,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "8 AM–5 PM",
+        "Thursday": "8 AM–5 PM",
+        "Wednesday": "8 AM–5 PM",
+        "Tuesday": "8 AM–5 PM",
+        "Monday": "8 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJnbMABwBBa20RVf9MGwOHFrI",
+      "name": "Bush cabin taumaranui",
+      "category": "Camping cabin",
+      "address": "Hekeawai Drive, Taumarunui 3920, New Zealand",
+      "phone": "",
+      "website": "",
+      "lat": -38.883159,
+      "lon": 175.2501222,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJA4zTkV1Ba20RkUzEspVpGEg",
+      "name": "Time for me",
+      "category": "Beauty salon",
+      "address": "101/6 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 21 657 574",
+      "website": "https://www.theflowreset.co/",
+      "lat": -38.8829982,
+      "lon": 175.2571024,
+      "hours": {
+        "Sunday": "9 AM–5 PM",
+        "Saturday": "Closed",
+        "Friday": "12–5 PM",
+        "Thursday": "9:30 AM–2 PM",
+        "Wednesday": "9:30 AM–2 PM",
+        "Tuesday": "9:30 AM–2 PM",
+        "Monday": "9 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJK7QOT89qa20RdQw_3I_da54",
+      "name": "Matapuna Store",
+      "category": "Grocery store",
+      "address": "348 Taupo Road, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 6995",
+      "website": "",
+      "lat": -38.883687,
+      "lon": 175.298651,
+      "hours": {
+        "Sunday": "9 AM–7 PM",
+        "Saturday": "9 AM–7 PM",
+        "Friday": "7:30 AM–6:30 PM",
+        "Thursday": "7:30 AM–6:30 PM",
+        "Wednesday": "7:30 AM–6:30 PM",
+        "Tuesday": "7:30 AM–6:30 PM",
+        "Monday": "7:30 AM–6:30 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJpzd0ucdBa20RzKg7ccu0D8M",
+      "name": "Ruapehu Auto Electrical",
+      "category": "Mechanic",
+      "address": "210 Totara Street Manunui, Taumarunui 3994, New Zealand",
+      "phone": "+64 7 895 6005",
+      "website": "http://www.ruapehuautoelec.co.nz/",
+      "lat": -38.89143,
+      "lon": 175.330273,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "Closed",
+        "Thursday": "Closed",
+        "Wednesday": "Closed",
+        "Tuesday": "Closed",
+        "Monday": "Closed"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJxY2smg9Aa20RrbCvW0uVDi0",
+      "name": "Main Trunk Fitness",
+      "category": "Gym",
+      "address": "47A Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 9070",
+      "website": "",
+      "lat": -38.8832942,
+      "lon": 175.2612756,
+      "hours": {
+        "Sunday": "6 AM–10 PM",
+        "Saturday": "6 AM–10 PM",
+        "Friday": "5 AM–10 PM",
+        "Thursday": "5 AM–10 PM",
+        "Wednesday": "5 AM–10 PM",
+        "Tuesday": "5 AM–10 PM",
+        "Monday": "5 AM–10 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ5dkIZA5Aa20RajCxVB5qjJw",
+      "name": "Forgotten World Jet Boat Tours",
+      "category": "Tour operator",
+      "address": "9a Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 7181",
+      "website": "https://www.forgottenworldadventures.co.nz/",
+      "lat": -38.883459,
+      "lon": 175.2577737,
+      "hours": {
+        "Sunday": "8 AM–5 PM",
+        "Saturday": "8 AM–5 PM",
+        "Friday": "8 AM–5 PM",
+        "Thursday": "8 AM–5 PM",
+        "Wednesday": "8 AM–5 PM",
+        "Tuesday": "8 AM–5 PM",
+        "Monday": "8 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJnYIn8gRAa20RlIHj0-Nayp8",
+      "name": "King Country Motors LTD",
+      "category": "Car repair and maintenance service",
+      "address": "15 Morero Terrace, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 7127",
+      "website": "https://www.kingcountrymotors.co.nz/",
+      "lat": -38.8837099,
+      "lon": 175.2657133,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "8 AM–5 PM",
+        "Thursday": "8 AM–5 PM",
+        "Wednesday": "8 AM–5 PM",
+        "Tuesday": "8 AM–5 PM",
+        "Monday": "8 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJtQAgxA1Aa20RJC2rFywsv3U",
+      "name": "KELLY'S RIVERSIDE MOTEL",
+      "category": "Motel",
+      "address": "10 River Road, Taumarunui 3920, New Zealand",
+      "phone": "+64 800 554 000",
+      "website": "https://www.kellysmotel.co.nz/",
+      "lat": -38.8828379,
+      "lon": 175.2556713,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJnfcGLjpBa20R0St7JrJ3J2w",
+      "name": "21 Morero Terrace",
+      "category": "Lodging",
+      "address": "21 Morero Terrace, Taumarunui 3920, New Zealand",
+      "phone": "+64 210 262 6929",
+      "website": "",
+      "lat": -38.8849144,
+      "lon": 175.2647959,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ5wPoq25ra20RiYmEgjRsy-U",
+      "name": "Echolands Valley Lodge",
+      "category": "Group accommodation",
+      "address": "376 Echolands Road, Taumarunui 3994, New Zealand",
+      "phone": "+64 21 161 9444",
+      "website": "https://www.echolandsvalleylodge.co.nz/",
+      "lat": -38.8655433,
+      "lon": 175.3414086,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJA4xvQg9Aa20Rhsk-tyLVRtg",
+      "name": "Twin Rivers Motel",
+      "category": "Motel",
+      "address": "21/23 Marae Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 8063",
+      "website": "https://www.twinrivers.co.nz/",
+      "lat": -38.8851139,
+      "lon": 175.2609407,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJjaW4LgBBa20RFa29alb-7mk",
+      "name": "Haven Hills Retreat",
+      "category": "Villa",
+      "address": "25 Hekeawai Drive, Taumarunui 3920, New Zealand",
+      "phone": "+64 210 577 286",
+      "website": "",
+      "lat": -38.8842251,
+      "lon": 175.2501433,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ-Vih0Js_a20Rxq-wa6rOu00",
+      "name": "Bradleys Garden Bed and Breakfast",
+      "category": "Bed & breakfast",
+      "address": "26 Totaranui Drive, Taumarunui 3991, New Zealand",
+      "phone": "+64 274 452 074",
+      "website": "https://www.bradleysgardenbnb.co.nz/",
+      "lat": -38.9059106,
+      "lon": 175.2374597,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJg9b_gLEUa20RjlGURxEEyqM",
+      "name": "Mahoe Motel",
+      "category": "Motel",
+      "address": "835 State Highway 4, Taumarunui 3992, New Zealand",
+      "phone": "+64 7 895 8988",
+      "website": "http://mahoe-motel-bar-n-grill.northislandnz.net/en/",
+      "lat": -38.9000357,
+      "lon": 175.3417885,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJbS1SxyVBa20Ra451Hc4fCck",
+      "name": "Rusty Nail Tavern",
+      "category": "European restaurant",
+      "address": "123 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 3489",
+      "website": "https://rustynailtavern.co.nz/",
+      "lat": -38.8830871,
+      "lon": 175.2658691,
+      "hours": {
+        "Sunday": "11 AM–8 PM",
+        "Saturday": "11 AM–10 PM",
+        "Friday": "11 AM–10 PM",
+        "Thursday": "11 AM–9 PM",
+        "Wednesday": "11 AM–9 PM",
+        "Tuesday": "11 AM–9 PM",
+        "Monday": "Closed"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJd0vxSoFBa20RWFBJnTaPnZ8",
+      "name": "Blakley Ltd",
+      "category": "Business management consultant",
+      "address": "45 Miriama Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 27 646 2446",
+      "website": "",
+      "lat": -38.8844249,
+      "lon": 175.2637244,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "9 AM–3:15 PM",
+        "Thursday": "9 AM–3:15 PM",
+        "Wednesday": "9 AM–3:15 PM",
+        "Tuesday": "9 AM–3:15 PM",
+        "Monday": "9 AM–3:15 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ-djP6uJBa20R9OfvjbFKNHA",
+      "name": "BTW Company Ltd",
+      "category": "Civil engineering company",
+      "address": "35 Morero Terrace, Central, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 595 0020",
+      "website": "https://www.btw.nz/",
+      "lat": -38.8862278,
+      "lon": 175.2642385,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "Closed",
+        "Thursday": "Closed",
+        "Wednesday": "8 AM–5 PM",
+        "Tuesday": "Closed",
+        "Monday": "Closed"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJg5xLZQ9Aa20RTqdkT1ztuG4",
+      "name": "Alexander Motel - Taumarunui",
+      "category": "Motel",
+      "address": "6 Marae Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 8501",
+      "website": "http://alexandermotel.co.nz/",
+      "lat": -38.8846141,
+      "lon": 175.2613155,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ__yyjw9Aa20RtRnnF87grtc",
+      "name": "Gorjis Limited",
+      "category": "Clothing store",
+      "address": "49 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 8406",
+      "website": "https://www.facebook.com/Gorjis-292224407648624/",
+      "lat": -38.8832415,
+      "lon": 175.2613795,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "10 AM–2 PM",
+        "Friday": "9:30 AM–3 PM",
+        "Thursday": "9:30 AM–4:30 PM",
+        "Wednesday": "9:30 AM–4:30 PM",
+        "Tuesday": "9:30 AM–4:30 PM",
+        "Monday": "9:30 AM–4:30 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJE7I1xAJAa20RJcod4_VXMN8",
+      "name": "Jubilee Dairy",
+      "category": "General store",
+      "address": "176 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 22 019 4369",
+      "website": "",
+      "lat": -38.8825731,
+      "lon": 175.2706088,
+      "hours": {
+        "Sunday": "8 AM–6 PM",
+        "Saturday": "8 AM–6 PM",
+        "Friday": "9 AM–6 PM",
+        "Thursday": "7 AM–6 PM",
+        "Wednesday": "7 AM–6 PM",
+        "Tuesday": "7 AM–6 PM",
+        "Monday": "7 AM–6 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJtfOOlw9Aa20Rl-FaY9RGQBo",
+      "name": "King Country Long Run (Steelformers)",
+      "category": "Roofing contractor",
+      "address": "40 Huia Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 6464",
+      "website": "https://www.nzsteel.co.nz/supplier-directory/king-country-longrun/",
+      "lat": -38.8851105,
+      "lon": 175.2641752,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJCwKTHQI_a20RKsudIywsdM0",
+      "name": "Omaka Lodge",
+      "category": "Bed & breakfast",
+      "address": "11 Omaka Road, Taumarunui 3991, New Zealand",
+      "phone": "+64 7 974 8543",
+      "website": "https://omakalodge.nz/",
+      "lat": -38.931416,
+      "lon": 175.222769,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJZTrTiKYnbG0RoRcHb95Ej6k",
+      "name": "Tenmax Construction",
+      "category": "Architectural designer",
+      "address": "896 Taringamotu Road Taringamotu, Taumarunui 3994, New Zealand",
+      "phone": "+64 274 875 694",
+      "website": "http://www.tenmax.co.nz/",
+      "lat": -38.825992,
+      "lon": 175.320223,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "8:30 AM–5 AM",
+        "Thursday": "8:30 AM–5 AM",
+        "Wednesday": "8:30 AM–5 AM",
+        "Tuesday": "8:30 AM–5 AM",
+        "Monday": "8:30 AM–5 AM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJazX0ThZAa20RS78L9-YwMjM",
+      "name": "Hawkless Builders",
+      "category": "Home builder",
+      "address": "55 Miriama Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 27 669 8851",
+      "website": "https://www.hawklessbuilders.com/",
+      "lat": -38.8844737,
+      "lon": 175.2646679,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJGZMmbjiBG2URX-Eaidni-Ls",
+      "name": "BC Electrical Services",
+      "category": "Electrician",
+      "address": "123 Bell Road, Taumarunui 3920, New Zealand",
+      "phone": "+64 27 345 6399",
+      "website": "https://bcelectricalservices.co.nz/",
+      "lat": -38.8810154,
+      "lon": 175.2814294,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "7:30 AM–5:30 PM",
+        "Thursday": "7:30 AM–5:30 PM",
+        "Wednesday": "7:30 AM–5:30 PM",
+        "Tuesday": "7:30 AM–5:30 PM",
+        "Monday": "7:30 AM–5:30 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ8Yvh0BFAa20Re6FDMSSGT5M",
+      "name": "The Inn At The Convent B & B",
+      "category": "Bed & breakfast",
+      "address": "9 High Street, Rangaroa, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 896 7764",
+      "website": "https://www.theinnattheconvent.co.nz/",
+      "lat": -38.8808488,
+      "lon": 175.2588185,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJRzqyYpBBa20RHj1O1NU12jA",
+      "name": "Balloch Builders Ltd",
+      "category": "Building firm",
+      "address": "121 Golf Road, Taumarunui 3920, New Zealand",
+      "phone": "+64 27 208 2621",
+      "website": "",
+      "lat": -38.868887,
+      "lon": 175.2564407,
+      "hours": {
+        "Sunday": "Open 24 hours",
+        "Saturday": "Open 24 hours",
+        "Friday": "Open 24 hours",
+        "Thursday": "Open 24 hours",
+        "Wednesday": "Open 24 hours",
+        "Tuesday": "Open 24 hours",
+        "Monday": "Open 24 hours"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ3_1uVh1Aa20RX0Yoo-v6uoI",
+      "name": "Dean Stewart Building and Contracting Ltd - Builder Taumarunui",
+      "category": "Shed builder",
+      "address": "40 Bell Road, Taumarunui 3946, New Zealand",
+      "phone": "+64 7 895 8090",
+      "website": "http://www.deanstewartcontracting.co.nz/",
+      "lat": -38.8814031,
+      "lon": 175.2721983,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJxecmcAVAa20RTZJR8QqaBSA",
+      "name": "Home Spot",
+      "category": "Store",
+      "address": "45 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 3371",
+      "website": "https://www.homespot.co.nz/",
+      "lat": -38.8833775,
+      "lon": 175.2610732,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "9 AM–1 PM",
+        "Friday": "8 AM–4:30 PM",
+        "Thursday": "8 AM–4:30 PM",
+        "Wednesday": "8 AM–4:30 PM",
+        "Tuesday": "8 AM–4:30 PM",
+        "Monday": "8 AM–4:30 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJrbrPzAJAa20R3W-oS_npgaQ",
+      "name": "Clinton Baker Builders Ltd",
+      "category": "Building firm",
+      "address": "27 Bell Road, Taumarunui 3920, New Zealand",
+      "phone": "",
+      "website": "",
+      "lat": -38.8817723,
+      "lon": 175.2705126,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ3_1uVh1Aa20RkCJzKjyL4QI",
+      "name": "Ideal Buildings Taumarunui",
+      "category": "Garage builder",
+      "address": "40 Bell Road, Taumarunui 3920, New Zealand",
+      "phone": "+64 800 506 767",
+      "website": "http://www.idealbuildings.co.nz/",
+      "lat": -38.8814411,
+      "lon": 175.2722165,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "Closed",
+        "Thursday": "Closed",
+        "Wednesday": "Closed",
+        "Tuesday": "Closed",
+        "Monday": "Closed"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJuchQXQ5Aa20RFvJsqYAANyo",
+      "name": "Liquorland Taumarunui",
+      "category": "Liquor store",
+      "address": "15 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 7216",
+      "website": "https://www.liquorland.co.nz/stores/taumarunui/",
+      "lat": -38.8834057,
+      "lon": 175.2582509,
+      "hours": {
+        "Sunday": "10 AM–6 PM",
+        "Saturday": "9:15 AM–9:15 PM",
+        "Friday": "9:15 AM–9:15 PM",
+        "Thursday": "9:15 AM–8:15 PM",
+        "Wednesday": "9:15 AM–8:15 PM",
+        "Tuesday": "9:15 AM–8:15 PM",
+        "Monday": "9:15 AM–7:15 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJexihjw5Aa20Rqo2KPgSSKrY",
+      "name": "Time For Me Taumarunui",
+      "category": "Health spa",
+      "address": "101/6 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 21 657 574",
+      "website": "http://www.theflowreset.co/",
+      "lat": -38.8829982,
+      "lon": 175.2571024,
+      "hours": {
+        "Sunday": "9 AM–6 PM",
+        "Saturday": "9 AM–6 PM",
+        "Friday": "9 AM–6 PM",
+        "Thursday": "9 AM–7 PM",
+        "Wednesday": "9 AM–7:45 PM",
+        "Tuesday": "9 AM–7 PM",
+        "Monday": "9 AM–7:30 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJkY-Q9QFBa20RTRfAqcaGC5U",
+      "name": "STIHL SHOP Taumarunui",
+      "category": "Lawn mower store",
+      "address": "4 Katarina Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 8110",
+      "website": "http://www.stihlshop.co.nz/",
+      "lat": -38.8836209,
+      "lon": 175.2594376,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "8 AM–5 PM",
+        "Thursday": "8 AM–5 PM",
+        "Wednesday": "8 AM–5 PM",
+        "Tuesday": "8 AM–5 PM",
+        "Monday": "8 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJTy3vIahqa20R5wuh_4toaRA",
+      "name": "Wheels & Tyres Taumarunui Ltd",
+      "category": "Tire shop",
+      "address": "127 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 5000",
+      "website": "https://wheelstyrestaumarunui.nz/",
+      "lat": -38.8832591,
+      "lon": 175.2661768,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "9–11:30 AM",
+        "Friday": "8 AM–5 PM",
+        "Thursday": "8 AM–5 PM",
+        "Wednesday": "8 AM–5 PM",
+        "Tuesday": "8 AM–5 PM",
+        "Monday": "8 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ8Xyac9dqa20RUlkrQbxEZsM",
+      "name": "Manunui Service Station",
+      "category": "Auto repair shop",
+      "address": "1 Miro Street Manunui, Taumarunui 3924, New Zealand",
+      "phone": "+64 7 895 8726",
+      "website": "http://manunuiservicestation.co.nz/",
+      "lat": -38.8845697,
+      "lon": 175.3107327,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "Closed",
+        "Thursday": "Closed",
+        "Wednesday": "7:30 AM–5 PM",
+        "Tuesday": "Closed",
+        "Monday": "Closed"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ48C83wJAa20RJ6CGr6dLFio",
+      "name": "Advantage Tyre & Battery Shop Taumarunui",
+      "category": "Tire shop",
+      "address": "178 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 8394",
+      "website": "https://advantagetyres.co.nz/store/taumarunui-tyre-shop/?utm_source=Google&utm_medium=organic&utm_campaign=Uberall_GBP&utm_content=LDS&utm_term=Uberall_GBP",
+      "lat": -38.8824066,
+      "lon": 175.2713071,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "9 AM–12 PM",
+        "Friday": "8 AM–5 PM",
+        "Thursday": "8 AM–4 PM",
+        "Wednesday": "8 AM–5 PM",
+        "Tuesday": "8 AM–5 PM",
+        "Monday": "8 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ_bYI_Q5Aa20RhWKf-5IfWCw",
+      "name": "Gillard Motors Limited",
+      "category": "Mechanic",
+      "address": "5 Katarina Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 8169",
+      "website": "http://www.gillardmotors.co.nz/",
+      "lat": -38.8836044,
+      "lon": 175.259465,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "7:30 AM–5 PM",
+        "Thursday": "7:30 AM–5 PM",
+        "Wednesday": "7:30 AM–5 PM",
+        "Tuesday": "7:30 AM–5 PM",
+        "Monday": "7:30 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJHUdbeg5Aa20RS-hRc_PNQso",
+      "name": "One 2 One",
+      "category": "Beauty salon",
+      "address": "5 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 5863",
+      "website": "https://www.facebook.com/taumarunuibeauty/",
+      "lat": -38.8834158,
+      "lon": 175.2572443,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJV4hcNaM_a20Rse1AQn5c8nc",
+      "name": "Taumarunui Canoe Hire & Jet Boat Tours",
+      "category": "Canoe & kayak tour agency",
+      "address": "292A Hikumutu Road Hikumutu, Taumarunui 3992, New Zealand",
+      "phone": "+64 800 226 6348",
+      "website": "http://www.taumarunuicanoehire.co.nz/",
+      "lat": -38.9096003,
+      "lon": 175.2462985,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJM5fFWAJAa20RwOYmGwY1kC4",
+      "name": "Central Park Motor Inn & Conference Centre",
+      "category": "Hotel",
+      "address": "7 Maata Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 7132",
+      "website": "https://www.central-park.co.nz/",
+      "lat": -38.883475,
+      "lon": 175.2703965,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJm7_LT8pBa20RIY6YWvSxIdo",
+      "name": "Hall of Martial Arts Taumarunui",
+      "category": "Martial arts school",
+      "address": "17 Manuaute Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 27 727 7688",
+      "website": "http://www.hallofmartialarts.co.nz/",
+      "lat": -38.8848811,
+      "lon": 175.2627761,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "Closed",
+        "Thursday": "3:30–8:30 PM",
+        "Wednesday": "3:30–4:30 PM",
+        "Tuesday": "3:30–8:30 PM",
+        "Monday": "3:30–8:30 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJlfQIMwNAa20Re_Ju6YyMZ6s",
+      "name": "Jilesen Group",
+      "category": "Contractor",
+      "address": "11 Bell Road, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 6251",
+      "website": "http://www.jilesencontractors.co.nz/",
+      "lat": -38.8818628,
+      "lon": 175.2684095,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ89wBdXZAa20RaSyxnfi4tlM",
+      "name": "Downer - Taumarunui",
+      "category": "Road construction company",
+      "address": "58 Kururau Road, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 7186",
+      "website": "",
+      "lat": -38.8897055,
+      "lon": 175.2462125,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJwR2opA9Aa20RWrUYRctHE4A",
+      "name": "Super Liquor Taumarunui",
+      "category": "Liquor store",
+      "address": "39 Hakiaha Street, taumarunui, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 5299",
+      "website": "https://www.superliquor.co.nz/",
+      "lat": -38.8832499,
+      "lon": 175.2604188,
+      "hours": {
+        "Sunday": "10 AM–8 PM",
+        "Saturday": "9 AM–9 PM",
+        "Friday": "9 AM–9 PM",
+        "Thursday": "9 AM–10 PM",
+        "Wednesday": "9 AM–10 PM",
+        "Tuesday": "9 AM–8 PM",
+        "Monday": "9 AM–8 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJP35LrwVAa20RrxLcRXIA4ic",
+      "name": "NZ Post Taumarunui",
+      "category": "Shipping and mailing service",
+      "address": "47 Miriama Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 960 0468",
+      "website": "https://www.nzpost.co.nz/tools/find-nz-post/location/162763-nz-post-taumarunui",
+      "lat": -38.8832438,
+      "lon": 175.2625032,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "9 AM–4:30 PM",
+        "Thursday": "9 AM–4:30 PM",
+        "Wednesday": "9 AM–4:30 PM",
+        "Tuesday": "9 AM–4:30 PM",
+        "Monday": "9 AM–4:30 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJN5YhC9xBa20Rg-i0mUtKTSQ",
+      "name": "Monsoon Indian Cuisine, Taumarunui",
+      "category": "Indian restaurant",
+      "address": "25 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 3399",
+      "website": "https://www.facebook.com/pages/category/Restaurant/Monsoon-Indian-Cuisine-Taumarunui-110209207111369/",
+      "lat": -38.8833498,
+      "lon": 175.2595197,
+      "hours": {
+        "Sunday": "4:30–9 PM",
+        "Saturday": "11:30 AM–9 PM",
+        "Friday": "11:30 AM–9 PM",
+        "Thursday": "11:30 AM–9 PM",
+        "Wednesday": "11:30 AM–9 PM",
+        "Tuesday": "11:30 AM–9 PM",
+        "Monday": "11:30 AM–9 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJQeuZEHJBa20RQ6w8VYWHW_c",
+      "name": "Q VARIETY STORE TAUMARUNUI",
+      "category": "Variety store",
+      "address": "95 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 8058",
+      "website": "",
+      "lat": -38.8831754,
+      "lon": 175.2638627,
+      "hours": {
+        "Sunday": "9 AM–5 PM",
+        "Saturday": "9 AM–7 PM",
+        "Friday": "Closed",
+        "Thursday": "9 AM–5 PM",
+        "Wednesday": "9 AM–5 PM",
+        "Tuesday": "9 AM–5 PM",
+        "Monday": "9 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ-4UQ4gRAa20RmKQUH4wohto",
+      "name": "Postie Taumarunui",
+      "category": "Clothing store",
+      "address": "107 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 6923",
+      "website": "https://www.postie.co.nz/store-detail/northern/taumarunui?utm_source=Organic&utm_medium=GMB&utm_campaign=Maps%20Listing&utm_content=Taumarunui",
+      "lat": -38.8831066,
+      "lon": 175.2645876,
+      "hours": {
+        "Sunday": "11 AM–3 PM",
+        "Saturday": "10 AM–4 PM",
+        "Friday": "Closed",
+        "Thursday": "8:30 AM–5 PM",
+        "Wednesday": "8:30 AM–5 PM",
+        "Tuesday": "9 AM–5 PM",
+        "Monday": "10 AM–4 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJnz0uKlhAa20R2AIoB1970ic",
+      "name": "Max McKenzie Ltd - Builders",
+      "category": "Custom home builder",
+      "address": "6614A State Highway 4, Taumarunui 3946, New Zealand",
+      "phone": "+64 7 895 7475",
+      "website": "http://www.maxmckenziebuilders.co.nz/",
+      "lat": -38.8594441,
+      "lon": 175.2330864,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "7:30 AM–5 PM",
+        "Thursday": "7:30 AM–5 PM",
+        "Wednesday": "7:30 AM–5 PM",
+        "Tuesday": "7:30 AM–5 PM",
+        "Monday": "7:30 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJxx9YEgVAa20RnYxyCJDrXCA",
+      "name": "Bellasolè Hair Design",
+      "category": "Hair salon",
+      "address": "6598B State Highway 4, Taumarunui 3996, New Zealand",
+      "phone": "+64 7 895 8426",
+      "website": "http://www.facebook.com/profile.php?id=100049534574658",
+      "lat": -38.8572768,
+      "lon": 175.2346239,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "9 AM–2 PM",
+        "Friday": "9 AM–5 PM",
+        "Thursday": "9 AM–8 PM",
+        "Wednesday": "9 AM–5 PM",
+        "Tuesday": "9 AM–5 PM",
+        "Monday": "Closed"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJpc-EngRAa20RTBQ1m9Wrbg0",
+      "name": "Taumarunui Auto Centre LTD",
+      "category": "Mechanic",
+      "address": "109 Bell Road, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 7493",
+      "website": "",
+      "lat": -38.8809577,
+      "lon": 175.2802605,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "Closed",
+        "Thursday": "Closed",
+        "Wednesday": "8 AM–5 PM",
+        "Tuesday": "Closed",
+        "Monday": "Closed"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJNeydpgVAa20R-d52nOSkolk",
+      "name": "Valley Meats",
+      "category": "Meat packer",
+      "address": "43 Miriama Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 896 6160",
+      "website": "",
+      "lat": -38.8844277,
+      "lon": 175.2635623,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "7 AM–5 PM",
+        "Thursday": "7 AM–5 PM",
+        "Wednesday": "7 AM–5 PM",
+        "Tuesday": "7 AM–5 PM",
+        "Monday": "7 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ364wrg9Aa20RUWDBxn7cKjY",
+      "name": "Property Brokers Taumarunui",
+      "category": "Real estate agency",
+      "address": "27 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 7123",
+      "website": "https://www.propertybrokers.co.nz/community/taumarunui",
+      "lat": -38.8833105,
+      "lon": 175.259767,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "Closed",
+        "Thursday": "8:30 AM–5 PM",
+        "Wednesday": "8:30 AM–5 PM",
+        "Tuesday": "8:30 AM–5 PM",
+        "Monday": "8:30 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJcTavlgVAa20RUmL1koiKlzg",
+      "name": "Bailey Ingham",
+      "category": "Accountant",
+      "address": "29 Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 7312",
+      "website": "https://www.baileyingham.co.nz/",
+      "lat": -38.8833429,
+      "lon": 175.2597879,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ31YIunBBa20RdvoJ8ZwKQew",
+      "name": "Mel Clay - Property Brokers",
+      "category": "Real estate agency",
+      "address": "Hakiaha Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 27 200 1991",
+      "website": "https://melclay.propertybrokers.co.nz/",
+      "lat": -38.8787658,
+      "lon": 175.2638235,
+      "hours": {
+        "Sunday": "Open 24 hours",
+        "Saturday": "Open 24 hours",
+        "Friday": "Open 24 hours",
+        "Thursday": "Open 24 hours",
+        "Wednesday": "Open 24 hours",
+        "Tuesday": "Open 24 hours",
+        "Monday": "Open 24 hours"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJl_jZpQVAa20Rtb5EMU5ySsU",
+      "name": "Ferguson Bhullar & Scott",
+      "category": "Legal services",
+      "address": "45 Miriama Street, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 7629",
+      "website": "",
+      "lat": -38.8843943,
+      "lon": 175.2637196,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJWen8RTVBa20Rd65uTmFEHKk",
+      "name": "Ruapehu Engineering",
+      "category": "Engineer",
+      "address": "52 Bell Road, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 8582",
+      "website": "",
+      "lat": -38.8810041,
+      "lon": 175.2735468,
+      "hours": {
+        "Sunday": "Open 24 hours",
+        "Saturday": "Open 24 hours",
+        "Friday": "Open 24 hours",
+        "Thursday": "Open 24 hours",
+        "Wednesday": "Open 24 hours",
+        "Tuesday": "Open 24 hours",
+        "Monday": "Open 24 hours"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJgxLXIjZBa20RtVKuGGRfjcg",
+      "name": "Bartlett welding and Fabrication",
+      "category": "Welder",
+      "address": "63 Golf Road, Taumarunui 3920, New Zealand",
+      "phone": "+64 22 417 0017",
+      "website": "",
+      "lat": -38.8760651,
+      "lon": 175.2556858,
+      "hours": null,
+      "closed": true
+    },
+    {
+      "place_id": "ChIJJzkx5adqa20RX6p9MWHEbFU",
+      "name": "Flett & Gray Engineers",
+      "category": "Engineering consultant",
+      "address": "46 Bell Road, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 6537",
+      "website": "",
+      "lat": -38.8812694,
+      "lon": 175.2728099,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJwc916Kdqa20Rk6xAs1U3otw",
+      "name": "Garry Kidd Engineering Co",
+      "category": "Engineer",
+      "address": "52 Bell Road, Taumarunui 3920, New Zealand",
+      "phone": "+64 7 895 8582",
+      "website": "",
+      "lat": -38.8810042,
+      "lon": 175.2735441,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "9 AM–12 PM",
+        "Friday": "7:30 AM–5 PM",
+        "Thursday": "7:30 AM–5 PM",
+        "Wednesday": "7:30 AM–5 PM",
+        "Tuesday": "7:30 AM–5 PM",
+        "Monday": "7:30 AM–5 PM"
+      },
+      "closed": false
+    }
+  ]
+}

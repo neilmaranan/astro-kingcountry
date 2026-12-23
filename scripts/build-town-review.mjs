@@ -1,7 +1,10 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const root = new URL('../', import.meta.url);
-const input = JSON.parse(readFileSync(new URL('data/piopio-scrape.json', root), 'utf8'));
+const town = process.argv[2] ?? 'piopio';
+const townLabel = town.charAt(0).toUpperCase() + town.slice(1);
+const input = JSON.parse(readFileSync(new URL(`data/${town}-scrape.json`, root), 'utf8'));
+const source = `${input.source}-${town}`;
 const taxonomySql = readFileSync(new URL('seeds/taxonomy.sql', root), 'utf8');
 const categoryName = new Map(
   [...taxonomySql.matchAll(/\('([a-z0-9-]+)',\s*'([^']+)'/g)].map((match) => [match[1], match[2]]),
@@ -10,48 +13,129 @@ const categoryName = new Map(
 // Google Maps categories do not line up with our controlled taxonomy. Reviewers
 // can correct these mappings in the generated CSV before publishing.
 const BY_NAME = {
+  '100% Appliances Taumarunui': ['retail-shops', 'appliances'],
   'Hairy Feet Waitomo - Hobbit Film Location Tour': ['tourism-activities', 'guided-tours'],
   'Mangaotaki Walk': ['tourism-activities', null],
   'Piopio Berry Orchard': ['retail-shops', null],
   'Piopio Cosmopolitan Club': ['food-dining', 'pubs'],
   'Piopio Foodmart & Takeaways': ['food-dining', 'takeaways'],
+  'Taumarunui RSA': ['food-dining', 'pubs'],
   'The Ferrets Nest': ['builders-construction', 'architectural-design'],
   'The Village Bakery Cafe Piopio': ['food-dining', 'cafes'],
 };
 
 const BY_CATEGORY = {
+  'Accountant': ['professional-services', 'accountants'],
   'Agricultural service': ['rural-farming', 'rural-supply-stores'],
+  'Animal protection organization': ['health-medical', 'community-health'],
+  'Architectural designer': ['builders-construction', 'architectural-design'],
+  'Asian restaurant': ['food-dining', 'restaurants'],
+  'Attorney': ['professional-services', 'lawyers'],
   'Attraction': ['food-dining', 'pubs'],
+  'Auto body shop': ['automotive-mechanical', 'collision-repairs'],
   'Auto repair shop': ['automotive-mechanical', 'mechanics'],
+  'Bakery': ['food-dining', 'bakeries'],
+  'Barber shop': ['hair-beauty-fitness', 'barbers'],
   'Beauty salon': ['hair-beauty-fitness', 'skin-beauty-clinics'],
+  'Bed & breakfast': ['accommodation', 'bed-and-breakfasts'],
+  'Book store': ['retail-shops', null],
+  'Building firm': ['builders-construction', 'house-builders'],
+  'Business management consultant': ['professional-services', 'business-consultants'],
   'Cafe': ['food-dining', 'cafes'],
+  'Camping cabin': ['accommodation', 'lodges'],
+  'Canoe & kayak rental service': ['tourism-activities', 'canoe-adventures'],
+  'Canoe & kayak tour agency': ['tourism-activities', 'canoe-adventures'],
+  'Car repair and maintenance service': ['automotive-mechanical', 'mechanics'],
+  'Carpenter': ['builders-construction', 'joinery'],
   'Caterer': ['food-dining', 'mobile-coffee-catering'],
+  'Civil engineering company': ['engineering-fabrication', 'civil-engineering'],
+  'Clothing store': ['retail-shops', 'clothing'],
+  'Coffee shop': ['food-dining', 'cafes'],
+  'Community health center': ['health-medical', 'community-health'],
+  'Construction company': ['builders-construction', 'house-builders'],
+  'Contractor': ['builders-construction', 'house-builders'],
   'Convenience store': ['retail-shops', 'dairies'],
   'Cookie shop': ['food-dining', 'bakeries'],
   'Craft store': ['retail-shops', 'gift-shops'],
+  'Custom home builder': ['builders-construction', 'house-builders'],
   'Dairy farm equipment supplier': ['rural-farming', 'rural-supply-stores'],
+  'Dental clinic': ['health-medical', 'dentists'],
   'Dentist': ['health-medical', 'dentists'],
   'Electric vehicle charging station': ['automotive-mechanical', null],
+  'Electrician': ['electrical-solar', 'electricians'],
+  'Engineer': ['engineering-fabrication', 'general-engineering'],
+  'Engineering consultant': ['engineering-fabrication', 'general-engineering'],
+  'European restaurant': ['food-dining', 'restaurants'],
+  'Farm equipment supplier': ['rural-farming', 'rural-supply-stores'],
   'Farmstay': ['accommodation', 'farmstays'],
+  'Fast food restaurant': ['food-dining', 'takeaways'],
+  'Fish & chips restaurant': ['food-dining', 'takeaways'],
+  'Fish and chips takeaway': ['food-dining', 'takeaways'],
   'Freight forwarding service': ['transport-hire', 'general-freight'],
-  'General store': ['food-dining', 'takeaways'],
+  'Garage builder': ['builders-construction', 'house-builders'],
+  'General contractor': ['builders-construction', 'house-builders'],
+  'General store': ['retail-shops', 'dairies'],
   'Gift shop': ['retail-shops', 'gift-shops'],
+  'Grocery store': ['retail-shops', 'supermarkets'],
+  'Group accommodation': ['accommodation', 'lodges'],
+  'Gym': ['hair-beauty-fitness', 'gyms'],
   'Hair salon': ['hair-beauty-fitness', 'hair-salons'],
   'Hairdresser': ['hair-beauty-fitness', 'hair-salons'],
+  'Health spa': ['hair-beauty-fitness', 'skin-beauty-clinics'],
   'Home builder': ['builders-construction', 'house-builders'],
+  'Home improvement store': ['retail-shops', 'hardware'],
+  'Hospital': ['health-medical', 'community-health'],
   'Hotel': ['accommodation', 'lodges'],
+  'Indian restaurant': ['food-dining', 'restaurants'],
+  'Indian takeaway': ['food-dining', 'takeaways'],
+  'Indoor lodging': ['accommodation', 'lodges'],
   'Interior designer': ['builders-construction', 'architectural-design'],
+  'Kitchen remodeler': ['builders-construction', 'kitchens'],
+  'Lawn care service': ['property-maintenance', 'lawn-mowing'],
+  'Lawn mower store': ['retail-shops', 'hardware'],
+  'Legal services': ['professional-services', 'lawyers'],
+  'Liquor store': ['retail-shops', null],
+  'Lodging': ['accommodation', 'lodges'],
   'Log cabins': ['accommodation', 'lodges'],
+  'Lumber store': ['builders-construction', 'building-supplies'],
+  'Martial arts school': ['hair-beauty-fitness', 'dance-fitness-studios'],
+  'Meat packer': ['retail-shops', 'butcheries'],
   'Mechanic': ['automotive-mechanical', 'mechanics'],
+  'Medical Center': ['health-medical', 'gp-clinics'],
+  'Mobile phone repair shop': ['professional-services', 'it-support'],
   'Motel': ['accommodation', 'motels'],
   'Orchard': ['retail-shops', null],
+  'Outdoor clothing and equipment shop': ['retail-shops', 'clothing'],
+  'Painter': ['property-maintenance', 'painters'],
+  'Pharmacy': ['health-medical', 'pharmacies'],
+  'Plant and machinery hire': ['transport-hire', 'equipment-hire'],
   'Plumber': ['plumbing-gas-drainage', 'plumbers'],
+  'Professional services': ['professional-services', null],
+  'Real estate agency': ['professional-services', 'real-estate-agencies'],
+  'Restaurant': ['food-dining', 'restaurants'],
+  'Road construction company': ['engineering-fabrication', 'civil-engineering'],
+  'Roofing contractor': ['builders-construction', 'roofing'],
   'Second hand store': ['retail-shops', 'clothing'],
+  'Serviced accommodation': ['accommodation', 'bed-and-breakfasts'],
+  'Shed builder': ['builders-construction', 'house-builders'],
+  'Sheep shearer': ['rural-farming', 'shearing'],
+  'Shipping and mailing service': ['transport-hire', 'rural-couriers'],
+  'Shopping mall': ['retail-shops', null],
+  'Store': ['retail-shops', null],
+  'Thai restaurant': ['food-dining', 'restaurants'],
+  'Thrift store': ['retail-shops', 'clothing'],
   'Tire shop': ['automotive-mechanical', 'tyre-shops'],
+  'Tool store': ['retail-shops', 'hardware'],
+  'Tour operator': ['tourism-activities', 'guided-tours'],
   'Tourist attraction': ['tourism-activities', 'guided-tours'],
-  'Transportation service': ['transport-hire', 'bulk-haulage'],
+  'Tourist information center': ['tourism-activities', null],
+  'Tractor repair shop': ['automotive-mechanical', 'farm-mechanics'],
+  'Transportation service': ['transport-hire', 'general-freight'],
+  'Variety store': ['retail-shops', null],
   'Veterinarian': ['rural-farming', 'farm-vets'],
+  'Villa': ['accommodation', 'lodges'],
   'Warehouse': ['rural-farming', 'rural-supply-stores'],
+  'Welder': ['engineering-fabrication', 'welding'],
 };
 
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -167,11 +251,10 @@ const rows = input.records.map((record) => {
   };
 });
 
-const source = 'google-maps-piopio';
 const lines = [
-  '-- Piopio pilot drafts generated by scripts/build-piopio-review.mjs.',
-  '-- All rows are draft. Review data/piopio-review.md or data/piopio-review.csv before publishing.',
-  `INSERT INTO import_runs (source, finished_at, status, records_seen, records_created, notes) VALUES (${sqlString(source)}, datetime('now'), 'completed', ${rows.length}, ${rows.length}, 'Draft Piopio import from Bright Data Google Maps snapshot ${input.snapshot_id}; review data/piopio-review.csv before publishing.');`,
+  `-- ${townLabel} drafts generated by scripts/build-town-review.mjs.`,
+  `-- All rows are draft. Review data/${town}-review.md or data/${town}-review.csv before publishing.`,
+  `INSERT INTO import_runs (source, finished_at, status, records_seen, records_created, notes) VALUES (${sqlString(source)}, datetime('now'), 'completed', ${rows.length}, ${rows.length}, 'Draft ${townLabel} import from Bright Data Google Maps snapshot ${input.snapshot_id}; review data/${town}-review.csv before publishing.');`,
 ];
 
 for (const row of rows) {
@@ -180,7 +263,7 @@ for (const row of rows) {
     `INSERT INTO businesses (slug, name, base_town_id, street_address, opening_hours, latitude, longitude, public_email, phone, website, facebook_url, instagram_url, status, last_checked_at) VALUES (${[
       sqlString(row.slug),
       sqlString(row.name),
-      "(SELECT id FROM towns WHERE slug = 'piopio')",
+      `(SELECT id FROM towns WHERE slug = ${sqlString(town)})`,
       sqlString(row.address),
       sqlMultiline(row.openingHours),
       row.lat,
@@ -210,11 +293,11 @@ for (const row of rows) {
   );
 }
 
-writeFileSync(new URL('seeds/piopio-drafts.sql', root), `${lines.join('\n')}\n`);
+writeFileSync(new URL(`seeds/${town}-drafts.sql`, root), `${lines.join('\n')}\n`);
 
 const approvedRows = rows.filter((row) => row.approved);
 const publishLines = [
-  '-- Publish reviewed Piopio pilot listings generated by scripts/build-piopio-review.mjs.',
+  `-- Publish reviewed ${townLabel} listings generated by scripts/build-town-review.mjs.`,
   '-- Re-running keeps the excluded listings as draft and does not duplicate businesses.',
 ];
 if (approvedRows.length > 0) {
@@ -223,7 +306,7 @@ if (approvedRows.length > 0) {
     `UPDATE businesses SET status = 'published', updated_at = datetime('now') WHERE status = 'draft' AND slug IN (${slugs}) AND id IN (SELECT business_id FROM listing_sources WHERE source = ${sqlString(source)});`,
   );
 }
-writeFileSync(new URL('seeds/piopio-publish.sql', root), `${publishLines.join('\n')}\n`);
+writeFileSync(new URL(`seeds/${town}-publish.sql`, root), `${publishLines.join('\n')}\n`);
 
 const csvHeader = [
   'approved',
@@ -264,19 +347,19 @@ const csvRows = rows.map((row) => [
   row.notes.join('; '),
 ]);
 writeFileSync(
-  new URL('data/piopio-review.csv', root),
+  new URL(`data/${town}-review.csv`, root),
   `${[csvHeader, ...csvRows].map((row) => row.map(csvCell).join(',')).join('\r\n')}\r\n`,
 );
 
 const md = [
-  '# Piopio draft review',
+  `# ${townLabel} draft review`,
   '',
   `Source: Bright Data Google Maps snapshot \`${input.snapshot_id}\` (fetched ${input.fetched_at}).`,
-  `Rows: ${rows.length} Piopio businesses imported by \`seeds/piopio-drafts.sql\`; ${approvedRows.length} approved for publish by \`seeds/piopio-publish.sql\`.`,
+  `Rows: ${rows.length} ${townLabel} businesses imported by \`seeds/${town}-drafts.sql\`; ${approvedRows.length} approved for publish by \`seeds/${town}-publish.sql\`.`,
   `Published: ${approvedRows.map((row) => row.name).join(', ') || 'none'}.`,
-  'Remaining rows stay `draft` until checked. Tick a box here or set `approved=yes` in `data/piopio-review.csv`.',
+  `Remaining rows stay \`draft\` until checked. Tick a box here or set \`approved=yes\` in \`data/${town}-review.csv\`.`,
   '',
-  `Skipped scraped records: ${input.skipped_records.map((item) => `${item.name} (${item.reason})`).join('; ')}`,
+  `Skipped scraped records: ${(input.skipped_records ?? []).map((item) => `${item.name} (${item.reason})`).join('; ') || 'none'}`,
   '',
   '| Approve | Name | Categories (main › sub) | Address | Phone | Website | Missing / notes | Source |',
   '| --- | --- | --- | --- | --- | --- | --- | --- |',
@@ -298,6 +381,6 @@ const md = [
   '3. Change `status` to `published` only for approved slugs.',
   '',
 ].join('\n');
-writeFileSync(new URL('data/piopio-review.md', root), md);
+writeFileSync(new URL(`data/${town}-review.md`, root), md);
 
-console.log(`Wrote ${rows.length} Piopio listings (${approvedRows.length} approved for publish): seeds/piopio-drafts.sql, seeds/piopio-publish.sql, data/piopio-review.md, data/piopio-review.csv`);
+console.log(`Wrote ${rows.length} ${townLabel} listings (${approvedRows.length} approved for publish): seeds/${town}-drafts.sql, seeds/${town}-publish.sql, data/${town}-review.md, data/${town}-review.csv`);

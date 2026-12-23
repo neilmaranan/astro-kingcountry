@@ -10,7 +10,8 @@
     "test": "vitest run",
     "db:migrate:local": "wrangler d1 migrations apply DB --local",
     "db:seed:local": "wrangler d1 execute DB --local --file=seeds/taxonomy.sql",
-    "data:piopio": "node scripts/build-piopio-review.mjs"
+    "data:piopio": "node scripts/build-town-review.mjs piopio",
+    "data:taumarunui": "node scripts/build-town-review.mjs taumarunui"
   },
   "dependencies": {
     "@astrojs/cloudflare": "14.4.11",

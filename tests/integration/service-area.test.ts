@@ -5,6 +5,8 @@ import { getCategoryPath, listCategories } from '../../src/lib/server/repositori
 import { parseListingFilters } from '../../src/lib/validation/filters';
 import piopioSql from '../../seeds/piopio-drafts.sql?raw';
 import piopioPublishSql from '../../seeds/piopio-publish.sql?raw';
+import taumarunuiSql from '../../seeds/taumarunui-drafts.sql?raw';
+import taumarunuiPublishSql from '../../seeds/taumarunui-publish.sql?raw';
 
 const db = env.DB;
 const slugs = (items: { slug: string }[]) => items.map((item) => item.slug);
@@ -335,6 +337,39 @@ describe('service-area coverage', () => {
     await db
       .prepare("UPDATE businesses SET status = 'draft' WHERE id IN (SELECT business_id FROM listing_sources WHERE source = 'google-maps-piopio')")
       .run();
+  });
+
+  it('imports Taumarunui scrape rows as idempotent drafts with no published rows', async () => {
+    const statements = taumarunuiSql
+      .split('\n')
+      .filter((line) => line.trim() && !line.trim().startsWith('--'))
+      .map((line) => line.trim());
+    for (let index = 0; index < statements.length; index += 100) {
+      await db.batch(statements.slice(index, index + 100).map((statement) => db.prepare(statement)));
+    }
+    for (let index = 0; index < statements.length; index += 100) {
+      await db.batch(statements.slice(index, index + 100).map((statement) => db.prepare(statement)));
+    }
+
+    const counts = await db
+      .prepare(
+        `SELECT
+          (SELECT COUNT(*) FROM businesses b JOIN listing_sources s ON s.business_id = b.id WHERE s.source = 'google-maps-taumarunui') AS total,
+          (SELECT COUNT(*) FROM businesses b JOIN listing_sources s ON s.business_id = b.id WHERE s.source = 'google-maps-taumarunui' AND b.status = 'draft') AS drafts,
+          (SELECT COUNT(*) FROM listing_sources WHERE source = 'google-maps-taumarunui') AS sources,
+          (SELECT COUNT(*) FROM business_service_areas sa JOIN businesses b ON b.id = sa.business_id JOIN towns t ON t.id = sa.town_id WHERE t.slug = 'taumarunui' AND b.id IN (SELECT business_id FROM listing_sources WHERE source = 'google-maps-taumarunui')) AS served`,
+      )
+      .first<{ total: number; drafts: number; sources: number; served: number }>();
+    expect(counts).toEqual({ total: 135, drafts: 135, sources: 135, served: 135 });
+
+    const publishStatements = taumarunuiPublishSql
+      .split('\n')
+      .filter((line) => line.trim() && !line.trim().startsWith('--'));
+    expect(publishStatements).toEqual([]);
+
+    const hidden = await listListings(db, { town: 'taumarunui', category: null, q: 'Bartlett', page: 1, invalid: false });
+    expect(hidden.items).toEqual([]);
+    expect(await getListingBySlug(db, 'bartlett-welding-and-fabrication')).toBeNull();
   });
 
   it('stores import provenance and enforces one source record per source id', async () => {
