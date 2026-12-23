@@ -1,0 +1,2274 @@
+{
+  "source": "google-maps",
+  "snapshot_id": "sd_mxzjb7dxprjt0thc4",
+  "fetched_at": "2026-12-23",
+  "town": "otorohanga",
+  "skipped_records": [
+    {
+      "name": "(blank)",
+      "reason": "Blank or incomplete Google Maps record."
+    },
+    {
+      "name": "(blank)",
+      "reason": "Blank or incomplete Google Maps record."
+    },
+    {
+      "name": "The Plumber",
+      "reason": "Blank or incomplete Google Maps record."
+    },
+    {
+      "name": "Money Quirks",
+      "reason": "Blank or incomplete Google Maps record."
+    },
+    {
+      "name": "Coull Builders Limited",
+      "reason": "Blank or incomplete Google Maps record."
+    },
+    {
+      "name": "Harrods Engineering Ltd",
+      "reason": "Address outside Otorohanga: 44 Oliver Street Kihikihi, Te Awamutu 3800, New Zealand"
+    },
+    {
+      "name": "Macfab Engineering",
+      "reason": "Address outside Otorohanga: 74 Lyon Street, Kihikihi, Te Awamutu 3800, New Zealand"
+    },
+    {
+      "name": "Te Kuiti Lawn and Property Maintenance",
+      "reason": "Address outside Otorohanga: 22B Edward Street, Te Kūiti 3910, New Zealand"
+    },
+    {
+      "name": "Carters Welding & Fabrication",
+      "reason": "Address outside Otorohanga: 2803 Kawhia Road, Hauturu 3878, New Zealand"
+    },
+    {
+      "name": "Edmonds Judd",
+      "reason": "Address outside Otorohanga: 486 Alexandra Street, Te Awamutu 3800, New Zealand"
+    },
+    {
+      "name": "Forgeson Law",
+      "reason": "Address outside Otorohanga: 36 Taupiri Street, Te Kūiti 3910, New Zealand"
+    },
+    {
+      "name": "Rosetown Motel",
+      "reason": "Address outside Otorohanga: 844 Kihikihi Road, Te Awamutu 3800, New Zealand"
+    },
+    {
+      "name": "Waitomo Farmstay",
+      "reason": "Address outside Otorohanga: 22 Waitomo Caves Road, Waitomo 3977, New Zealand"
+    },
+    {
+      "name": "Waitomo Homestead Cabins",
+      "reason": "Address outside Otorohanga: 584 State Highway 3, Waitomo 3977, New Zealand"
+    },
+    {
+      "name": "Motel Te Kuiti",
+      "reason": "Address outside Otorohanga: Cnr Carroll & King Streets, State Highway 3, Te Kūiti 3910, New Zealand"
+    },
+    {
+      "name": "Waitomo TOP 10 Holiday Park",
+      "reason": "Address outside Otorohanga: 12 Waitomo Village Road, Waitomo 3977, New Zealand"
+    },
+    {
+      "name": "Woodlyn Park Motel",
+      "reason": "Address outside Otorohanga: 1177 Waitomo Valley Road, Waitomo 3977, New Zealand"
+    },
+    {
+      "name": "Panorama Motor Inn",
+      "reason": "Address outside Otorohanga: 59 Awakino Road, Te Kūiti 3910, New Zealand"
+    },
+    {
+      "name": "Waitomo Orchard B&B",
+      "reason": "Address outside Otorohanga: 38 Whitbourne Road, Waitomo 3977, New Zealand"
+    },
+    {
+      "name": "Caves Motor Inn",
+      "reason": "Address outside Otorohanga: 728 State Highway 3, Waitomo, Te Kūiti 3985, New Zealand"
+    },
+    {
+      "name": "Waitomo Village Chalets",
+      "reason": "Address outside Otorohanga: Hotel, Access Road, Waitomo 3977, New Zealand"
+    },
+    {
+      "name": "Glow Worm Motel",
+      "reason": "Address outside Otorohanga: 1 Waitomo Caves Road, Hangatiki 3977, New Zealand"
+    },
+    {
+      "name": "Waitomo Lodge",
+      "reason": "Address outside Otorohanga: 62 Te Kumi Road, Te Kūiti 3910, New Zealand"
+    },
+    {
+      "name": "Otorohanga Memorial Pool Complex",
+      "reason": "Not a reviewable business (Aquatic center): Kakamutu Road, Ōtorohanga 3900, New Zealand"
+    },
+    {
+      "name": "YHA Waitomo Juno Hall",
+      "reason": "Address outside Otorohanga (Waitomo): 600 Waitomo Caves Road Otorohanga, Waitomo 3985, New Zealand"
+    },
+    {
+      "name": "Jim Barker Memorial Playground",
+      "reason": "Not a reviewable business (Playground): Ōtorohanga 3900, New Zealand"
+    },
+    {
+      "name": "Te Kuiti Tyres T/A Scotty's Tyre Shop",
+      "reason": "Address outside Otorohanga: Otorohanga 3900, Te Kūiti 3910, New Zealand"
+    }
+  ],
+  "records": [
+    {
+      "place_id": "ChIJtagtENHAbG0RmcfJ36gwCpI",
+      "name": "Tidy Gardens Limited",
+      "category": "Landscape designer",
+      "address": "73 Old Golf Road, Ōtorohanga 3977, New Zealand",
+      "phone": "+64 21 153 0774",
+      "website": "https://www.tidygardens.co.nz/",
+      "lat": -38.1838082,
+      "lon": 175.1958742,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "7:30 AM–5:30 PM",
+        "Thursday": "7:30 AM–5:30 PM",
+        "Wednesday": "7:30 AM–5:30 PM",
+        "Tuesday": "7:30 AM–5:30 PM",
+        "Monday": "7:30 AM–5:30 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ-9pPE-TAbG0RKFWglAGfkz4",
+      "name": "Gray Construction Structural And Mechanical Engineers",
+      "category": "Mechanical engineer",
+      "address": "3 Main North Road, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 8788",
+      "website": "",
+      "lat": -38.183532,
+      "lon": 175.21655,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "7:30 AM–12 PM",
+        "Friday": "7:30 AM–5 PM",
+        "Thursday": "7:30 AM–5 PM",
+        "Wednesday": "7:30 AM–5 PM",
+        "Tuesday": "7:30 AM–5 PM",
+        "Monday": "7:30 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJJWG-EQHBbG0RGgMYTYdaag8",
+      "name": "Manga Roach Contracting",
+      "category": "Excavating contractor",
+      "address": "38 McCready Road, Ōtorohanga 3973, New Zealand",
+      "phone": "+64 274 319 959",
+      "website": "http://www.mangaroachcontracting.com/",
+      "lat": -38.1911275,
+      "lon": 175.2029848,
+      "hours": {
+        "Sunday": "8 AM–5 PM",
+        "Saturday": "8 AM–5 PM",
+        "Friday": "8 AM–5 PM",
+        "Thursday": "8 AM–5 PM",
+        "Wednesday": "8 AM–5 PM",
+        "Tuesday": "8 AM–5 PM",
+        "Monday": "8 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ19FAo-fAbG0R-0RqEaijVDE",
+      "name": "Mitre 10 Ōtorohanga",
+      "category": "Home improvement store",
+      "address": "Ballance Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 7465",
+      "website": "https://www.mitre10.co.nz/store-locator?storeCode=18&storeName=Mitre-10-Otorohanga&utm_source=google&utm_medium=organic&utm_campaign=gbp-Mitre-10-Otorohanga&utm_content=listing-18",
+      "lat": -38.1856726,
+      "lon": 175.2115528,
+      "hours": {
+        "Sunday": "9 AM–2 PM",
+        "Saturday": "9 AM–2 PM",
+        "Friday": "Closed",
+        "Thursday": "7:30 AM–5 PM",
+        "Wednesday": "7:30 AM–5 PM",
+        "Tuesday": "7:30 AM–5 PM",
+        "Monday": "9 AM–2 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJey6tuQS_bG0RW15pO6DOGZ0",
+      "name": "CFC Engineering",
+      "category": "Engineer",
+      "address": "222 puketawai road, 6 Whawharua Road, RD, Ōtorohanga 3976, New Zealand",
+      "phone": "+64 7 873 6685",
+      "website": "https://www.cfcengineering.co.nz/",
+      "lat": -38.2560817,
+      "lon": 175.2210165,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJm1_4d-XAbG0RquK3ip2IhWE",
+      "name": "Lupton Engineering",
+      "category": "Mechanical engineer",
+      "address": "26 Progress Drive, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 8733",
+      "website": "https://yellow.co.nz/y/lupton-engineering-otorohanga-2",
+      "lat": -38.1871696,
+      "lon": 175.2178691,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "8–10 AM",
+        "Friday": "7 AM–5 PM",
+        "Thursday": "7 AM–5 PM",
+        "Wednesday": "7 AM–5 PM",
+        "Tuesday": "7 AM–5 PM",
+        "Monday": "7 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJOZ6nOd3AbG0RXV45Oevgw1c",
+      "name": "Grant Staples Spray Painters",
+      "category": "Painter",
+      "address": "42 Turongo Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 7030",
+      "website": "",
+      "lat": -38.186591,
+      "lon": 175.2086379,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJnTRU-uXAbG0R9iE1OjLlpmA",
+      "name": "CT Engineering",
+      "category": "Civil engineer",
+      "address": "13 Progress Drive, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 7760",
+      "website": "",
+      "lat": -38.1872282,
+      "lon": 175.2157789,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJjxmdfRjBbG0Rvs4-55egfB8",
+      "name": "Bosco Painting & Decorating",
+      "category": "Painter",
+      "address": "57 Turongo Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 27 532 8319",
+      "website": "",
+      "lat": -38.1879093,
+      "lon": 175.2088875,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "8 AM–5 PM",
+        "Thursday": "8 AM–5 PM",
+        "Wednesday": "8 AM–5 PM",
+        "Tuesday": "8 AM–5 PM",
+        "Monday": "8 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJx37wsSnBbG0RGk0xoFxNk_Y",
+      "name": "On Point Hair Studio",
+      "category": "Hairdresser",
+      "address": "10 Te Kawa Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 27 355 3948",
+      "website": "http://instagram.com/sarah.onpointhairstudio/",
+      "lat": -38.1828131,
+      "lon": 175.2086873,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "9 AM–3 PM",
+        "Thursday": "9 AM–3 PM",
+        "Wednesday": "9 AM–8 PM",
+        "Tuesday": "9 AM–3 PM",
+        "Monday": "9 AM–3 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJm12WWd3AbG0R1M115d-GV00",
+      "name": "Farm Source Otorohanga",
+      "category": "Dairy farm equipment supplier",
+      "address": "29 Progress Drive, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 8039",
+      "website": "https://store.nzfarmsource.co.nz/branch/otorohanga",
+      "lat": -38.1866146,
+      "lon": 175.2189793,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "9 AM–12 PM",
+        "Friday": "8 AM–5 PM",
+        "Thursday": "8 AM–5 PM",
+        "Wednesday": "8 AM–5 PM",
+        "Tuesday": "8 AM–5 PM",
+        "Monday": "8 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJhcUUH-bAbG0RQsf4yW2ispI",
+      "name": "PGG Wrightson Otorohanga",
+      "category": "Agricultural service",
+      "address": "17 Huiputea Drive, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 8179",
+      "website": "https://store.pggwrightson.co.nz/",
+      "lat": -38.186035,
+      "lon": 175.2150015,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "Closed",
+        "Thursday": "8 AM–5 PM",
+        "Wednesday": "8 AM–5 PM",
+        "Tuesday": "8 AM–5 PM",
+        "Monday": "Closed"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJr8LaG6PBbG0R_qyNHs-EAuY",
+      "name": "My Fitness Bank",
+      "category": "Gym",
+      "address": "28 Maniapoto Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 27 873 2265",
+      "website": "http://www.myfitnessbank.kiwi/",
+      "lat": -38.1858019,
+      "lon": 175.2114798,
+      "hours": {
+        "Sunday": "Open 24 hours",
+        "Saturday": "Open 24 hours",
+        "Friday": "Open 24 hours",
+        "Thursday": "Open 24 hours",
+        "Wednesday": "Open 24 hours",
+        "Tuesday": "Open 24 hours",
+        "Monday": "Open 24 hours"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJg-VBWN3AbG0RMaF1YjwD39A",
+      "name": "Osborne's Chartered Accountants",
+      "category": "Certified public accountant",
+      "address": "11 Tuhoro Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 8189",
+      "website": "https://www.osbornesca.co.nz/",
+      "lat": -38.1867177,
+      "lon": 175.2100043,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "8:30 AM–5 PM",
+        "Thursday": "8:30 AM–5 PM",
+        "Wednesday": "8:30 AM–5 PM",
+        "Tuesday": "8:30 AM–5 PM",
+        "Monday": "8:30 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJxc0NfufAbG0R9Zffh7gHUoU",
+      "name": "Elite Lash And Brow NZ",
+      "category": "Eyelash salon",
+      "address": "24 Turongo Street, Otorohanga Town District, 3900, New Zealand",
+      "phone": "",
+      "website": "",
+      "lat": -38.184574,
+      "lon": 175.2101905,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJVZf3nivBbG0RbsGM0bqKOaE",
+      "name": "The blush boutique",
+      "category": "Hairdresser",
+      "address": "26 Rangitahi Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 20 4176 7678",
+      "website": "",
+      "lat": -38.1863585,
+      "lon": 175.2067883,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJUwjsA2HBbG0ROIoTViJsL9E",
+      "name": "The Cutting Floor",
+      "category": "Barber shop",
+      "address": "72 Maniapoto Street, Ōtorohanga 3900, New Zealand",
+      "phone": "",
+      "website": "",
+      "lat": -38.1872182,
+      "lon": 175.2106849,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "9 AM–12 PM",
+        "Friday": "9 AM–5 PM",
+        "Thursday": "9 AM–5 PM",
+        "Wednesday": "9 AM–5 PM",
+        "Tuesday": "9 AM–5 PM",
+        "Monday": "Closed"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJjVPpu-fAbG0RWErZvWBkOEM",
+      "name": "Little Scissors Hair Design",
+      "category": "Hairdresser",
+      "address": "50 Maniapoto Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 8160",
+      "website": "https://instagram.com/littlescissorshairdesign?igshid=MjEwN2IyYWYwYw==",
+      "lat": -38.1863462,
+      "lon": 175.211147,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "Closed",
+        "Thursday": "Closed",
+        "Wednesday": "9 AM–5 PM",
+        "Tuesday": "9 AM–3 PM",
+        "Monday": "Closed"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJec6-VN3AbG0RvYmUcj2Viy4",
+      "name": "Dix Koretz & Millar",
+      "category": "Attorney",
+      "address": "17 Lawrence Street, Ōtorohanga 3940, New Zealand",
+      "phone": "+64 7 873 7179",
+      "website": "",
+      "lat": -38.1874916,
+      "lon": 175.2099291,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJywUikuXAbG0R1k92oK2EgkU",
+      "name": "Auto Electricks and Air Conditioning ltd",
+      "category": "Auto electrical service",
+      "address": "25b Progress Drive, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 7373",
+      "website": "",
+      "lat": -38.1859496,
+      "lon": 175.2180805,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "8 AM–5 PM",
+        "Thursday": "8 AM–5 PM",
+        "Wednesday": "8 AM–5 PM",
+        "Tuesday": "8 AM–5 PM",
+        "Monday": "8 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJM0c9Ad3AbG0RnNVp9uvz0nA",
+      "name": "Otorohanga Dental Surgery",
+      "category": "Dental clinic",
+      "address": "25 Haerehuka Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 8824",
+      "website": "http://www.ruraldental.co.nz/",
+      "lat": -38.1850204,
+      "lon": 175.2077135,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "8:30 AM–5 PM",
+        "Thursday": "8:30 AM–5 PM",
+        "Wednesday": "8:30 AM–5 PM",
+        "Tuesday": "8:30 AM–5 PM",
+        "Monday": "8:30 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ9zUhCOjAbG0RiUvKSej1uPM",
+      "name": "Anne Laws & Associates",
+      "category": "Financial advisor",
+      "address": "77 Maniapoto Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 7508",
+      "website": "",
+      "lat": -38.1875232,
+      "lon": 175.2108834,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJC2NgZOzAbG0R3GWecoElOwo",
+      "name": "Otorohanga Transport",
+      "category": "Trucking company",
+      "address": "76 Otewa Road, Ōtorohanga 3975, New Zealand",
+      "phone": "+64 7 873 7937",
+      "website": "",
+      "lat": -38.195181,
+      "lon": 175.2158072,
+      "hours": {
+        "Sunday": "Open 24 hours",
+        "Saturday": "Open 24 hours",
+        "Friday": "Open 24 hours",
+        "Thursday": "Open 24 hours",
+        "Wednesday": "Open 24 hours",
+        "Tuesday": "Open 24 hours",
+        "Monday": "Open 24 hours"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJmfLfocLAbG0RHvmQdqOwJ8w",
+      "name": "Oliver's Transport",
+      "category": "Transportation service",
+      "address": "240 Maniapoto Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 7772",
+      "website": "",
+      "lat": -38.1938777,
+      "lon": 175.2074199,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJUa7rAujAbG0R2HFFZEKwVbc",
+      "name": "Kiwitown Electrical Ltd",
+      "category": "Electrician",
+      "address": "42 Turongo Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 7895",
+      "website": "http://www.kiwitownelectrical.co.nz/",
+      "lat": -38.186644,
+      "lon": 175.20877,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "8 AM–4:30 PM",
+        "Thursday": "8 AM–4:30 PM",
+        "Wednesday": "8 AM–4:30 PM",
+        "Tuesday": "8 AM–4:30 PM",
+        "Monday": "8 AM–4:30 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJzYOvo-fAbG0R5f2oiZzCxyA",
+      "name": "Otl Group Limited",
+      "category": "Transportation service",
+      "address": "18 Maniapoto Street, Ōtorohanga 3900, New Zealand",
+      "phone": "",
+      "website": "",
+      "lat": -38.185392,
+      "lon": 175.2116226,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJXyyJxpjBbG0RC290QwuUhr8",
+      "name": "Soul Hair Salon",
+      "category": "Hairdresser",
+      "address": "23 Maniapoto street Otorohanga Town District, 3900, New Zealand",
+      "phone": "+64 7 873 8387",
+      "website": "",
+      "lat": -38.1858645,
+      "lon": 175.2118071,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "9 AM–3 PM",
+        "Thursday": "9 AM–8 PM",
+        "Wednesday": "9 AM–8 PM",
+        "Tuesday": "9 AM–8 PM",
+        "Monday": "9 AM–4 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJC2NgZOzAbG0RxYBlXQzK_A8",
+      "name": "Otl Group Ltd",
+      "category": "Transportation service",
+      "address": "76 Otewa Road, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 800 873 7937",
+      "website": "",
+      "lat": -38.195181,
+      "lon": 175.2158072,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJw3WQF-bAbG0R1CXCRczqoMM",
+      "name": "Otorohanga Fitness Centre",
+      "category": "Gym",
+      "address": "12 Huiputea Drive, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 7253",
+      "website": "",
+      "lat": -38.1869599,
+      "lon": 175.2141325,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJjVuAo-fAbG0R01yn-TQDKdU",
+      "name": "Bailey Ingham",
+      "category": "Chartered accountant",
+      "address": "18 Maniapoto Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 7325",
+      "website": "http://www.baileyingham.co.nz/",
+      "lat": -38.1853294,
+      "lon": 175.2115173,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "8 AM–5 PM",
+        "Thursday": "8 AM–5 PM",
+        "Wednesday": "8 AM–5 PM",
+        "Tuesday": "8 AM–5 PM",
+        "Monday": "8 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJY2yc2bHrbG0ROsMpnSpGq5c",
+      "name": "Daisy Lane Beauty Boutique",
+      "category": "Beauty salon",
+      "address": "631 Mangaorongo Road, Ōtorohanga 3972, New Zealand",
+      "phone": "+64 20 4143 7513",
+      "website": "https://www.daisylanebeautyboutique.co.nz/",
+      "lat": -38.1981881,
+      "lon": 175.3085978,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ68WI3ufAbG0RLYlSrUn-zi4",
+      "name": "Farmfirst and Petfirst Veterinary Otorohanga",
+      "category": "Veterinarian",
+      "address": "18 Tuhoro Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 8275",
+      "website": "https://www.mypetfirst.co.nz/pages/clinic-otorohanga",
+      "lat": -38.1863546,
+      "lon": 175.2097936,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "Closed",
+        "Thursday": "8 AM–5 PM",
+        "Wednesday": "8 AM–5 PM",
+        "Tuesday": "8 AM–5 PM",
+        "Monday": "Closed"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ4Qs0IubAbG0RJeqbuGfqp0E",
+      "name": "Otorohanga Health & Fitness",
+      "category": "Gym",
+      "address": "40 Te Kanawa Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 21 154 1728",
+      "website": "http://www.otofitness.co.nz/",
+      "lat": -38.1873467,
+      "lon": 175.2056733,
+      "hours": {
+        "Sunday": "Open 24 hours",
+        "Saturday": "Open 24 hours",
+        "Friday": "Open 24 hours",
+        "Thursday": "Open 24 hours",
+        "Wednesday": "Open 24 hours",
+        "Tuesday": "Open 24 hours",
+        "Monday": "Open 24 hours"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJiYuMTizBbG0RrkyPBbC9K0k",
+      "name": "KD Electrical Services Ltd",
+      "category": "Electrician",
+      "address": "7 Lawrence Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 274 436 878",
+      "website": "",
+      "lat": -38.1871265,
+      "lon": 175.2100843,
+      "hours": {
+        "Sunday": "Open 24 hours",
+        "Saturday": "Open 24 hours",
+        "Friday": "Open 24 hours",
+        "Thursday": "Open 24 hours",
+        "Wednesday": "Open 24 hours",
+        "Tuesday": "Open 24 hours",
+        "Monday": "Open 24 hours"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJX8wj--fAbG0RbN3QO3RECKs",
+      "name": "Hello Rosie Nails & Beauty",
+      "category": "Beauty salon",
+      "address": "60 Maniapoto Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 9061",
+      "website": "http://www.hellorosie.co.nz/",
+      "lat": -38.1866624,
+      "lon": 175.2110603,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "9 AM–1 PM",
+        "Friday": "9 AM–5 PM",
+        "Thursday": "9 AM–7 PM",
+        "Wednesday": "9 AM–7 PM",
+        "Tuesday": "9 AM–4 PM",
+        "Monday": "Closed"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJT9FuAujAbG0ROwwltdJZo8g",
+      "name": "Otorohanga Agri Machinery",
+      "category": "Store",
+      "address": "138 Maniapoto Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 7457",
+      "website": "http://www.otoagri.net/",
+      "lat": -38.1879332,
+      "lon": 175.2103158,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "9 AM–12 PM",
+        "Friday": "8 AM–5 PM",
+        "Thursday": "8 AM–5 PM",
+        "Wednesday": "8 AM–5 PM",
+        "Tuesday": "8 AM–5 PM",
+        "Monday": "8 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJs0-I_eXAbG0R-96xfKS48yA",
+      "name": "Otorohanga Plumbing & Gas",
+      "category": "Plumber",
+      "address": "9 Progress Drive, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 7997",
+      "website": "https://yellow.co.nz/y/otorohanga-plumbing-gas-progress",
+      "lat": -38.1872298,
+      "lon": 175.2152883,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ7zKh_OfAbG0RxAZb2sVt3Uw",
+      "name": "Otorohanga Computer & Cycles Ltd",
+      "category": "Electronics store",
+      "address": "2 Tuhoro Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 210 228 4844",
+      "website": "http://www.otorohangacomputers.co.nz/",
+      "lat": -38.1866652,
+      "lon": 175.2108434,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "8 AM–5:30 PM",
+        "Thursday": "8 AM–5:30 PM",
+        "Wednesday": "8 AM–5:30 PM",
+        "Tuesday": "8 AM–5:30 PM",
+        "Monday": "8 AM–5:30 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ9XNLVeTAbG0REDSQ-w7I20Q",
+      "name": "Pratts Otorohanga",
+      "category": "Plumber",
+      "address": "6 Main North Road, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 6642",
+      "website": "https://www.pratts.co.nz/contact/?utm_source=google&utm_medium=organic&utm_campaign=gbp-otorohanga",
+      "lat": -38.1833633,
+      "lon": 175.2187055,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "Closed",
+        "Thursday": "7:30 AM–12 PM",
+        "Wednesday": "7:30 AM–5 PM",
+        "Tuesday": "7:30 AM–5 PM",
+        "Monday": "Closed"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJD8fR5OfAbG0RFGqtrUlUCfc",
+      "name": "Barcelona Beauty",
+      "category": "Tattoo shop",
+      "address": "68 Maniapoto Street, Ōtorohanga 3900, New Zealand",
+      "phone": "",
+      "website": "",
+      "lat": -38.1870728,
+      "lon": 175.2108014,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "7 AM–5 PM",
+        "Thursday": "7 AM–5 PM",
+        "Wednesday": "7 AM–5 PM",
+        "Tuesday": "7 AM–5 PM",
+        "Monday": "7 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJsSfY7f7rbG0RbcpdI-6jqM4",
+      "name": "Small Farm Solutions Otorohanga Limited",
+      "category": "Farm",
+      "address": "748 Mangaorongo Road, RD2, Ōtorohanga 3940, New Zealand",
+      "phone": "+64 27 294 6683",
+      "website": "https://www.facebook.com/Ngahape/",
+      "lat": -38.1986909,
+      "lon": 175.3191694,
+      "hours": {
+        "Sunday": "6 AM–9 PM",
+        "Saturday": "6 AM–9 PM",
+        "Friday": "6 AM–9 PM",
+        "Thursday": "6 AM–9 PM",
+        "Wednesday": "6 AM–9 PM",
+        "Tuesday": "6 AM–9 PM",
+        "Monday": "6 AM–9 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJLbjSVN3AbG0RHf_B04EbhR4",
+      "name": "Edmonds Judd",
+      "category": "Law firm",
+      "address": "142 Maniapoto Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 872 0236",
+      "website": "http://www.edmondsjudd.co.nz/",
+      "lat": -38.1880847,
+      "lon": 175.2101434,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "8:30 AM–5 PM",
+        "Thursday": "8:30 AM–5 PM",
+        "Wednesday": "8:30 AM–5 PM",
+        "Tuesday": "8:30 AM–5 PM",
+        "Monday": "8:30 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJwdNe4ufAbG0RbxoTWKnshVY",
+      "name": "Otorohanga Country Fresh Fruit & Vege Market",
+      "category": "Fruit and vegetable store",
+      "address": "73 Maniapoto Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 8961",
+      "website": "",
+      "lat": -38.1873919,
+      "lon": 175.2108961,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJIyE1Xt3AbG0Rwo5hnNLaS1I",
+      "name": "OTC Timber",
+      "category": "Manufacturer",
+      "address": "2 Ranfurly Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 8079",
+      "website": "https://www.otctimber.co.nz/",
+      "lat": -38.1847102,
+      "lon": 175.2132579,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "8 AM–5 PM",
+        "Thursday": "8 AM–5 PM",
+        "Wednesday": "8 AM–5 PM",
+        "Tuesday": "8 AM–5 PM",
+        "Monday": "8 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJqXy3PnfBbG0RDTfup8RpYgM",
+      "name": "Beau Skin Clinic",
+      "category": "Skin care clinic",
+      "address": "12 Hinewai Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 210 784 121",
+      "website": "https://www.fresha.com/book-now/beau-skin-clinic-ajo3rtbo/all-offer?share=true&pId=2770984",
+      "lat": -38.1839929,
+      "lon": 175.2098436,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "Closed",
+        "Thursday": "10 AM–7 PM",
+        "Wednesday": "10 AM–7 PM",
+        "Tuesday": "10 AM–4 PM",
+        "Monday": "Closed"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ4XnQvufAbG0RQArPxNdrleo",
+      "name": "Gallie Miles",
+      "category": "General practice attorney",
+      "address": "7 Tuhoro Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 800 872 0560",
+      "website": "https://galliemiles.co.nz/",
+      "lat": -38.1868646,
+      "lon": 175.2102343,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "8:30 AM–4:30 PM",
+        "Thursday": "8:30 AM–4:30 PM",
+        "Wednesday": "8:30 AM–4:30 PM",
+        "Tuesday": "8:30 AM–4:30 PM",
+        "Monday": "8:30 AM–4:30 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJUQ354-fAbG0RQ5rBfPpwlPM",
+      "name": "Lewis & Williams",
+      "category": "Home goods store",
+      "address": "63 Maniapoto Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 8640",
+      "website": "http://lewisandwilliams.co.nz/",
+      "lat": -38.18716,
+      "lon": 175.2110658,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "9 AM–1 PM",
+        "Friday": "9:30 AM–4:30 PM",
+        "Thursday": "9:30 AM–4:30 PM",
+        "Wednesday": "9:30 AM–4:30 PM",
+        "Tuesday": "9:30 AM–4:30 PM",
+        "Monday": "9:30 AM–4:30 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJgSWupefAbG0Rw8wgVHM_KeU",
+      "name": "Otorohanga Butchery & Home Kill Service",
+      "category": "Butcher shop",
+      "address": "15 Maniapoto Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 7296",
+      "website": "",
+      "lat": -38.1852916,
+      "lon": 175.2120582,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "8:30 AM–4 PM",
+        "Thursday": "8:30 AM–4 PM",
+        "Wednesday": "8:30 AM–4 PM",
+        "Tuesday": "8:30 AM–4 PM",
+        "Monday": "8:30 AM–4 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJSWbxDyXBbG0RJlz9RZIdyJg",
+      "name": "Otorohanga MiniMart",
+      "category": "General store",
+      "address": "24 Turongo Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 9137",
+      "website": "",
+      "lat": -38.184574,
+      "lon": 175.2101905,
+      "hours": {
+        "Sunday": "7 AM–9 PM",
+        "Saturday": "7 AM–9 PM",
+        "Friday": "7 AM–9 PM",
+        "Thursday": "7 AM–9 PM",
+        "Wednesday": "7 AM–9 PM",
+        "Tuesday": "7 AM–9 PM",
+        "Monday": "7 AM–9 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJr94gj-bAbG0RdaJvl5o_5q0",
+      "name": "Otorohanga ITM",
+      "category": "Building materials store",
+      "address": "2 Limestone Drive, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 4841",
+      "website": "https://www.itm.co.nz/stores/otorohanga-itm",
+      "lat": -38.1858639,
+      "lon": 175.2145023,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "7:30–11 AM",
+        "Friday": "7 AM–5 PM",
+        "Thursday": "7 AM–5 PM",
+        "Wednesday": "7 AM–5 PM",
+        "Tuesday": "7 AM–5 PM",
+        "Monday": "7 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJpbdWgcLAbG0RmauMPM17cKo",
+      "name": "Woolworths Otorohanga",
+      "category": "Grocery store",
+      "address": "123/119 Maniapoto Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 4007",
+      "website": "https://www.woolworths.co.nz/store-finder/9430/ototohanga/otorohanga-woolworths?utm_source=google&utm_medium=organic&utm_campaign=gmb&utm_term=woolworths-otorohanga",
+      "lat": -38.1895074,
+      "lon": 175.2100194,
+      "hours": {
+        "Sunday": "8 AM–9 PM",
+        "Saturday": "8 AM–8 PM",
+        "Friday": "Closed",
+        "Thursday": "8 AM–9 PM",
+        "Wednesday": "8 AM–9 PM",
+        "Tuesday": "8 AM–9 PM",
+        "Monday": "8 AM–9 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJZ2VEwOfAbG0RJ_vt39YrkDk",
+      "name": "Paper Plus Otorohanga",
+      "category": "Book store",
+      "address": "39 Maniapoto Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 8816",
+      "website": "https://www.paperplus.co.nz/stores",
+      "lat": -38.1863487,
+      "lon": 175.2115306,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "9 AM–5:30 PM",
+        "Friday": "8:30 AM–5 PM",
+        "Thursday": "8:30 AM–5 PM",
+        "Wednesday": "8:30 AM–6 PM",
+        "Tuesday": "8:30 AM–5 PM",
+        "Monday": "8:30 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJu9X2L-TAbG0RhBSj0T3Nyp4",
+      "name": "Goldpine",
+      "category": "Lumber store",
+      "address": "1 Phillips Avenue, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 8183",
+      "website": "http://www.goldpine.co.nz/",
+      "lat": -38.1845224,
+      "lon": 175.216002,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "8 AM–12:30 PM",
+        "Friday": "7:30 AM–5:30 PM",
+        "Thursday": "7:30 AM–5:30 PM",
+        "Wednesday": "7:30 AM–5:30 PM",
+        "Tuesday": "7:30 AM–5:30 PM",
+        "Monday": "7:30 AM–5:30 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJB2I75efAbG0RwHZUaZ_qwco",
+      "name": "Applianceplus - Otorohanga",
+      "category": "Appliance store",
+      "address": "66 Maniapoto Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 8871",
+      "website": "http://www.applianceplus.co.nz/",
+      "lat": -38.1870059,
+      "lon": 175.2108258,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "9 AM–12 PM",
+        "Friday": "8:30 AM–5 PM",
+        "Thursday": "8:30 AM–5 PM",
+        "Wednesday": "8:30 AM–5 PM",
+        "Tuesday": "8:30 AM–5 PM",
+        "Monday": "8:30 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJIf5xvufAbG0RIHlDnduWtN8",
+      "name": "Village Green Bakery & Cafe",
+      "category": "Bakery",
+      "address": "44 Maniapoto Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 8760",
+      "website": "",
+      "lat": -38.1859376,
+      "lon": 175.2114487,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "8 AM–4:30 PM",
+        "Friday": "6:30 AM–5 PM",
+        "Thursday": "6:30 AM–5 PM",
+        "Wednesday": "6:30 AM–5 PM",
+        "Tuesday": "6:30 AM–5 PM",
+        "Monday": "6:30 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJIX7S5efAbG0R7dkTfK5gPtg",
+      "name": "The Thirsty Weta Bar & Eatery",
+      "category": "Restaurant",
+      "address": "57 Maniapoto Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 6699",
+      "website": "https://www.thethirstyweta.co.nz/",
+      "lat": -38.1870918,
+      "lon": 175.2111359,
+      "hours": {
+        "Sunday": "10 AM–9 PM",
+        "Saturday": "10 AM–9 PM",
+        "Friday": "10 AM–9 PM",
+        "Thursday": "10 AM–9 PM",
+        "Wednesday": "10 AM–9 PM",
+        "Tuesday": "10 AM–9 PM",
+        "Monday": "10 AM–9 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ7QPo7ufAbG0RuHqm7rp-lUs",
+      "name": "Dew Drop Inn Burger Bar",
+      "category": "Restaurant",
+      "address": "62 Maniapoto Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 8132",
+      "website": "",
+      "lat": -38.186641,
+      "lon": 175.211027,
+      "hours": {
+        "Sunday": "5–8 PM",
+        "Saturday": "Open 24 hours",
+        "Friday": "Open 24 hours",
+        "Thursday": "Open 24 hours",
+        "Wednesday": "Open 24 hours",
+        "Tuesday": "Open 24 hours",
+        "Monday": "Open 24 hours"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJy1bl_OfAbG0RUTOPlqgSV5A",
+      "name": "Oto foodie KEBAB & TAKEAWAYS",
+      "category": "Restaurant",
+      "address": "76 Maniapoto Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 8284",
+      "website": "https://otofoodiekebabandtakeaways.ordermeal.nz/",
+      "lat": -38.1872919,
+      "lon": 175.2106644,
+      "hours": {
+        "Sunday": "11 AM–9 PM",
+        "Saturday": "11 AM–9:30 PM",
+        "Friday": "11 AM–9:30 PM",
+        "Thursday": "11 AM–9:30 PM",
+        "Wednesday": "11 AM–9:30 PM",
+        "Tuesday": "11 AM–9:30 PM",
+        "Monday": "3–9 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJPxV-aubAbG0RqTOB6B3O4dM",
+      "name": "Otorohanga Kiwi Holiday Park",
+      "category": "RV park",
+      "address": "20 Huiputea Drive, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 21 873 981",
+      "website": "https://www.kiwiholidaypark.co.nz/",
+      "lat": -38.186181,
+      "lon": 175.2145025,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ26JqyefAbG0RJBaKGJTPMuE",
+      "name": "Origin Coffee Company Ltd",
+      "category": "Espresso bar",
+      "address": "7 Wahanui Crescent, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 8550",
+      "website": "https://www.origincoffee.co.nz/",
+      "lat": -38.1866331,
+      "lon": 175.2122516,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "9 AM–1 PM",
+        "Friday": "8 AM–4 PM",
+        "Thursday": "8 AM–4 PM",
+        "Wednesday": "8 AM–4 PM",
+        "Tuesday": "8 AM–4 PM",
+        "Monday": "8 AM–4 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJKcXy6ufAbG0RJJ-JcKkVeQ0",
+      "name": "Ronnie's Cafe & Bakery",
+      "category": "Cafe",
+      "address": "Level 1/48 Maniapoto Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 7370",
+      "website": "",
+      "lat": -38.1862308,
+      "lon": 175.2112308,
+      "hours": {
+        "Sunday": "8 AM–4 PM",
+        "Saturday": "8 AM–4 PM",
+        "Friday": "7 AM–4 PM",
+        "Thursday": "7 AM–4 PM",
+        "Wednesday": "7 AM–4 PM",
+        "Tuesday": "7 AM–4 PM",
+        "Monday": "7 AM–4 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJeyw5Sh1QDW0R0aizlYa8KRE",
+      "name": "Otorohanga and Waitomo Motels",
+      "category": "Hotel",
+      "address": "59 Main North Road, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 8289",
+      "website": "https://www.waitomomotels.co.nz/",
+      "lat": -38.181891,
+      "lon": 175.2254606,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJT6j_HejAbG0RhxhyL6egPXg",
+      "name": "Otorohanga Club (Inc)",
+      "category": "Club",
+      "address": "107 Maniapoto Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 8021",
+      "website": "https://otorohanga.clubsnz.org.nz/",
+      "lat": -38.1884117,
+      "lon": 175.2105102,
+      "hours": {
+        "Sunday": "11 AM–9 PM",
+        "Saturday": "11 AM–1 AM",
+        "Friday": "Closed",
+        "Thursday": "12–11 PM",
+        "Wednesday": "12–11 PM",
+        "Tuesday": "12–10 PM",
+        "Monday": "2–7 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJaVSDo8LAbG0RUBP4Aum0KYU",
+      "name": "Stihl Shop Otorohanga",
+      "category": "Lawn mower store",
+      "address": "6 Te Kanawa Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 4016",
+      "website": "http://www.stihlshop.co.nz/Otorohanga_341.aspx",
+      "lat": -38.1883506,
+      "lon": 175.2095336,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "8 AM–5 PM",
+        "Thursday": "8 AM–5 PM",
+        "Wednesday": "8 AM–5 PM",
+        "Tuesday": "8 AM–5 PM",
+        "Monday": "8 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ7ZdWiRjBbG0RjK9xmp0hDeg",
+      "name": "The End Lounge B&B",
+      "category": "Bed & breakfast",
+      "address": "120 Ouruwhero Road, Ōtorohanga 3974, New Zealand",
+      "phone": "+64 27 532 8319",
+      "website": "https://theendlounge.traveleto.com/",
+      "lat": -38.1693659,
+      "lon": 175.2111234,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJx5pkvufAbG0RB6QUuhOoqjE",
+      "name": "Pizza Zone",
+      "category": "Pizza Takeout",
+      "address": "13 Maniapoto Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 7925",
+      "website": "http://www.pizzazone.co.nz/",
+      "lat": -38.185302,
+      "lon": 175.212182,
+      "hours": {
+        "Sunday": "11:30 AM–9 PM",
+        "Saturday": "11:30 AM–10 PM",
+        "Friday": "11:30 AM–10 PM",
+        "Thursday": "11:30 AM–10 PM",
+        "Wednesday": "11:30 AM–10 PM",
+        "Tuesday": "11:30 AM–10 PM",
+        "Monday": "2–10 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJi1c8wo7BbG0Ri4i0tv-gZX0",
+      "name": "OT Pizza (The Orchard Thieves Otorohanga)",
+      "category": "Pizza Takeout",
+      "address": "89 Maniapoto Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 223 4040",
+      "website": "http://theorchardthieves.co.nz/",
+      "lat": -38.1877365,
+      "lon": 175.2107595,
+      "hours": {
+        "Sunday": "10 AM–10 PM",
+        "Saturday": "10 AM–10 PM",
+        "Friday": "10 AM–10 PM",
+        "Thursday": "10 AM–10 PM",
+        "Wednesday": "10 AM–10 PM",
+        "Tuesday": "10 AM–10 PM",
+        "Monday": "10 AM–10 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJgw4v5e_BbG0RL9RNMT2LB6Y",
+      "name": "Turko Kebab",
+      "category": "Turkish restaurant",
+      "address": "56 Maniapoto Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 280 9160",
+      "website": "https://turkokebab.ordermeal.nz/",
+      "lat": -38.1865451,
+      "lon": 175.2110923,
+      "hours": {
+        "Sunday": "11 AM–9 PM",
+        "Saturday": "10 AM–9 PM",
+        "Friday": "10 AM–9 PM",
+        "Thursday": "10 AM–9 PM",
+        "Wednesday": "10 AM–9 PM",
+        "Tuesday": "10 AM–9 PM",
+        "Monday": "10 AM–9 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ-Tya_efAbG0Ryc1-xwrctF8",
+      "name": "Bakehouse Cafe Otorohanga LTD",
+      "category": "Cafe",
+      "address": "82 Maniapoto Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 6570",
+      "website": "",
+      "lat": -38.1874626,
+      "lon": 175.2105778,
+      "hours": {
+        "Sunday": "6 AM–4:30 PM",
+        "Saturday": "6 AM–4:30 PM",
+        "Friday": "6 AM–4:30 PM",
+        "Thursday": "6 AM–4:30 PM",
+        "Wednesday": "6 AM–4:30 PM",
+        "Tuesday": "6 AM–4:30 PM",
+        "Monday": "6 AM–4:30 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJn7hAzqLBbG0RxQCcv_scrEU",
+      "name": "Stand easy",
+      "category": "Coffee shop",
+      "address": "1 Fare Vue Lane, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 22 681 7674",
+      "website": "",
+      "lat": -38.1940545,
+      "lon": 175.2085799,
+      "hours": {
+        "Sunday": "5:30 AM–1 AM",
+        "Saturday": "5:30 AM–1 AM",
+        "Friday": "5:30 AM–1 PM",
+        "Thursday": "5:30 AM–1 PM",
+        "Wednesday": "5:30 AM–1 PM",
+        "Tuesday": "5:30 AM–1 PM",
+        "Monday": "5:30 AM–1 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJiap96LO4bG0RyK7CDBEyw0o",
+      "name": "Waitomo Golfstays B&B",
+      "category": "Bed & breakfast",
+      "address": "54 Golf Road, Ōtorohanga 3977, New Zealand",
+      "phone": "+64 7 873 9190",
+      "website": "https://rashikarecommends.com/waitomo-golfstays-b-amp-b-new-zealand",
+      "lat": -38.2327057,
+      "lon": 175.1847466,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJdbqJ9cLAbG0RmlcbIyB21Fg",
+      "name": "Palm Court Motel",
+      "category": "Motel",
+      "address": "182 Maniapoto Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 7122",
+      "website": "http://www.palm-court.co.nz/",
+      "lat": -38.1899915,
+      "lon": 175.2086282,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ41tjwtPAbG0RCD-C50YjhCs",
+      "name": "Otorohanga Country Lodge",
+      "category": "Indoor lodging",
+      "address": "92 Kawhia Road, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 9199",
+      "website": "",
+      "lat": -38.18245,
+      "lon": 175.193103,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJS7Sj7fPBbG0R4tIYmJwyu5c",
+      "name": "Hot Roast Meals",
+      "category": "Diner",
+      "address": "146 Maniapoto Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 8812",
+      "website": "",
+      "lat": -38.1882645,
+      "lon": 175.2099614,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "Closed",
+        "Thursday": "Closed",
+        "Wednesday": "Closed",
+        "Tuesday": "Closed",
+        "Monday": "Closed"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJD7lxCOjAbG0RbEu81T9j6Y8",
+      "name": "Jasmines Thai Restaurant Otorohanga",
+      "category": "Thai restaurant",
+      "address": "81 Maniapoto Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 8989",
+      "website": "https://online.jasminesotorohanga.co.nz/order",
+      "lat": -38.1876048,
+      "lon": 175.2108387,
+      "hours": {
+        "Sunday": "12–9 PM",
+        "Saturday": "12–9 PM",
+        "Friday": "12–9 PM",
+        "Thursday": "12–9 PM",
+        "Wednesday": "12–9 PM",
+        "Tuesday": "12–9 PM",
+        "Monday": "12–9 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJn2hFlwXBbG0RWKqDOEInkE0",
+      "name": "Hey Bro",
+      "category": "Indian restaurant",
+      "address": "91 Maniapoto Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 8612",
+      "website": "https://heybrootorohanga.ordermeal.nz/",
+      "lat": -38.1878057,
+      "lon": 175.2107229,
+      "hours": {
+        "Sunday": "11 AM–10 PM",
+        "Saturday": "11 AM–10 PM",
+        "Friday": "11 AM–10 PM",
+        "Thursday": "11 AM–10 PM",
+        "Wednesday": "11 AM–10 PM",
+        "Tuesday": "11 AM–10 PM",
+        "Monday": "11 AM–10 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJh9tL3ePAbG0RskdUJAY-k50",
+      "name": "Chris and Dave's B & B",
+      "category": "Bed & breakfast",
+      "address": "36 Gradara Avenue, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 274 808 420",
+      "website": "https://chrisndave.traveleto.com/",
+      "lat": -38.1810856,
+      "lon": 175.2159352,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJPYchMd7BbG0RmUCA2j61Rw4",
+      "name": "Fat Kiwi Cafe",
+      "category": "Cafe",
+      "address": "10 Te Kanawa Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 214 6300",
+      "website": "http://www.fatkiwicafe.co.nz/",
+      "lat": -38.1882408,
+      "lon": 175.2085835,
+      "hours": {
+        "Sunday": "8 AM–4 PM",
+        "Saturday": "Closed",
+        "Friday": "Closed",
+        "Thursday": "7 AM–4 PM",
+        "Wednesday": "7 AM–4 PM",
+        "Tuesday": "7 AM–4 PM",
+        "Monday": "7 AM–4 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJZ1hbB-jAbG0RblrE3cuYY6Q",
+      "name": "Sushi Corner",
+      "category": "Restaurant",
+      "address": "86 Maniapoto Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 9043",
+      "website": "",
+      "lat": -38.1875565,
+      "lon": 175.210511,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "9 AM–4 PM",
+        "Friday": "9 AM–4 PM",
+        "Thursday": "9 AM–4 PM",
+        "Wednesday": "9 AM–4 PM",
+        "Tuesday": "9 AM–4 PM",
+        "Monday": "9 AM–4 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJr3JGJ-jAbG0ROw0UIutAHC4",
+      "name": "McDonald's Otorohanga",
+      "category": "Fast food restaurant",
+      "address": "117 Maniapoto Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 8525",
+      "website": "https://www.mcdonalds.com/nz/en-nz.html?utm_source=google-my-business&utm_medium=organic",
+      "lat": -38.1891667,
+      "lon": 175.2102778,
+      "hours": {
+        "Sunday": "Open 24 hours",
+        "Saturday": "Open 24 hours",
+        "Friday": "Open 24 hours",
+        "Thursday": "Open 24 hours",
+        "Wednesday": "Open 24 hours",
+        "Tuesday": "Open 24 hours",
+        "Monday": "Open 24 hours"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJS9-Hp-fAbG0RacMeJYMiKWg",
+      "name": "Otorohanga Lions Shop",
+      "category": "Second hand store",
+      "address": "10 Maniapoto Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 27 878 7641",
+      "website": "",
+      "lat": -38.1849492,
+      "lon": 175.2119475,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "9 AM–12:30 PM",
+        "Friday": "10:30 AM–3 PM",
+        "Thursday": "Closed",
+        "Wednesday": "Closed",
+        "Tuesday": "Closed",
+        "Monday": "Closed"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJH_IXv-fAbG0RGj0jNqnAm_8",
+      "name": "Ō Cafe",
+      "category": "Cafe",
+      "address": "35 Maniapoto Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 8714",
+      "website": "https://www.facebook.com/Cafe.Otorohanga/",
+      "lat": -38.1861736,
+      "lon": 175.2116102,
+      "hours": {
+        "Sunday": "8 AM–2 PM",
+        "Saturday": "8 AM–2 PM",
+        "Friday": "Closed",
+        "Thursday": "7:30 AM–3 PM",
+        "Wednesday": "7:30 AM–3 PM",
+        "Tuesday": "7:30 AM–3 PM",
+        "Monday": "8 AM–2 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ-yjB6efAbG0R1yxRfYajAqM",
+      "name": "Flying Horse Chinese Takeaway and Noodles",
+      "category": "Chinese restaurant",
+      "address": "87 Maniapoto Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 8708",
+      "website": "",
+      "lat": -38.1876423,
+      "lon": 175.2108127,
+      "hours": {
+        "Sunday": "12–8:45 PM",
+        "Saturday": "12–8:45 PM",
+        "Friday": "11:30 AM–9 PM",
+        "Thursday": "11:30 AM–9 PM",
+        "Wednesday": "11:30 AM–9 PM",
+        "Tuesday": "4–8:30 PM",
+        "Monday": "4–8:30 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJM6sZklnBbG0R0fxCZX8JPcA",
+      "name": "RW Architectural Design",
+      "category": "Architectural designer",
+      "address": "29 Maniapoto Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 222 2696",
+      "website": "https://rwad.co.nz/",
+      "lat": -38.1860257,
+      "lon": 175.2117178,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "9 AM–5 PM",
+        "Thursday": "9 AM–5 PM",
+        "Wednesday": "9 AM–5 PM",
+        "Tuesday": "9 AM–5 PM",
+        "Monday": "9 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJAX8GddDAbG0RtPN_279Pa7w",
+      "name": "Apperleys Timber & Landscape Supplies",
+      "category": "Lumber store",
+      "address": "38 Kawhia Road, Ōtorohanga 3940, New Zealand",
+      "phone": "+64 7 873 8223",
+      "website": "https://www.apperleys.co.nz/",
+      "lat": -38.1853611,
+      "lon": 175.1993242,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "9 AM–2 PM",
+        "Friday": "8 AM–5 PM",
+        "Thursday": "8 AM–5 PM",
+        "Wednesday": "8 AM–5 PM",
+        "Tuesday": "8 AM–5 PM",
+        "Monday": "8 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJmU2lneXAbG0R25YCK2VMEfM",
+      "name": "Bruce Tait Contractors",
+      "category": "Contractor",
+      "address": "21D Progress Drive, Ōtorohanga 3973, New Zealand",
+      "phone": "+64 7 873 7635",
+      "website": "",
+      "lat": -38.1867253,
+      "lon": 175.2177428,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJNS6qjOvAbG0RFZZvMdbxp6k",
+      "name": "Michael Watson Contractin­g",
+      "category": "Contractor",
+      "address": "64 Otewa Road, Ōtorohanga 3975, New Zealand",
+      "phone": "+64 21 951 581",
+      "website": "",
+      "lat": -38.1944249,
+      "lon": 175.2148676,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ90zf8h3BbG0RUFspIoYzSV8",
+      "name": "Paul Rattray Builders",
+      "category": "Builder",
+      "address": "19 Frederick Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 7798",
+      "website": "",
+      "lat": -38.1767296,
+      "lon": 175.2165397,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJeflPWN3AbG0RQcVtZmTe4hQ",
+      "name": "Rangitoto Lands Limited",
+      "category": "Contractor",
+      "address": "11 Tuhoro Street, Ōtorohanga 3900, New Zealand",
+      "phone": "",
+      "website": "",
+      "lat": -38.1867177,
+      "lon": 175.2100043,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJr68FmerBbG0RUSSR1gksBpE",
+      "name": "Inframax Otorohanga Depot",
+      "category": "Road construction company",
+      "address": "Progress Park, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 6989",
+      "website": "",
+      "lat": -38.1888076,
+      "lon": 175.2098888,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJRUDtLzPAbG0RtWDvI9gNT8U",
+      "name": "R & L Drainage",
+      "category": "Earth works company",
+      "address": "5 Main North Road, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 274 848 751",
+      "website": "https://yellow.co.nz/y/rl-drainage-rl",
+      "lat": -38.1832635,
+      "lon": 175.2177137,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJL_srM9jBbG0RsPW3yA0diRw",
+      "name": "Latitude Homes King Country",
+      "category": "Home builder",
+      "address": "44 Harper Avenue, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 274 659 596",
+      "website": "https://www.latitudehomes.co.nz/location/king-countrywaikato-south-region",
+      "lat": -38.1792013,
+      "lon": 175.2227704,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "Closed",
+        "Thursday": "Closed",
+        "Wednesday": "Closed",
+        "Tuesday": "Closed",
+        "Monday": "Closed"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJoWWJGebAbG0RlmrSI_ETunQ",
+      "name": "Customtone Kitchens (2017) Ltd",
+      "category": "Cabinet maker",
+      "address": "33 Progress Drive, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 8083",
+      "website": "http://www.customtone.co.nz/",
+      "lat": -38.1866839,
+      "lon": 175.2199174,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "8 AM–3 PM",
+        "Thursday": "8 AM–5 PM",
+        "Wednesday": "8 AM–5 PM",
+        "Tuesday": "8 AM–5 PM",
+        "Monday": "8 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJsX9kVADHbG0RmFewwAgL8R8",
+      "name": "Coull Builders Limited",
+      "category": "Home builder",
+      "address": "56 Haurua Road, Ōtorohanga 3977, New Zealand",
+      "phone": "+64 27 722 7914",
+      "website": "http://www.coullbuilders.co.nz/",
+      "lat": -38.203368,
+      "lon": 175.1717502,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "Closed",
+        "Thursday": "7 AM–5 PM",
+        "Wednesday": "7 AM–5 PM",
+        "Tuesday": "7 AM–5 PM",
+        "Monday": "Closed"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJhV41JiDBbG0RTPWrjqzcCsM",
+      "name": "Taha Beverages",
+      "category": "Beverage distributor",
+      "address": "8 Long View Crescent, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 21 619 075",
+      "website": "http://www.tahadrinks.com/",
+      "lat": -38.1750646,
+      "lon": 175.2099607,
+      "hours": {
+        "Sunday": "Open 24 hours",
+        "Saturday": "Open 24 hours",
+        "Friday": "Open 24 hours",
+        "Thursday": "Open 24 hours",
+        "Wednesday": "Open 24 hours",
+        "Tuesday": "Open 24 hours",
+        "Monday": "Open 24 hours"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ9ZOCDFDBbG0RtdLjFGwv85E",
+      "name": "Otorohanga Employment Hub",
+      "category": "Employment agency",
+      "address": "12 Hinewai Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 800 686 562",
+      "website": "",
+      "lat": -38.1840155,
+      "lon": 175.2098208,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "9 AM–4 PM",
+        "Thursday": "9 AM–4 PM",
+        "Wednesday": "9 AM–4 PM",
+        "Tuesday": "9 AM–4 PM",
+        "Monday": "9 AM–4 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJB45psf3BbG0RHbdUwjDGkPg",
+      "name": "The Business Collective",
+      "category": "Business center",
+      "address": "12 Hinewai Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 27 276 1538",
+      "website": "https://www.thebusinesscollective.co.nz/",
+      "lat": -38.1839968,
+      "lon": 175.20981,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "9 AM–5 PM",
+        "Thursday": "9 AM–5 PM",
+        "Wednesday": "9 AM–5 PM",
+        "Tuesday": "9 AM–5 PM",
+        "Monday": "9 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ4UOH7VDBbG0RB4IDrbgZNiE",
+      "name": "Good Guys Hire Centre Otorohanga",
+      "category": "Equipment rental agency",
+      "address": "26 Progress Drive, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 8766",
+      "website": "http://www.goodguyshire.co.nz/",
+      "lat": -38.1871636,
+      "lon": 175.2179276,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "8–10 AM",
+        "Friday": "7 AM–5 PM",
+        "Thursday": "7 AM–5 PM",
+        "Wednesday": "7 AM–5 PM",
+        "Tuesday": "7 AM–5 PM",
+        "Monday": "7 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJDSoHY3fBbG0RXC4674_HalQ",
+      "name": "NZ Post Otorohanga",
+      "category": "Shipping and mailing service",
+      "address": "39 Maniapoto Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 960 0468",
+      "website": "https://www.nzpost.co.nz/tools/find-nz-post/location/58203-nz-post-otorohanga",
+      "lat": -38.18637,
+      "lon": 175.21152,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "8:30 AM–5 PM",
+        "Thursday": "8:30 AM–5 PM",
+        "Wednesday": "8:30 AM–5 PM",
+        "Tuesday": "8:30 AM–5 PM",
+        "Monday": "8:30 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJa6yru-fAbG0RD9bVvTc3qUY",
+      "name": "ELEVATE Ōtorohanga",
+      "category": "Tourist information center",
+      "address": "64 Maniapoto Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 8951",
+      "website": "https://www.otorohanga.co.nz/",
+      "lat": -38.1867632,
+      "lon": 175.210989,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "Closed",
+        "Thursday": "Closed",
+        "Wednesday": "8:30 AM–3 PM",
+        "Tuesday": "Closed",
+        "Monday": "Closed"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJJSteQebAbG0RyiMJHnmNTpo",
+      "name": "Otorohanga Hydraulic solutions RYCO 24.7",
+      "category": "Business to business service",
+      "address": "5 Limestone Drive, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 21 192 4933",
+      "website": "",
+      "lat": -38.186098,
+      "lon": 175.2136674,
+      "hours": {
+        "Sunday": "Open 24 hours",
+        "Saturday": "Open 24 hours",
+        "Friday": "Open 24 hours",
+        "Thursday": "Open 24 hours",
+        "Wednesday": "Open 24 hours",
+        "Tuesday": "Open 24 hours",
+        "Monday": "Open 24 hours"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJxccbtObAbG0RqejuvE_sLXc",
+      "name": "KSDESIGN",
+      "category": "Graphic designer",
+      "address": "40 Main North Road, Ōtorohanga 3900, New Zealand",
+      "phone": "",
+      "website": "http://www.ksdesign.co.nz/",
+      "lat": -38.1826446,
+      "lon": 175.2231514,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "9 AM–4 PM",
+        "Thursday": "9 AM–5 PM",
+        "Wednesday": "9 AM–5 PM",
+        "Tuesday": "9 AM–5 PM",
+        "Monday": "9 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJowxJTt3AbG0RzANEnO0R8Nc",
+      "name": "Bridgestone Tyre Centre - The Tyre Boss Otorohanga",
+      "category": "Tire shop",
+      "address": "43 Turongo Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 8027",
+      "website": "https://www.bridgestone.co.nz/stores/waikato/bridgestone-tyre-centre-otorohanga",
+      "lat": -38.1870048,
+      "lon": 175.2093869,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "Closed",
+        "Thursday": "8 AM–5 PM",
+        "Wednesday": "8 AM–5 PM",
+        "Tuesday": "8 AM–5 PM",
+        "Monday": "Closed"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJk1iS0WfBbG0R2mwh0TcJHGc",
+      "name": "Kiwiana Car Care",
+      "category": "Mechanic",
+      "address": "6 Lawrence Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 21 947 868",
+      "website": "https://www.facebook.com/KiwianaCarCare",
+      "lat": -38.1869976,
+      "lon": 175.2097175,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "8:30 AM–5 PM",
+        "Thursday": "8:30 AM–5 PM",
+        "Wednesday": "8:30 AM–5 PM",
+        "Tuesday": "8:30 AM–5 PM",
+        "Monday": "8:30 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJpWE1ncLAbG0RuLCwYbfz4yw",
+      "name": "Advantage Tyres Otorohanga",
+      "category": "Tire shop",
+      "address": "123/119 Maniapoto Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 7007",
+      "website": "https://advantagetyres.co.nz/advantage-tyres-otorohanga/",
+      "lat": -38.1894615,
+      "lon": 175.2099019,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "9 AM–12 PM",
+        "Friday": "8 AM–5 PM",
+        "Thursday": "8 AM–5 PM",
+        "Wednesday": "8 AM–5 PM",
+        "Tuesday": "8 AM–5 PM",
+        "Monday": "8 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJWYKmTN3AbG0RovVaMgdwFd8",
+      "name": "OTOROHANGA AUTOMOTIVE AND MECHANICAL - Ford Service",
+      "category": "Car repair and maintenance service",
+      "address": "51-53 Turongo Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 8049",
+      "website": "",
+      "lat": -38.1874847,
+      "lon": 175.2091217,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "7:30 AM–5 PM",
+        "Thursday": "7:30 AM–5 PM",
+        "Wednesday": "7:30 AM–5 PM",
+        "Tuesday": "7:30 AM–5 PM",
+        "Monday": "7:30 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJZ_fqErLBbG0R70uAH1ObSXI",
+      "name": "Otorohanga Autotricks Ltd",
+      "category": "Auto repair shop",
+      "address": "1 Maniapoto Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 8169",
+      "website": "https://facebook.com/otoautotricks",
+      "lat": -38.1848243,
+      "lon": 175.2124425,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "8 AM–5 PM",
+        "Thursday": "8 AM–5 PM",
+        "Wednesday": "8 AM–5 PM",
+        "Tuesday": "8 AM–5 PM",
+        "Monday": "8 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ29oHd8DBbG0RyeWWrcwwTQI",
+      "name": "WASS Equipment Otorohanga",
+      "category": "Lawn mower store",
+      "address": "10 Wahanui Crescent, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 9277",
+      "website": "http://www.wass.co.nz/",
+      "lat": -38.1868789,
+      "lon": 175.2114825,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "Closed",
+        "Thursday": "8 AM–5 PM",
+        "Wednesday": "8 AM–5 PM",
+        "Tuesday": "8 AM–5 PM",
+        "Monday": "Closed"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJL0UTj9fBbG0Rju5zQ7D8qo4",
+      "name": "Otorohanga Collision & Repairs Ltd",
+      "category": "Auto repair shop",
+      "address": "21-23 Phillips Avenue, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 8832",
+      "website": "",
+      "lat": -38.1844,
+      "lon": 175.2180241,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "8 AM–4:30 PM",
+        "Thursday": "8 AM–4:30 PM",
+        "Wednesday": "8 AM–4:30 PM",
+        "Tuesday": "8 AM–4:30 PM",
+        "Monday": "8 AM–4:30 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJkdedCOfAbG0Rxw6TSdFmEAU",
+      "name": "Bike Torque Otorohanga",
+      "category": "Motorcycle dealer",
+      "address": "4 Maniapoto Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 8196",
+      "website": "http://www.biketorque.co.nz/",
+      "lat": -38.1846305,
+      "lon": 175.2120596,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "8 AM–5 PM",
+        "Thursday": "8 AM–5 PM",
+        "Wednesday": "8 AM–5 PM",
+        "Tuesday": "8 AM–5 PM",
+        "Monday": "8 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJgR9KVuTAbG0RfnxHDZaNtB8",
+      "name": "Spray & Bake Commercial Specialists",
+      "category": "Auto body shop",
+      "address": "21 Phillips Avenue, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 8254",
+      "website": "https://sprayandbake.co.nz/",
+      "lat": -38.1847585,
+      "lon": 175.217762,
+      "hours": null,
+      "closed": false
+    },
+    {
+      "place_id": "ChIJx2dobubAbG0RLLF4PB3_wDw",
+      "name": "Otorohonda 2022",
+      "category": "Motorcycle dealer",
+      "address": "6 Te Kanawa Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 7273",
+      "website": "http://www.otorohonda.co.nz/",
+      "lat": -38.1883506,
+      "lon": 175.2095336,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "Closed",
+        "Thursday": "8 AM–5 PM",
+        "Wednesday": "8 AM–5 PM",
+        "Tuesday": "8 AM–5 PM",
+        "Monday": "Closed"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJ9cWE_nPBbG0Ruu0PzW_LmbE",
+      "name": "Sols Moto nz",
+      "category": "Motorcycle repair shop",
+      "address": "21 a Progress Drive, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 6478",
+      "website": "https://www.solsmotonz.co.nz/",
+      "lat": -38.1857742,
+      "lon": 175.2169323,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "Closed",
+        "Thursday": "8 AM–5 PM",
+        "Wednesday": "8 AM–5 PM",
+        "Tuesday": "8 AM–5 PM",
+        "Monday": "Closed"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJTVpFsIjBbG0RjvjrvOZA460",
+      "name": "GP Mechanical",
+      "category": "Car repair and maintenance service",
+      "address": "206 Ouruwhero Road, Ōtorohanga 3974, New Zealand",
+      "phone": "+64 210 503 795",
+      "website": "",
+      "lat": -38.1645437,
+      "lon": 175.2186424,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "8 AM–5 PM",
+        "Thursday": "8 AM–5 PM",
+        "Wednesday": "8 AM–5 PM",
+        "Tuesday": "8 AM–5 PM",
+        "Monday": "8 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJRwxJi7bBbG0RBOvhk7EtEn4",
+      "name": "Progress Tyres NZ Limited",
+      "category": "Tire shop",
+      "address": "240 Maniapoto Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 27 764 7377",
+      "website": "https://www.facebook.com/profile.php?id=61563441382311",
+      "lat": -38.1938182,
+      "lon": 175.2071384,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "8 AM–5 PM",
+        "Thursday": "8 AM–5 PM",
+        "Wednesday": "8 AM–5 PM",
+        "Tuesday": "8 AM–5 PM",
+        "Monday": "8 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJxQHloT3BbG0RDmYUDdh3fT8",
+      "name": "HMSOL",
+      "category": "Auto repair shop",
+      "address": "5 Limestone Drive, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 21 192 4933",
+      "website": "http://hmsol.co.nz/",
+      "lat": -38.186098,
+      "lon": 175.2136674,
+      "hours": {
+        "Sunday": "Open 24 hours",
+        "Saturday": "Open 24 hours",
+        "Friday": "Open 24 hours",
+        "Thursday": "Open 24 hours",
+        "Wednesday": "Open 24 hours",
+        "Tuesday": "Open 24 hours",
+        "Monday": "Open 24 hours"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJzcTZXG-_bG0RBlvkEP5V9fM",
+      "name": "REM",
+      "category": "Mechanic",
+      "address": "44 Te Kura Road, Ōtorohanga 3976, New Zealand",
+      "phone": "+64 274 819 565",
+      "website": "",
+      "lat": -38.2307382,
+      "lon": 175.2164326,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "9 AM–5 PM",
+        "Thursday": "9 AM–5 PM",
+        "Wednesday": "9 AM–5 PM",
+        "Tuesday": "9 AM–5 PM",
+        "Monday": "9 AM–5 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJt26oDy7nbG0RC4L6mY8s7YQ",
+      "name": "5 Pumps Automotive",
+      "category": "Auto electrical service",
+      "address": "16 Tuhoro Street, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 27 275 9401",
+      "website": "https://www.5pumpsautomotive.co.nz/",
+      "lat": -38.1864226,
+      "lon": 175.2101524,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "9 AM–1 PM",
+        "Friday": "8:30 AM–5 PM",
+        "Thursday": "8:30 AM–5:30 PM",
+        "Wednesday": "8:30 AM–5:30 PM",
+        "Tuesday": "8:30 AM–5:30 PM",
+        "Monday": "8:30 AM–5:30 PM"
+      },
+      "closed": false
+    },
+    {
+      "place_id": "ChIJa2Are-bAbG0RHf-ZnYQAvBs",
+      "name": "Jim Wright Nissan - Otorohanga",
+      "category": "Nissan dealer",
+      "address": "16 Huiputea Drive, Ōtorohanga 3900, New Zealand",
+      "phone": "+64 7 873 8066",
+      "website": "https://www.jimwrightnissan.co.nz/",
+      "lat": -38.1851119,
+      "lon": 175.2146759,
+      "hours": {
+        "Sunday": "Closed",
+        "Saturday": "Closed",
+        "Friday": "Closed",
+        "Thursday": "8 AM–5 PM",
+        "Wednesday": "8 AM–5 PM",
+        "Tuesday": "8 AM–5 PM",
+        "Monday": "Closed"
+      },
+      "closed": false
+    }
+  ]
+}

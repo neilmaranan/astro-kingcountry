@@ -9,6 +9,8 @@ import taumarunuiSql from '../../seeds/taumarunui-drafts.sql?raw';
 import taumarunuiPublishSql from '../../seeds/taumarunui-publish.sql?raw';
 import teKuitiSql from '../../seeds/te-kuiti-drafts.sql?raw';
 import teKuitiPublishSql from '../../seeds/te-kuiti-publish.sql?raw';
+import otorohangaSql from '../../seeds/otorohanga-drafts.sql?raw';
+import otorohangaPublishSql from '../../seeds/otorohanga-publish.sql?raw';
 
 const db = env.DB;
 const slugs = (items: { slug: string }[]) => items.map((item) => item.slug);
@@ -386,6 +388,39 @@ describe('service-area coverage', () => {
     await db
       .prepare("UPDATE businesses SET status = 'draft' WHERE id IN (SELECT business_id FROM listing_sources WHERE source = 'google-maps-te-kuiti')")
       .run();
+  });
+
+  it('imports Ōtorohanga scrape rows as idempotent drafts with no published rows', async () => {
+    const statements = otorohangaSql
+      .split('\n')
+      .filter((line) => line.trim() && !line.trim().startsWith('--'))
+      .map((line) => line.trim());
+    for (let index = 0; index < statements.length; index += 100) {
+      await db.batch(statements.slice(index, index + 100).map((statement) => db.prepare(statement)));
+    }
+    for (let index = 0; index < statements.length; index += 100) {
+      await db.batch(statements.slice(index, index + 100).map((statement) => db.prepare(statement)));
+    }
+
+    const counts = await db
+      .prepare(
+        `SELECT
+          (SELECT COUNT(*) FROM businesses b JOIN listing_sources s ON s.business_id = b.id WHERE s.source = 'google-maps-otorohanga') AS total,
+          (SELECT COUNT(*) FROM businesses b JOIN listing_sources s ON s.business_id = b.id WHERE s.source = 'google-maps-otorohanga' AND b.status = 'draft') AS drafts,
+          (SELECT COUNT(*) FROM listing_sources WHERE source = 'google-maps-otorohanga') AS sources,
+          (SELECT COUNT(*) FROM business_service_areas sa JOIN businesses b ON b.id = sa.business_id JOIN towns t ON t.id = sa.town_id WHERE t.slug = 'otorohanga' AND b.id IN (SELECT business_id FROM listing_sources WHERE source = 'google-maps-otorohanga')) AS served`,
+      )
+      .first<{ total: number; drafts: number; sources: number; served: number }>();
+    expect(counts).toEqual({ total: 119, drafts: 119, sources: 119, served: 119 });
+
+    const publishStatements = otorohangaPublishSql
+      .split('\n')
+      .filter((line) => line.trim() && !line.trim().startsWith('--'));
+    expect(publishStatements).toEqual([]);
+
+    const hidden = await listListings(db, { town: 'otorohanga', category: null, q: 'Otorohanga Club', page: 1, invalid: false });
+    expect(hidden.items).toEqual([]);
+    expect(await getListingBySlug(db, 'otorohanga-club-inc')).toBeNull();
   });
 
   it('imports Taumarunui scrape rows as idempotent drafts and publishes only reviewed rows', async () => {

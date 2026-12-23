@@ -239,3 +239,12 @@ Date: 2026-12-23. User-approved.
 - Published all 113 Te Kūiti listings on local and remote D1. None were marked permanently closed.
 - `seeds/te-kuiti-publish.sql` publishes approved slugs from `review.approved_all_except` in `data/te-kuiti-scrape.json` (empty list), scoped to `listing_sources.source = 'google-maps-te-kuiti'`.
 - Review CSV/Markdown show 113 approved rows.
+## Addendum: Ōtorohanga scrape sweep
+
+Date: 2026-12-23. User-approved.
+
+- Bright Data Google Maps sweep snapshot `sd_mxzjb7dxprjt0thc4` (18 keywords, Ōtorohanga coords, zoom 15, limit 20): 146 raw records.
+- Imported 119 Ōtorohanga-addressed businesses as `draft` with `listing_sources.source = 'google-maps-otorohanga'`.
+- Skipped 27 records: 5 blank, 20 nearby-town (Waitomo, Kihikihi, Te Kūiti, Te Awamutu, Hauturu), 2 non-business (public pool, playground).
+- Slug collisions with other towns get a `-otorohanga` suffix; `scripts/build-town-review.mjs` reads existing town draft seeds to avoid cross-town slug reuse.
+- `seeds/otorohanga-publish.sql` has no updates until review. Applied to local and remote D1. No Ōtorohanga row is published.

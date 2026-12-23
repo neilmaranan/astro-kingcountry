@@ -1,8 +1,8 @@
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 
 const root = new URL('../', import.meta.url);
 const town = process.argv[2] ?? 'piopio';
-const townLabel = { 'te-kuiti': 'Te Kūiti', piopio: 'Piopio', taumarunui: 'Taumarunui' }[town] ?? town;
+const townLabel = { 'te-kuiti': 'Te Kūiti', otorohanga: 'Ōtorohanga', piopio: 'Piopio', taumarunui: 'Taumarunui' }[town] ?? town;
 const input = JSON.parse(readFileSync(new URL(`data/${town}-scrape.json`, root), 'utf8'));
 const source = `${input.source}-${town}`;
 const taxonomySql = readFileSync(new URL('seeds/taxonomy.sql', root), 'utf8');
@@ -30,6 +30,7 @@ const BY_CATEGORY = {
   'Agricultural service': ['rural-farming', 'rural-supply-stores'],
   'Animal protection organization': ['health-medical', 'community-health'],
   'Appliance store': ['retail-shops', 'appliances'],
+  'Aquatic center': ['hair-beauty-fitness', 'dance-fitness-studios'],
   'Architectural designer': ['builders-construction', 'architectural-design'],
   'Asian restaurant': ['food-dining', 'restaurants'],
   'Attorney': ['professional-services', 'lawyers'],
@@ -43,10 +44,17 @@ const BY_CATEGORY = {
   'Barber shop': ['hair-beauty-fitness', 'barbers'],
   'Beauty salon': ['hair-beauty-fitness', 'skin-beauty-clinics'],
   'Bed & breakfast': ['accommodation', 'bed-and-breakfasts'],
+  'Beverage distributor': ['retail-shops', null],
   'Book store': ['retail-shops', null],
+  'Builder': ['builders-construction', 'house-builders'],
+  'Building materials store': ['builders-construction', 'building-supplies'],
   'Building firm': ['builders-construction', 'house-builders'],
   'Business administration service': ['professional-services', 'business-consultants'],
+  'Business center': ['professional-services', null],
   'Business management consultant': ['professional-services', 'business-consultants'],
+  'Business to business service': ['engineering-fabrication', 'hydraulic-repairs'],
+  'Butcher shop': ['retail-shops', 'butcheries'],
+  'Cabinet maker': ['builders-construction', 'joinery'],
   'Cafe': ['food-dining', 'cafes'],
   'Camping cabin': ['accommodation', 'lodges'],
   'Campground': ['accommodation', 'holiday-parks'],
@@ -57,8 +65,12 @@ const BY_CATEGORY = {
   'Caterer': ['food-dining', 'mobile-coffee-catering'],
   'Charity': ['professional-services', null],
   'Chartered accountant': ['professional-services', 'accountants'],
+  'Chinese restaurant': ['food-dining', 'restaurants'],
+  'Civil engineer': ['engineering-fabrication', 'civil-engineering'],
   'Civil engineering company': ['engineering-fabrication', 'civil-engineering'],
+  'Club': ['food-dining', 'pubs'],
   'Clothing store': ['retail-shops', 'clothing'],
+  'Certified public accountant': ['professional-services', 'accountants'],
   'Coffee shop': ['food-dining', 'cafes'],
   'Community health center': ['health-medical', 'community-health'],
   'Construction company': ['builders-construction', 'house-builders'],
@@ -73,7 +85,29 @@ const BY_CATEGORY = {
   'Dental clinic': ['health-medical', 'dentists'],
   'Dentist': ['health-medical', 'dentists'],
   'Department store': ['retail-shops', null],
+  'Diner': ['food-dining', 'restaurants'],
   'Drainage service': ['plumbing-gas-drainage', 'earthworks-drainage'],
+  'Earth works company': ['plumbing-gas-drainage', 'earthworks-drainage'],
+  'Electronics store': ['retail-shops', null],
+  'Employment agency': ['professional-services', null],
+  'Equipment rental agency': ['transport-hire', 'equipment-hire'],
+  'Espresso bar': ['food-dining', 'cafes'],
+  'Excavating contractor': ['plumbing-gas-drainage', 'earthworks-drainage'],
+  'Farm': ['rural-farming', null],
+  'Financial advisor': ['professional-services', null],
+  'Fruit and vegetable store': ['retail-shops', null],
+  'General practice attorney': ['professional-services', 'lawyers'],
+  'Graphic designer': ['professional-services', null],
+  'Home goods store': ['retail-shops', null],
+  'Landscape designer': ['property-maintenance', 'garden-care'],
+  'Motorcycle dealer': ['automotive-mechanical', 'car-dealers'],
+  'Motorcycle repair shop': ['automotive-mechanical', 'mechanics'],
+  'Nissan dealer': ['automotive-mechanical', 'car-dealers'],
+  'Playground': ['tourism-activities', null],
+  'RV park': ['accommodation', 'holiday-parks'],
+  'Skin care clinic': ['hair-beauty-fitness', 'skin-beauty-clinics'],
+  'Tattoo shop': ['hair-beauty-fitness', 'skin-beauty-clinics'],
+  'Turkish restaurant': ['food-dining', 'restaurants'],
   'Electric utility company': ['electrical-solar', null],
   'Electric vehicle charging station': ['automotive-mechanical', null],
   'Electrical installation service': ['electrical-solar', 'electricians'],
@@ -225,6 +259,14 @@ function assertTaxonomySlug(slug) {
 }
 
 const usedSlugs = new Map();
+const existingSlugs = new Set();
+for (const file of readdirSync(new URL('seeds/', root))) {
+  if (!file.endsWith('-drafts.sql') || file === `${town}-drafts.sql`) continue;
+  const sql = readFileSync(new URL(`seeds/${file}`, root), 'utf8');
+  for (const match of sql.matchAll(/INSERT INTO businesses \(slug,.*?VALUES \('((?:[^']|'')*)'/g)) {
+    existingSlugs.add(match[1].replace(/''/g, "'"));
+  }
+}
 const approvedAllExcept = input.review?.approved_all_except ?? null;
 const rows = input.records.map((record) => {
   const mapping = BY_NAME[record.name] ?? BY_CATEGORY[record.category];
@@ -236,7 +278,9 @@ const rows = input.records.map((record) => {
   const baseSlug = slugify(record.name);
   const count = (usedSlugs.get(baseSlug) ?? 0) + 1;
   usedSlugs.set(baseSlug, count);
-  const slug = count === 1 ? baseSlug : `${baseSlug}-${count}`;
+  const slug = existingSlugs.has(count === 1 ? baseSlug : `${baseSlug}-${count}`)
+    ? `${baseSlug}-${town}${count === 1 ? '' : `-${count}`}`
+    : count === 1 ? baseSlug : `${baseSlug}-${count}`;
   const approved = approvedAllExcept === null ? false : !approvedAllExcept.includes(slug);
 
   const links = splitWebsite(record.website);
