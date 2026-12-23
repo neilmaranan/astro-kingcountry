@@ -339,7 +339,7 @@ describe('service-area coverage', () => {
       .run();
   });
 
-  it('imports Taumarunui scrape rows as idempotent drafts with no published rows', async () => {
+  it('imports Taumarunui scrape rows as idempotent drafts and publishes only reviewed rows', async () => {
     const statements = taumarunuiSql
       .split('\n')
       .filter((line) => line.trim() && !line.trim().startsWith('--'))
@@ -362,14 +362,28 @@ describe('service-area coverage', () => {
       .first<{ total: number; drafts: number; sources: number; served: number }>();
     expect(counts).toEqual({ total: 135, drafts: 135, sources: 135, served: 135 });
 
-    const publishStatements = taumarunuiPublishSql
+    const publishSql = taumarunuiPublishSql
       .split('\n')
-      .filter((line) => line.trim() && !line.trim().startsWith('--'));
-    expect(publishStatements).toEqual([]);
+      .filter((line) => line.trim() && !line.trim().startsWith('--'))
+      .join('\n');
+    await db.prepare(publishSql).run();
+
+    const published = await db
+      .prepare(
+        `SELECT
+          (SELECT COUNT(*) FROM businesses b JOIN listing_sources s ON s.business_id = b.id WHERE s.source = 'google-maps-taumarunui' AND b.status = 'published') AS live,
+          (SELECT COUNT(*) FROM businesses b JOIN listing_sources s ON s.business_id = b.id WHERE s.source = 'google-maps-taumarunui' AND b.status = 'draft') AS drafts`,
+      )
+      .first<{ live: number; drafts: number }>();
+    expect(published).toEqual({ live: 134, drafts: 1 });
 
     const hidden = await listListings(db, { town: 'taumarunui', category: null, q: 'Bartlett', page: 1, invalid: false });
     expect(hidden.items).toEqual([]);
     expect(await getListingBySlug(db, 'bartlett-welding-and-fabrication')).toBeNull();
+
+    await db
+      .prepare("UPDATE businesses SET status = 'draft' WHERE id IN (SELECT business_id FROM listing_sources WHERE source = 'google-maps-taumarunui')")
+      .run();
   });
 
   it('stores import provenance and enforces one source record per source id', async () => {

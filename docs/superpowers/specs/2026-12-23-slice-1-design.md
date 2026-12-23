@@ -215,3 +215,11 @@ Date: 2026-12-23. User-approved.
 - Skipped 11 records: 3 blank, 5 nearby-town (left for later), 1 bus stop, 2 public parks.
 - `scripts/build-town-review.mjs <town>` now generates town review Markdown/CSV, draft SQL, and publish SQL; `seeds/taumarunui-publish.sql` has no updates until review.
 - Applied to local and remote D1 on 2026-12-23. No Taumarunui row is published.
+
+## Addendum: Taumarunui publication
+
+Date: 2026-12-23. User-approved.
+
+- Published 134 of 135 Taumarunui listings on local and remote D1. Bartlett welding and Fabrication stays `draft` because Google lists it as permanently closed.
+- `seeds/taumarunui-publish.sql` publishes only approved slugs from `review.approved_all_except` in `data/taumarunui-scrape.json`, scoped to `listing_sources.source = 'google-maps-taumarunui'`.
+- Review CSV/Markdown show 134 approved rows and Bartlett unapproved.

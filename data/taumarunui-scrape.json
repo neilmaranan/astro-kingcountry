@@ -3,6 +3,9 @@
   "snapshot_id": "sd_mxzgrloe1yyyef73d9",
   "fetched_at": "2026-12-23",
   "town": "taumarunui",
+  "review": {
+    "approved_all_except": ["bartlett-welding-and-fabrication"]
+  },
   "skipped_records": [
     {
       "name": "(blank)",
